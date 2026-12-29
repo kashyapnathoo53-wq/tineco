@@ -130,6 +130,25 @@
       object-position: center;
     }
 
+    .bento-hero-frame {
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 85vh;
+      margin: 0 auto;
+      padding: 0;
+      overflow: hidden;
+      background-color: #FFFFFF;
+    }
+
+    .bento-hero-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+
     summary::-webkit-details-marker {
       display: none;
     }
@@ -428,10 +447,10 @@
     <section class="w-full bg-white overflow-hidden" aria-label="Tineco India Hero Banner">
       <div class="w-full">
         <picture class="hero-picture">
-          <!-- Mobile asset: hero-1-mobile.webp (replace path or drop file in ./images/mobile/) -->
-          <source media="(max-width: 767px)" srcset="./images/mobile/hero-1-mobile.webp" />
+          <!-- Mobile asset: Tineco_M_hero.jpg (1000x1300) -->
+          <source media="(max-width: 767px)" srcset="Tineco_M_hero.jpg" />
           <img src="hero%20tineco.webp" alt="Tineco FLOOR ONE Series hero banner" class="hero-img" loading="eager"
-            fetchpriority="high" />
+            fetchpriority="high" decoding="sync" />
         </picture>
       </div>
     </section>
@@ -484,7 +503,7 @@
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/antitangle.mp4"
-                autoplay loop muted playsinline
+                autoplay loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.05] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">Anti-Tangle Technology</h3>
@@ -496,7 +515,7 @@
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/180%20Flat%20deisgn.webm"
-                autoplay loop muted playsinline
+                autoplay loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.05] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">Layflat Design (180°)</h3>
@@ -508,7 +527,7 @@
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/self%20cleaning.mp4"
-                autoplay loop muted playsinline
+                autoplay loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.05] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">One-Touch Self-Cleaning</h3>
@@ -520,7 +539,7 @@
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/edge%20by%20edge.webm"
-                autoplay loop muted playsinline
+                autoplay loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.05] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">Edge Cleaning</h3>
@@ -532,7 +551,7 @@
             <div class="flex-1 flex items-center mb-2">
               <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-tineco-surface">
                 <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/suction.mp4"
-                  autoplay loop muted playsinline
+                  autoplay loop muted playsinline preload="metadata"
                   class="absolute inset-0 w-full h-full object-cover object-center block"></video>
               </div>
             </div>
@@ -545,7 +564,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl p-2 sm:p-3 border border-tineco-border">
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/iloop.mp4" autoplay
-                loop muted playsinline
+                loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.4] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">iLoop™ Smart Sensor AI</h3>
@@ -556,7 +575,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl p-2 sm:p-3 border border-tineco-border">
             <div class="relative w-full aspect-[4/3] rounded-xl mb-2 overflow-hidden bg-black">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/MHCBS.mp4" autoplay
-                loop muted playsinline
+                loop muted playsinline preload="metadata"
                 class="absolute inset-0 w-full h-full object-cover object-center scale-[1.4] block"></video>
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark leading-snug">MHCBS™ Fresh-Water Rinse</h3>
@@ -569,7 +588,7 @@
               <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-tineco-surface">
                 <video
                   src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/vaccum%20and%20mopping.mp4"
-                  autoplay loop muted playsinline
+                  autoplay loop muted playsinline preload="metadata"
                   class="absolute inset-0 w-full h-full object-cover object-center block"></video>
               </div>
             </div>
@@ -596,7 +615,7 @@
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/where%20you%20can%20use%20it/1.jpeg"
                 alt="Sticky Kitchen Spills" class="absolute inset-0 w-full h-full object-contain object-center block"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark text-center mt-auto">Sticky Kitchen Spills</h3>
           </div>
@@ -606,7 +625,7 @@
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/where%20you%20can%20use%20it/2.jpeg"
                 alt="Pet Hair & Paw Prints" class="absolute inset-0 w-full h-full object-contain object-center block"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark text-center mt-auto">Pet Hair &amp; Paw Prints
             </h3>
@@ -617,7 +636,7 @@
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/where%20you%20can%20use%20it/3.png"
                 alt="Under Sofas & Beds" class="absolute inset-0 w-full h-full object-contain object-center block"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark text-center mt-auto">Under Sofas &amp; Beds
             </h3>
@@ -628,7 +647,7 @@
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/where%20you%20can%20use%20it/4.jpeg"
                 alt="Marble, Tiles & Wood" class="absolute inset-0 w-full h-full object-contain object-center block"
-                loading="lazy" />
+                loading="lazy" decoding="async" />
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark text-center mt-auto">Marble, Tiles &amp; Wood
             </h3>
@@ -791,10 +810,12 @@
           <article class="pb-4 sm:pb-5 border-b border-tineco-border">
             <h2 class="text-center text-base sm:text-xl font-semibold text-tineco-dark mb-2">Tineco FLOOR ONE i5 Stretch
               Plus II</h2>
-            <img
-              src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/i5/i5%20stretch%202%20hero.jpg"
-              alt="Tineco FLOOR ONE i5 Stretch Plus II"
-              class="block w-full h-auto rounded-xl border border-tineco-border" loading="lazy" decoding="async" />
+            <div class="bento-hero-frame">
+              <img
+                src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/i5/i5%20stretch%202%20hero.jpg"
+                alt="Tineco FLOOR ONE i5 Stretch Plus II"
+                class="bento-hero-img" loading="lazy" decoding="async" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
               <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
                 <video
@@ -813,11 +834,12 @@
           <article class="pb-4 sm:pb-5 border-b border-tineco-border">
             <h2 class="text-center text-base sm:text-xl font-semibold text-tineco-dark mb-2">Tineco FLOOR ONE Switch S6
             </h2>
-            <img
-              src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20max/s6%20stretch%20hero.png"
-              alt="Tineco FLOOR ONE S6 Stretch Max 2026 launch hero"
-              class="block w-full h-auto object-contain rounded-xl border border-tineco-border" loading="lazy"
-              decoding="async" />
+            <div class="bento-hero-frame">
+              <img
+                src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20max/s6%20stretch%20hero.png"
+                alt="Tineco FLOOR ONE S6 Stretch Max 2026 launch hero"
+                class="bento-hero-img" loading="lazy" decoding="async" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
               <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
                 <video
@@ -836,10 +858,12 @@
           <article class="pb-4 sm:pb-5 border-b border-tineco-border">
             <h2 class="text-center text-base sm:text-xl font-semibold text-tineco-dark mb-2">Tineco FLOOR ONE Switch S6
               Power Kit</h2>
-            <img
-              src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20power%20kit/s6%20power%20kit%20hero.png"
-              alt="Tineco FLOOR ONE Switch S6 Power Kit"
-              class="block w-full h-auto rounded-xl border border-tineco-border" loading="lazy" decoding="async" />
+            <div class="bento-hero-frame">
+              <img
+                src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20power%20kit/s6%20power%20kit%20hero.png"
+                alt="Tineco FLOOR ONE Switch S6 Power Kit"
+                class="bento-hero-img" loading="lazy" decoding="async" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
               <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
                 <video
@@ -858,11 +882,11 @@
           <article>
             <h2 class="text-center text-base sm:text-xl font-semibold text-tineco-dark mb-2">Tineco FLOOR ONE S9 Artist
               Steam Pro</h2>
-            <div class="relative -mx-2 sm:-mx-4 w-[calc(100%+1rem)] sm:w-[calc(100%+2rem)] max-w-none p-0 overflow-hidden bg-white">
-              <img src="bento%204%20section%20hero.png" alt="Tineco FLOOR ONE S9 Artist Steam Pro"
-                class="block w-full h-full object-cover object-center"
-                style="max-height: calc(100vh - 9.5rem); max-height: calc(100svh - 9.5rem);" loading="lazy"
-                decoding="async" />
+            <div class="bento-hero-frame">
+              <img
+                src="bento%204%20section%20hero.png"
+                alt="Tineco FLOOR ONE S9 Artist Steam Pro"
+                class="bento-hero-img" loading="lazy" decoding="async" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
               <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
@@ -1265,9 +1289,9 @@
       const mediaWrap = document.getElementById('techMediaWrap');
       const fitClass = active.fit === 'cover' ? 'object-cover' : 'object-contain';
       if (active.type === 'image') {
-        mediaWrap.innerHTML = `<img src="${active.media}" alt="${active.title}" class="absolute inset-0 w-full h-full ${fitClass} object-center block" />`;
+        mediaWrap.innerHTML = `<img src="${active.media}" alt="${active.title}" class="absolute inset-0 w-full h-full ${fitClass} object-center block" loading="lazy" decoding="async" />`;
       } else {
-        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline class="absolute inset-0 w-full h-full ${fitClass} object-center block"></video>`;
+        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full ${fitClass} object-center block"></video>`;
       }
 
       document.getElementById('techBadge').textContent = active.label;
@@ -1316,7 +1340,7 @@
         return `
           <article class="product-card w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] max-w-sm bg-tineco-surface rounded-2xl border border-tineco-border p-3 sm:p-4 flex flex-col">
             <div class="w-full aspect-square rounded-xl mb-3 overflow-hidden bg-white border border-tineco-border/60">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" />
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
             </div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
               <span class="text-[11px] font-medium text-tineco-blue">${p.category}</span>
