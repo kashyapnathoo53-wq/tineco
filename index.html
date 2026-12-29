@@ -564,7 +564,7 @@
     </section>
 
     <!-- 3. WHY TINECO? (8 Cards with Edge-to-Edge Videos & Spotlight Hover) -->
-    <section class="page-section desktop-single-screen py-4 sm:py-6 bg-white">
+    <section id="why-tineco" class="page-section desktop-single-screen py-4 sm:py-6 bg-white">
       <div class="w-full max-w-none px-2 sm:px-4">
         <div class="text-center max-w-2xl mx-auto mb-3.5 sm:mb-6">
           <h2 class="text-lg sm:text-2xl font-bold text-tineco-dark">Why Tineco?</h2>
@@ -579,7 +579,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/antitangle.mp4"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -593,7 +593,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/180%20Flat%20deisgn.webm"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -607,7 +607,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/self%20cleaning.mp4"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -621,7 +621,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/edge%20by%20edge.webm"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -634,7 +634,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/suction.mp4"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -648,7 +648,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/iloop.mp4" autoplay
-                loop muted playsinline preload="metadata"
+                loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -661,7 +661,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/MHCBS.mp4" autoplay
-                loop muted playsinline preload="metadata"
+                loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -675,7 +675,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/vaccum%20and%20mopping.mp4"
-                autoplay loop muted playsinline preload="metadata"
+                autoplay loop muted playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -1956,9 +1956,29 @@
       }
     });
 
+    function enableWhyTinecoAutoplay() {
+      const videos = document.querySelectorAll('#why-tineco video');
+      const tryPlay = (v) => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.play().catch(() => {});
+      };
+      videos.forEach(tryPlay);
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) tryPlay(entry.target);
+          });
+        }, { threshold: 0.1 });
+        videos.forEach((v) => observer.observe(v));
+      }
+    }
+
     // Attach spotlight hover to static cards on load
     document.querySelectorAll('.product-card').forEach(attachSpotlightHover);
 
+    enableWhyTinecoAutoplay();
     renderTechTabs();
     bindTechSwipe();
     renderProducts();
