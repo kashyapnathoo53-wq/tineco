@@ -579,7 +579,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/antitangle.mp4"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -593,7 +593,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/180%20Flat%20deisgn.webm"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -607,7 +607,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/self%20cleaning.mp4"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -621,7 +621,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/edge%20by%20edge.webm"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -634,7 +634,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/suction.mp4"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -648,7 +648,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/iloop.mp4" autoplay
-                loop muted playsinline preload="auto"
+                loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -661,7 +661,7 @@
             class="product-card w-[calc(50%-0.25rem)] sm:w-[calc(25%-0.5625rem)] bg-tineco-surface rounded-2xl overflow-hidden border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/MHCBS.mp4" autoplay
-                loop muted playsinline preload="auto"
+                loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -675,7 +675,7 @@
             <div class="relative w-full aspect-[19/10] overflow-hidden bg-white">
               <video
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/vaccum%20and%20mopping.mp4"
-                autoplay loop muted playsinline preload="auto"
+                autoplay loop muted playsinline webkit-playsinline preload="auto"
                 class="absolute inset-0 w-full h-full object-cover object-center block"></video>
             </div>
             <div class="p-2.5 sm:p-3">
@@ -1957,22 +1957,66 @@
     });
 
     function enableWhyTinecoAutoplay() {
-      const videos = document.querySelectorAll('#why-tineco video');
+      const videos = Array.from(document.querySelectorAll('#why-tineco video'));
+      const visible = new Set();
+
       const tryPlay = (v) => {
         v.muted = true;
         v.defaultMuted = true;
         v.playsInline = true;
-        v.play().catch(() => {});
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
       };
-      videos.forEach(tryPlay);
+
+      const playVisible = () => {
+        videos.forEach((v) => {
+          if (visible.has(v) && v.paused) tryPlay(v);
+        });
+      };
+
+      videos.forEach((v) => {
+        v.addEventListener('loadeddata', () => {
+          if (visible.has(v) && v.paused) tryPlay(v);
+        });
+        v.addEventListener('canplay', () => {
+          if (visible.has(v) && v.paused) tryPlay(v);
+        });
+        visible.add(v);
+        tryPlay(v);
+      });
+
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) tryPlay(entry.target);
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              visible.add(v);
+              tryPlay(v);
+            } else {
+              visible.delete(v);
+              v.pause();
+            }
           });
-        }, { threshold: 0.1 });
+        }, { rootMargin: '150px 0px', threshold: 0.01 });
         videos.forEach((v) => observer.observe(v));
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) playVisible();
+      });
+
+      const unlockOnGesture = () => {
+        playVisible();
+        document.removeEventListener('touchstart', unlockOnGesture, true);
+        document.removeEventListener('pointerdown', unlockOnGesture, true);
+        document.removeEventListener('click', unlockOnGesture, true);
+      };
+      document.addEventListener('touchstart', unlockOnGesture, true);
+      document.addEventListener('pointerdown', unlockOnGesture, true);
+      document.addEventListener('click', unlockOnGesture, true);
     }
 
     // Attach spotlight hover to static cards on load
