@@ -8,7 +8,7 @@ Reference guide for viewport sizing, section framing, responsive breakpoints, an
   - Mobile (`< 640px`): `--nav-height: 56px;` (`h-14`)
   - Desktop (`>= 640px`): `--nav-height: 64px;` (`sm:h-16`)
 - **Responsive Breakpoint:** `767px` for `<picture>` mobile hero switching (`max-width: 767px`).
-- **Unified Side Margins:** Every major section (`header`, top hero, stats strip, `Why Tineco?`, `Where You Can Use It?`, `#smart-cleaning`, `#technology`, `#series-bento`, `#products`, `#store-finder`, `#footer`) uses `w-full max-w-none px-2 sm:px-4` (`8px` mobile, `16px` desktop/tablet) so content edges align vertically down the entire page.
+- **Unified Side Margins:** Every major section (`header`, top hero, stats strip, `Why Tineco?`, `Where You Can Use It?`, `#smart-cleaning`, `#technology`, `#series-bento`, `#products`, `#footer`) uses `w-full max-w-none px-2 sm:px-4` (`8px` mobile, `16px` desktop/tablet) so content edges align vertically down the entire page.
 - **Box Sizing:** Global `box-sizing: border-box;` on `*` and `.page-section`.
 
 ## Shared Section Utility Classes
@@ -53,7 +53,6 @@ Reference guide for viewport sizing, section framing, responsive breakpoints, an
 | Tineco Technology (`#technology`) | `.page-section .desktop-single-screen` | `#techMediaWrap` uses `aspect-[19/10]` on `#FFFFFF` | `object-contain` default; `object-cover` only on `sensor` (`iloop.mp4`) and `suction` (`suction.mp4`) to remove baked-in top/bottom black bars cleanly with zero horizontal cropping. |
 | Series Bento (`#series-bento`) | `.page-section` | Desktop: `.bento-hero-frame` (`width: 100%; border-radius: 0.75rem; border: 1px solid #EAECEF; background: #FFFFFF;`) + `.bento-hero-img` (`width: 100%; height: auto;`). Mobile (`<= 767px`): `aspect-ratio: 10 / 13` (`1000x1300`) via `<picture class="bento-hero-picture">`. | All 4 hero banners align flush with the 2-column promo row below. Mobile reserves `10:13` slots for `./images/mobile/bento-{1..4}-mobile.webp`; desktop view is unchanged. |
 | Featured Cleaners (`#products`) | `.page-section .desktop-single-screen` | `aspect-square` product cards (`object-cover`) | Stacks cleanly on mobile/tablet (`1x4` / `2x2`) without clipping; fits single screen on desktop (`4x1`). |
-| Store Finder (`#store-finder`) | `.page-section .desktop-single-screen` | `Tineco_map.png` uses `object-contain bg-white`, capped at `56vh` mobile / `calc(100svh - var(--nav-height, 64px) - 3rem)` desktop | Removed bloated `min-h-screen` / `pb-20` spacing so text, store list, CTA, and full India map fit together cleanly. Map uses `object-contain` so no states/cities are cropped. |
 | Footer (`#footer`) | `.page-section .desktop-single-screen` | Text / icon links (`3` columns desktop) | Compact height on desktop and mobile. |
 
 ## Maintenance Rules

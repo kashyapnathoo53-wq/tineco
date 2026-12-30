@@ -225,6 +225,74 @@
       background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%);
     }
 
+    @keyframes demoPlaneFly {
+      0% {
+        transform: translate(-110px, 60px) rotate(-18deg) scale(0.95);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      45% {
+        transform: translate(-5px, -4px) rotate(-26deg) scale(1.12);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(150px, -110px) rotate(-32deg) scale(0.55);
+        opacity: 0;
+      }
+    }
+
+    @keyframes demoTrailDraw {
+      0% {
+        stroke-dashoffset: 320;
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.7;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+
+    @keyframes demoConfirmPop {
+      0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .demo-plane-icon {
+      animation: demoPlaneFly 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    .demo-plane-trail {
+      stroke-dasharray: 8 8;
+      animation: demoTrailDraw 1.25s ease-out forwards;
+    }
+
+    .demo-confirm-enter {
+      animation: demoConfirmPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-plane-icon,
+      .demo-plane-trail,
+      .demo-confirm-enter {
+        animation: none;
+      }
+    }
+
     summary::-webkit-details-marker {
       display: none;
     }
@@ -348,7 +416,7 @@
         </div>
 
         <!-- Visit a Store -->
-        <a href="#store-finder"
+        <a href="#footer"
           class="min-h-[44px] px-3 rounded-lg text-sm font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center">
           <span>Visit a Store</span>
         </a>
@@ -501,7 +569,7 @@
         </div>
       </details>
 
-      <a href="#store-finder"
+      <a href="#footer"
         class="mobile-nav-link min-h-[48px] px-4 rounded-xl flex items-center text-sm font-semibold text-tineco-dark hover:bg-tineco-surface">
         <span>Visit a Store</span>
       </a>
@@ -525,7 +593,7 @@
         <picture class="hero-picture">
           <!-- Mobile asset: Tineco_M_hero.jpg (1000x1300) -->
           <source media="(max-width: 767px)" srcset="Tineco_M_hero.jpg" />
-          <img src="hero%20tineco.webp" alt="Tineco FLOOR ONE Series hero banner" class="hero-img" loading="eager"
+          <img src="hero tineco.webp" alt="Tineco FLOOR ONE Series hero banner" class="hero-img" loading="eager"
             fetchpriority="high" decoding="sync" />
         </picture>
       </div>
@@ -732,10 +800,9 @@
 
           <div class="product-card bg-white rounded-2xl p-2 sm:p-3 border border-tineco-border flex flex-col">
             <div class="relative w-full aspect-[3/4] rounded-xl mb-2 overflow-hidden bg-white">
-              <img
-                src="where-4-floors.jpg"
-                alt="Marble, Tiles & Wood" class="absolute inset-0 w-full h-full object-cover object-center block"
-                loading="lazy" decoding="async" />
+              <img src="where-4-floors.jpg" alt="Marble, Tiles & Wood"
+                class="absolute inset-0 w-full h-full object-cover object-center block" loading="lazy"
+                decoding="async" />
             </div>
             <h3 class="text-xs sm:text-sm font-semibold text-tineco-dark text-center mt-auto">Marble, Tiles &amp; Wood
             </h3>
@@ -928,11 +995,11 @@
               </picture>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
-              <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
+              <div class="relative aspect-[19/10] sm:aspect-[8/5] rounded-xl overflow-hidden bg-white">
                 <video
                   src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/i5/i5%20stectch%202.mp4"
                   controls muted loop playsinline preload="metadata"
-                  class="absolute inset-0 w-full h-full object-contain sm:object-cover"></video>
+                  class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/i5/i5%20right%20image.png"
@@ -954,11 +1021,11 @@
               </picture>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
-              <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
+              <div class="relative aspect-[19/10] sm:aspect-[8/5] rounded-xl overflow-hidden bg-white">
                 <video
                   src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20max/i6%20stretch.mp4"
                   controls muted loop playsinline preload="metadata"
-                  class="absolute inset-0 w-full h-full object-contain sm:object-cover"></video>
+                  class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20max/s6%20right%20image.png"
@@ -980,11 +1047,11 @@
               </picture>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
-              <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
+              <div class="relative aspect-[19/10] sm:aspect-[8/5] rounded-xl overflow-hidden bg-white">
                 <video
                   src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20power%20kit/power%20kit.mp4"
                   controls muted loop playsinline preload="metadata"
-                  class="absolute inset-0 w-full h-full object-contain sm:object-cover"></video>
+                  class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s6%20power%20kit/s6%20power%20right%20image.png"
@@ -1006,10 +1073,10 @@
               </picture>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mt-2">
-              <div class="relative aspect-video sm:aspect-[8/5] rounded-xl overflow-hidden bg-black">
+              <div class="relative aspect-[19/10] sm:aspect-[8/5] rounded-xl overflow-hidden bg-white">
                 <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s9/s9%20artist.MP4"
                   controls muted loop playsinline preload="metadata"
-                  class="absolute inset-0 w-full h-full object-contain sm:object-cover"></video>
+                  class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
               <img
                 src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/grid/s9/s9%20right%20image.png"
@@ -1032,56 +1099,6 @@
         </div>
 
         <div id="productGrid" class="flex flex-wrap justify-center gap-3 sm:gap-4"></div>
-      </div>
-    </section>
-    <section id="store-finder" aria-labelledby="store-finder-title"
-      class="page-section desktop-single-screen scroll-mt-16 bg-slate-50 border-y border-tineco-border">
-      <div class="w-full max-w-none px-2 sm:px-4">
-        <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] items-center">
-          <div class="flex flex-col justify-center py-6 sm:py-8 lg:py-8 lg:pr-8">
-            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-tineco-blue">Tineco Experience Stores</p>
-            <h2 id="store-finder-title" class="mt-2 text-2xl sm:text-3xl font-bold text-tineco-dark">Find a Store Near
-              You
-            </h2>
-            <p class="mt-2 max-w-xl text-sm leading-relaxed text-tineco-muted">
-              Explore Tineco store locations across India or use the nearby store finder for directions.
-            </p>
-
-            <div class="mt-6">
-              <h3 class="text-sm font-semibold text-tineco-dark">Store locations</h3>
-              <ul
-                class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 text-xs leading-relaxed text-tineco-muted">
-                <li><span class="block font-semibold text-tineco-dark">North</span>Mohali, Delhi, Noida, Gurugram,
-                  Jaipur,
-                  Lucknow</li>
-                <li><span class="block font-semibold text-tineco-dark">West &amp; Central</span>Ahmedabad, Gandhinagar,
-                  Vadodara, Surat, Mumbai, Thane, Kharghar, Indore, Nashik, Pune, Nagpur</li>
-                <li><span class="block font-semibold text-tineco-dark">South</span>Hyderabad, Bengaluru, Chennai,
-                  Coimbatore, Kochi, Thiruvananthapuram</li>
-                <li><span class="block font-semibold text-tineco-dark">East</span>Vijayawada, Visakhapatnam</li>
-              </ul>
-            </div>
-
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Tineco+Experience+Store+near+me"
-              target="_blank" rel="noopener noreferrer"
-              class="mt-6 inline-flex min-h-[48px] w-fit items-center justify-center gap-2 rounded-xl bg-tineco-blue px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-tineco-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue focus-visible:ring-offset-2">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-                aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M12 21s7-5.2 7-12a7 7 0 10-14 0c0 6.8 7 12 7 12z" />
-                <circle cx="12" cy="9" r="2.2" />
-              </svg>
-              Find Nearby Stores
-            </a>
-            <p class="mt-2 text-[11px] text-tineco-muted">Opens Google Maps to explore nearby Tineco stores.</p>
-          </div>
-
-          <div class="flex items-center justify-center bg-white py-4 sm:py-4">
-            <img src="Tineco_map.png" alt="Map showing Tineco store locations across India"
-              class="block w-full max-h-[56vh] object-contain object-center bg-white lg:max-h-[calc(100svh-var(--nav-height,64px)-3rem)]"
-              loading="lazy" decoding="async" />
-          </div>
-        </div>
       </div>
     </section>
   </main>
@@ -1109,7 +1126,7 @@
             <li><a href="#footer" class="hover:text-tineco-blue transition">Warranty Registration</a></li>
             <li><a href="#footer" class="hover:text-tineco-blue transition">Customer Policy</a></li>
             <li><a href="#smart-cleaning" class="hover:text-tineco-blue transition">Video Center</a></li>
-            <li><a href="#store-finder" class="hover:text-tineco-blue transition">Visit a Store</a></li>
+            <li><a href="#footer" class="hover:text-tineco-blue transition">Visit a Store</a></li>
             <li><a href="#footer" class="hover:text-tineco-blue transition">About Us</a></li>
           </ul>
         </div>
@@ -1175,7 +1192,7 @@
       <span class="block text-[9px] sm:text-[10px] font-semibold uppercase tracking-wide">Guaranteed Better Price</span>
       <a href="tel:18002584467" class="font-medium hover:underline">Call us on 1800 258 4467</a>
       <span aria-hidden="true"> or </span>
-      <a href="#store-finder" class="font-medium hover:underline">Visit our Store</a>
+      <a href="#footer" class="font-medium hover:underline">Visit our Store</a>
     </p>
   </div>
   <a href="tel:18002584467" aria-label="Call Tineco India"
@@ -1343,16 +1360,32 @@
 
         <p id="demoFormError" class="hidden text-xs font-medium text-red-600" role="alert"></p>
 
-        <button type="submit"
-          class="demo-submit-btn w-full min-h-[48px] px-4 rounded-xl text-white text-sm font-semibold shadow-md flex items-center justify-center gap-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
+        <button id="demoSubmitBtn" type="submit"
+          class="demo-submit-btn w-full min-h-[48px] px-4 rounded-xl text-white text-sm font-semibold shadow-md flex items-center justify-center gap-2 transition disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
           <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
             aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
-          <span>Book My Demo</span>
+          <span id="demoSubmitLabel">Book My Demo</span>
         </button>
       </form>
+
+      <div id="demoPlaneAnim" class="hidden mt-5 py-8 text-center overflow-hidden" aria-live="polite">
+        <div class="relative mx-auto w-full max-w-[300px] h-32 flex items-center justify-center">
+          <svg class="w-full h-full overflow-visible" viewBox="0 0 300 130" fill="none" aria-hidden="true">
+            <path class="demo-plane-trail" d="M22 112 Q 130 92, 275 18" stroke="#2563EB" stroke-width="2.5"
+              stroke-linecap="round" />
+          </svg>
+          <div class="demo-plane-icon absolute inset-0 flex items-center justify-center pointer-events-none">
+            <svg class="w-12 h-12 text-blue-600 drop-shadow-md" viewBox="0 0 24 24" fill="currentColor"
+              aria-hidden="true">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </div>
+        </div>
+        <p class="mt-1 text-sm font-semibold text-slate-700">Sending your demo request...</p>
+      </div>
 
       <div id="demoConfirmation" class="hidden mt-5 text-center space-y-3 py-2">
         <div class="mx-auto w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
@@ -1871,23 +1904,36 @@
       if (e.target === reelModal) closeReelModal();
     });
 
+    const DEMO_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzcwDxJnBh3XlWz67_-nv_90IC3I5xqsbFC_CPsTnNnMTYPagyXO4UP72k5y2zZrDeV/exec';
     const demoModal = document.getElementById('demoModal');
     const demoForm = document.getElementById('demoForm');
     const demoFullName = document.getElementById('demoFullName');
     const demoPhone = document.getElementById('demoPhone');
     const demoCity = document.getElementById('demoCity');
     const demoFormError = document.getElementById('demoFormError');
+    const demoSubmitBtn = document.getElementById('demoSubmitBtn');
+    const demoSubmitLabel = document.getElementById('demoSubmitLabel');
+    const demoPlaneAnim = document.getElementById('demoPlaneAnim');
     const demoConfirmation = document.getElementById('demoConfirmation');
     const demoConfirmationText = document.getElementById('demoConfirmationText');
     let lastDemoTrigger = null;
+    let selectedDemoProduct = '';
+    let isDemoSubmitting = false;
+    let demoPlaneTimer = null;
 
     function openDemoModal(productName, trigger) {
+      clearTimeout(demoPlaneTimer);
       lastDemoTrigger = trigger || null;
+      selectedDemoProduct = productName || '';
       demoForm.reset();
       demoFormError.textContent = '';
       demoFormError.classList.add('hidden');
+      demoSubmitBtn.disabled = false;
+      demoSubmitLabel.textContent = 'Book My Demo';
       demoForm.classList.remove('hidden');
+      demoPlaneAnim.classList.add('hidden');
       demoConfirmation.classList.add('hidden');
+      demoConfirmation.classList.remove('demo-confirm-enter');
       demoModal.classList.remove('hidden');
       demoModal.classList.add('flex');
       demoModal.setAttribute('aria-hidden', 'false');
@@ -1897,10 +1943,13 @@
 
     function closeDemoModal() {
       if (demoModal.classList.contains('hidden')) return;
+      clearTimeout(demoPlaneTimer);
+      demoPlaneAnim.classList.add('hidden');
       demoModal.classList.add('hidden');
       demoModal.classList.remove('flex');
       demoModal.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('overflow-hidden');
+      selectedDemoProduct = '';
       if (lastDemoTrigger && lastDemoTrigger.isConnected) lastDemoTrigger.focus();
       lastDemoTrigger = null;
     }
@@ -1909,8 +1958,10 @@
       demoPhone.value = demoPhone.value.replace(/\D/g, '').slice(0, 10);
     });
 
-    demoForm.addEventListener('submit', (e) => {
+    demoForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isDemoSubmitting) return;
+
       const name = demoFullName.value.trim();
       const phone = demoPhone.value.replace(/\D/g, '');
       const city = demoCity.value;
@@ -1935,9 +1986,65 @@
       }
 
       demoFormError.classList.add('hidden');
-      demoConfirmationText.textContent = `Thank you, ${name}. Our team will contact you at +91 ${phone} to schedule your product demo in ${city}.`;
-      demoForm.classList.add('hidden');
-      demoConfirmation.classList.remove('hidden');
+      isDemoSubmitting = true;
+      demoSubmitBtn.disabled = true;
+      demoSubmitLabel.textContent = 'Submitting...';
+
+      const formattedTimestamp = new Date().toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+      });
+
+      const payload = new URLSearchParams({
+        fullName: name,
+        phone,
+        city,
+        product: selectedDemoProduct,
+        source: window.location.href,
+        timestamp: formattedTimestamp
+      });
+
+      try {
+        await fetch(DEMO_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: payload
+        });
+        demoConfirmationText.textContent = `Thank you, ${name}. Our team will contact you at +91 ${phone} to schedule your product demo in ${city}.`;
+        demoForm.classList.add('hidden');
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          demoConfirmation.classList.remove('hidden');
+        } else {
+          // Restart CSS animations cleanly on every submission
+          demoPlaneAnim.classList.remove('hidden');
+          const planeIcon = demoPlaneAnim.querySelector('.demo-plane-icon');
+          const planeTrail = demoPlaneAnim.querySelector('.demo-plane-trail');
+          planeIcon.style.animation = 'none';
+          planeTrail.style.animation = 'none';
+          void demoPlaneAnim.offsetWidth;
+          planeIcon.style.animation = '';
+          planeTrail.style.animation = '';
+          demoPlaneTimer = setTimeout(() => {
+            if (demoModal.classList.contains('hidden')) return;
+            demoPlaneAnim.classList.add('hidden');
+            demoConfirmation.classList.remove('hidden');
+            demoConfirmation.classList.add('demo-confirm-enter');
+          }, 1250);
+        }
+      } catch (err) {
+        demoFormError.textContent = 'Could not submit right now. Please check your connection and try again.';
+        demoFormError.classList.remove('hidden');
+      } finally {
+        isDemoSubmitting = false;
+        demoSubmitBtn.disabled = false;
+        demoSubmitLabel.textContent = 'Book My Demo';
+      }
     });
 
     document.getElementById('closeDemoModalBtn').addEventListener('click', closeDemoModal);
@@ -1968,7 +2075,7 @@
         v.setAttribute('playsinline', '');
         v.setAttribute('webkit-playsinline', '');
         const p = v.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
+        if (p && typeof p.catch === 'function') p.catch(() => { });
       };
 
       const playVisible = () => {
