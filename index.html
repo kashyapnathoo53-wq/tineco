@@ -120,9 +120,8 @@
       }
 
       #where-to-use .product-card {
-        width: 100%;
-        max-width: calc(46vh * 0.75);
-        max-width: calc(46svh * 0.75);
+        width: fit-content;
+        max-width: 100%;
         margin-left: auto;
         margin-right: auto;
         padding: 0;
@@ -130,9 +129,24 @@
       }
 
       #where-to-use .product-card > div {
+        aspect-ratio: auto;
+        width: auto;
+        height: auto;
+        max-height: none;
         border-radius: 0;
         margin-bottom: 0;
-        max-height: none;
+        display: flex;
+        justify-content: center;
+      }
+
+      #where-to-use .product-card > div > img {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 46vh;
+        max-height: 46svh;
       }
 
       #where-to-use .product-card > h3 {
@@ -2156,8 +2170,8 @@
         </svg>
       </button>
       <h2 id="reelModalTitle" class="sr-only"></h2>
-      <video id="reelModalVideo" controls controlsList="nofullscreen noremoteplayback" disablePictureInPicture
-        playsinline preload="none"
+      <video id="reelModalVideo" autoplay controls controlsList="nofullscreen noremoteplayback" disablePictureInPicture
+        playsinline webkit-playsinline preload="none"
         class="block w-full max-h-[calc(100dvh-5rem)] aspect-[9/16] rounded-xl bg-black object-contain shadow-2xl"></video>
     </div>
   </div>
@@ -2501,7 +2515,21 @@
       if (active.type === 'image') {
         mediaWrap.innerHTML = `<img src="${active.media}" alt="${active.title}" class="absolute inset-0 w-full h-full ${fitClass} object-center block" loading="lazy" decoding="async" />`;
       } else {
-        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline preload="metadata" class="absolute inset-0 w-full h-full ${fitClass} object-center block"></video>`;
+        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full ${fitClass} object-center block"></video>`;
+        const tv = mediaWrap.querySelector('video');
+        if (tv) {
+          tv.muted = true;
+          tv.defaultMuted = true;
+          tv.volume = 0;
+          tv.playsInline = true;
+          tv.disableRemotePlayback = true;
+          tv.setAttribute('autoplay', '');
+          tv.setAttribute('muted', '');
+          tv.setAttribute('playsinline', '');
+          tv.setAttribute('webkit-playsinline', '');
+          const tp = tv.play();
+          if (tp && typeof tp.catch === 'function') tp.catch(() => { });
+        }
       }
 
       document.getElementById('techTitle').textContent = active.title;
@@ -3021,7 +3049,8 @@
     });
 
     function enableWhyTinecoAutoplay() {
-      const videos = Array.from(document.querySelectorAll('#why-tineco video, #smart-cleaning video, #series-bento video'));
+      const getVideos = () => Array.from(document.querySelectorAll('video:not(#reelModalVideo)'));
+      const videos = getVideos();
       const visible = new Set();
 
       const prepareVideo = (v) => {
@@ -3051,7 +3080,7 @@
       };
 
       const playVisible = () => {
-        videos.forEach((v) => {
+        getVideos().forEach((v) => {
           if (visible.has(v) || isInView(v)) {
             visible.add(v);
             if (v.paused) tryPlay(v);
