@@ -40,9 +40,9 @@
 
   <style>
     :root {
-      --top-bar-height: 32px;
-      --nav-height: 38px;
-      --bottom-bar-height: 26px;
+      --top-bar-height: 35px;
+      --nav-height: 32px;
+      --bottom-bar-height: 29px;
       --section-py: 18px;
       --section-title-mb: 12px;
     }
@@ -84,7 +84,7 @@
 
     @media (min-width: 640px) {
       :root {
-        --nav-height: 42px;
+        --nav-height: 36px;
         --section-py: 24px;
         --section-title-mb: 16px;
       }
@@ -683,18 +683,18 @@
 
   <!-- ================= STICKY HEADER (ANNOUNCEMENT BAR + FLUSH-LEFT LOGO) ================= -->
   <header class="sticky top-0 left-0 right-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-tineco-border">
-    <div class="w-full h-[32px] bg-[#003b83] text-white px-2 flex items-center justify-center border-b border-white/15 m-0">
+    <div class="w-full h-[35px] bg-[#003b83] text-white px-2 flex items-center justify-center border-b border-white/15 m-0">
       <p class="text-center text-[11px] sm:text-xs leading-none truncate">
         Want a Better Price? Just Call us or Visit our Store.
         <a href="tel:18003137163" class="font-bold underline hover:opacity-90">1800-313-7163</a>
       </p>
     </div>
-    <div class="w-full max-w-none h-[38px] sm:h-[42px] px-2 sm:px-4 flex items-center justify-between gap-2">
+    <div class="w-full max-w-none h-[32px] sm:h-[36px] px-2 sm:px-4 flex items-center justify-between gap-2">
 
       <!-- Left: Flush-Left Tineco India Logo -->
-      <a href="#top" class="flex items-center shrink-0 min-h-[32px] pr-2" aria-label="Tineco India Home">
+      <a href="#top" class="flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
         <img src="https://tinecoindia.in/images/logo.png" alt="Tineco India"
-          style="height: 20px; width: auto; display: block;" />
+          style="height: 18px; width: auto; display: block;" />
       </a>
 
       <!-- Center: Single-Row Desktop Navigation -->
@@ -702,7 +702,7 @@
         <!-- Products Dropdown -->
         <div class="nav-item relative">
           <button type="button"
-            class="min-h-[32px] px-2.5 rounded-lg text-sm font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
             aria-haspopup="true" aria-expanded="false">
             <span>Products</span>
             <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -744,7 +744,7 @@
         <!-- Accessories Dropdown -->
         <div class="nav-item relative">
           <button type="button"
-            class="min-h-[32px] px-2.5 rounded-lg text-sm font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
             aria-haspopup="true" aria-expanded="false">
             <span>Accessories</span>
             <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -777,7 +777,7 @@
         <!-- Support Dropdown -->
         <div class="nav-item relative">
           <button type="button"
-            class="min-h-[32px] px-2.5 rounded-lg text-sm font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
             aria-haspopup="true" aria-expanded="false">
             <span>Support</span>
             <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -803,7 +803,7 @@
 
         <!-- Visit a Store -->
         <a href="#footer"
-          class="min-h-[32px] px-2.5 rounded-lg text-sm font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center">
+          class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center">
           <span>Visit a Store</span>
         </a>
       </nav>
@@ -812,18 +812,18 @@
       <div class="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
 
         <button id="openCartBtn" type="button"
-          class="relative overflow-hidden w-8 h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition"
+          class="relative overflow-hidden w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition"
           aria-label="Open shopping cart">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
           <span id="cartBadge"
-            class="hidden absolute top-0.5 right-0.5 min-w-[16px] h-[16px] px-1 rounded-full bg-tineco-blue text-white text-[9px] font-bold flex items-center justify-center">0</span>
+            class="hidden absolute top-0 right-0 min-w-[14px] h-[14px] px-0.5 rounded-full bg-tineco-blue text-white text-[8px] font-bold flex items-center justify-center">0</span>
         </button>
 
         <button id="openMobileMenuBtn" type="button"
-          class="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface transition"
+          class="lg:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface transition"
           aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
           <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -1819,7 +1819,7 @@
 
   <!-- ================= STICKY PRICE / STORE BAR ================= -->
   <div id="stickyBottomBar" class="bg-[#003b83] text-white border-t border-white/20 px-2 flex items-center justify-center">
-    <p class="text-center text-[9.5px] sm:text-[11px] leading-none flex items-center justify-center whitespace-nowrap gap-1 sm:gap-1.5 min-h-[26px]">
+    <p class="text-center text-[10px] sm:text-xs leading-none flex items-center justify-center whitespace-nowrap gap-1 sm:gap-1.5 min-h-[29px]">
       <span class="font-semibold uppercase tracking-wide hidden sm:inline">Guaranteed Better Price</span>
       <span aria-hidden="true" class="opacity-60 hidden sm:inline">&middot;</span>
       <span class="font-semibold sm:hidden">Better Price:</span>
@@ -1847,15 +1847,15 @@
   <div id="callInfoModal"
     class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/45 p-4" role="dialog" aria-modal="true"
     aria-labelledby="callInfoTitle" aria-hidden="true">
-    <div class="w-full max-w-[440px] bg-white rounded-md shadow-2xl px-6 py-8 sm:px-8 sm:py-9 text-center">
-      <h2 id="callInfoTitle" class="text-xl sm:text-2xl font-semibold text-neutral-700 tracking-tight">
+    <div class="w-fit max-w-[calc(100%-24px)] bg-white rounded-md shadow-2xl px-5 py-4 text-center">
+      <h2 id="callInfoTitle" class="text-lg sm:text-xl font-semibold text-neutral-700 tracking-tight whitespace-nowrap">
         Call On : <a href="tel:18002588085" class="hover:text-tineco-blue transition">1800 258 8085</a>
       </h2>
-      <p class="mt-3 text-sm sm:text-base text-neutral-600 font-serif">
+      <p class="mt-1.5 text-xs sm:text-sm text-neutral-600 font-serif">
         Call us for more exciting offers
       </p>
       <button id="closeCallModalBtn" type="button"
-        class="mt-6 min-w-[92px] min-h-[42px] px-6 rounded bg-[#00A9D6] hover:bg-[#0093BA] text-white text-sm font-semibold font-serif shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A9D6] focus-visible:ring-offset-2">
+        class="mt-3 min-w-[76px] min-h-[34px] px-5 rounded bg-[#00A9D6] hover:bg-[#0093BA] text-white text-xs sm:text-sm font-semibold font-serif shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A9D6] focus-visible:ring-offset-2">
         OK
       </button>
     </div>
