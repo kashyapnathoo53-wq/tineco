@@ -35,7 +35,7 @@
   <style>
     :root {
       --top-bar-height: 35px;
-      --nav-height: 32px;
+      --nav-height: 44px;
       --bottom-bar-height: 29px;
       --chrome-h: calc(var(--top-bar-height) + var(--nav-height) + var(--bottom-bar-height));
       --vp-h: calc(100vh - var(--chrome-h));
@@ -51,7 +51,7 @@
 
     @media (min-width: 640px) {
       :root {
-        --nav-height: 36px;
+        --nav-height: 50px;
         --section-py: 14px;
         --section-title-mb: 12px;
       }
@@ -327,46 +327,61 @@
     }
 
     #productOverview #productHighlightsList {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
       width: 100%;
+      margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     #productOverview #productHighlightsList li {
-      display: flex;
-      align-items: flex-start;
-      background-color: #F5F6F8;
-      border: 1px solid #EAECEF;
-      border-radius: 0.65rem;
-      padding: 6px 8px;
-      font-size: 10.5px;
-      line-height: 1.28;
-      gap: 5px;
+      display: block !important;
+      background: transparent !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      color: #475569 !important;
+      font-weight: 400 !important;
       min-width: 0;
     }
 
     #productOverview #productHighlightsList li > span:first-child {
-      margin-top: 4px;
+      display: none !important;
     }
 
     #productOverview #productHighlightsList li > span:last-child {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      overflow-wrap: anywhere;
+      display: inline !important;
+      -webkit-line-clamp: unset !important;
+      -webkit-box-orient: initial !important;
+      overflow: visible !important;
+      overflow-wrap: break-word;
+      color: #475569 !important;
+      font-weight: 400 !important;
+    }
+
+    #productOverview #productHighlightsList li > span:last-child > strong {
+      font-weight: 700 !important;
+      color: #0f172a !important;
+      display: inline !important;
+    }
+
+    #productOverview #productHighlightsList li > span:last-child > strong > span {
+      display: inline !important;
     }
 
     @media (min-width: 640px) {
       #productOverview #productHighlightsList {
-        gap: 8px;
+        gap: 11px !important;
       }
 
       #productOverview #productHighlightsList li {
-        padding: 8px 10px;
-        font-size: 11.5px;
-        line-height: 1.32;
+        font-size: 14px !important;
+        line-height: 1.52 !important;
       }
     }
 
@@ -642,19 +657,22 @@
       }
 
       #productOverview #productHighlightsList {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 6px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 9px !important;
       }
 
       #productOverview #productHighlightsList li {
-        font-size: 11px !important;
-        line-height: 1.25 !important;
-        padding: 7px 8px !important;
-        align-items: center !important;
+        display: block !important;
+        font-size: 12.5px !important;
+        line-height: 1.48 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
       }
 
       #productOverview #productHighlightsList li > span:first-child {
-        margin-top: 0 !important;
+        display: none !important;
       }
 
 
@@ -726,16 +744,18 @@
     }
 
 
-    /* Hide verbose sentence tail on narrow phones so all 8 Key Highlights fit in 1 viewport */
-    @media (max-width: 639px) {
-      #productOverview #productHighlightsList li > span:last-child {
-        font-size: 0 !important;
-        line-height: 0 !important;
-      }
-      #productOverview #productHighlightsList li > span:last-child > strong {
-        font-size: 11px !important;
-        line-height: 1.25 !important;
-        display: inline !important;
+    /* Seamless #footer clearance above fixed #stickyBottomBar (zero overlap, zero white gap) */
+    body {
+      padding-bottom: 0 !important;
+    }
+
+    #footer {
+      padding-bottom: calc(var(--bottom-bar-height) + 22px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    @media (min-width: 640px) {
+      #footer {
+        padding-bottom: calc(var(--bottom-bar-height) + 24px + env(safe-area-inset-bottom, 0px)) !important;
       }
     }
 
@@ -829,7 +849,7 @@
   </style>
 </head>
 
-<body class="bg-white text-tineco-dark font-sans antialiased pb-8">
+<body class="bg-white text-tineco-dark font-sans antialiased pb-0">
 
   <!-- ================= STICKY HEADER (ANNOUNCEMENT BAR + TINECO NAVBAR) ================= -->
   <header class="sticky top-0 left-0 right-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-tineco-border">
@@ -840,12 +860,12 @@
         <a href="tel:18003137163" class="font-bold underline hover:opacity-90">1800-313-7163</a>
       </p>
     </div>
-    <div class="w-full max-w-none h-[32px] sm:h-[36px] px-2 sm:px-4 flex items-center justify-between gap-2">
+    <div class="w-full max-w-none h-[44px] sm:h-[50px] px-2 sm:px-4 flex items-center justify-between gap-2">
 
       <!-- Left: Flush-Left Tineco India Logo -->
       <a href="index.html" class="relative z-10 flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
         <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" loading="eager" decoding="sync"
-          class="block h-[20px] sm:h-[22px] w-auto max-w-none shrink-0 object-contain" />
+          class="block h-[22px] sm:h-[25px] w-auto max-w-none shrink-0 object-contain" />
       </a>
 
       <!-- Center: Single-Row Desktop Navigation (Exact Tineco Front-Page Navbar) -->
@@ -1469,6 +1489,30 @@
             <div class="faq-answer">
               <div class="faq-answer-inner">
                 <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">It includes FlashDry Self-Cleaning and an Automatic Water Recycling System for simplified upkeep.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">Does it have an LED headlight and swivel steering?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">Yes. It features an LED headlight to spot hidden dust under furniture and a 90&#176; swivel head with ReverseScrub and SmoothDrive technology for smooth maneuvering.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">Does it prevent long hair and pet fur from tangling?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">Yes. Its DualBlock Anti-Tangle design helps prevent long hair and pet fur from wrapping around the brush roller.</p>
               </div>
             </div>
           </div>

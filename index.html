@@ -41,7 +41,7 @@
   <style>
     :root {
       --top-bar-height: 35px;
-      --nav-height: 32px;
+      --nav-height: 44px;
       --bottom-bar-height: 29px;
       --section-py: 18px;
       --section-title-mb: 12px;
@@ -84,7 +84,7 @@
 
     @media (min-width: 640px) {
       :root {
-        --nav-height: 36px;
+        --nav-height: 50px;
         --section-py: 24px;
         --section-title-mb: 16px;
       }
@@ -158,52 +158,41 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-height: calc(100vh - var(--top-bar-height) - var(--nav-height) - var(--bottom-bar-height));
-      max-height: calc(100svh - var(--top-bar-height) - var(--nav-height) - var(--bottom-bar-height));
       overflow: hidden;
-      background-color: #FDFDFB;
+      background-color: #FFFFFF;
     }
 
     #opening-view .hero-section {
-      flex: 1 1 0%;
-      min-height: 0;
+      flex: 0 0 auto;
+      width: 100%;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #FDFDFB;
+      display: block;
+      background-color: #FFFFFF;
     }
 
     #opening-view .hero-wrap {
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      height: auto;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
 
     #opening-view .hero-picture {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
       width: 100%;
-      height: 100%;
-      min-height: 0;
+      height: auto;
       overflow: hidden;
-      background-color: #FDFDFB;
+      background-color: #FFFFFF;
     }
 
     #opening-view .hero-img {
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
       max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: center bottom;
-      background-color: #FDFDFB;
+      object-fit: cover;
+      object-position: center;
+      background-color: #FFFFFF;
     }
 
     #why-tineco .why-video-wrap {
@@ -358,10 +347,10 @@
       padding: 0;
       overflow: hidden;
       border-radius: 0.75rem;
-      border: 1px solid #ECEAE4;
+      border: 1px solid #0E3E7C;
       background:
-        radial-gradient(58% 92% at 72% 50%, #FFFFFF 0%, #FFFFFF 52%, rgba(255, 255, 255, 0) 100%),
-        linear-gradient(115deg, #FFFFFF 0%, #FDFDFB 28%, #FBFCF7 52%, #F8F9F4 78%, #F4F3EE 100%);
+        radial-gradient(66% 42% at 50% 79%, rgba(255, 255, 255, 0.96) 0%, rgba(235, 244, 255, 0.88) 42%, rgba(58, 126, 206, 0.32) 72%, rgba(9, 46, 98, 0) 100%),
+        linear-gradient(155deg, #06254E 0%, #0A3A75 40%, #1152A0 72%, #06254E 100%);
     }
 
     .bento-hero-arch {
@@ -414,7 +403,7 @@
       object-fit: contain;
       object-position: center;
       mix-blend-mode: multiply;
-      filter: brightness(1.04) contrast(1.05);
+      filter: brightness(1.03) contrast(1.06);
       display: block;
     }
 
@@ -428,6 +417,9 @@
     @media (min-width: 768px) {
       .bento-hero-frame {
         aspect-ratio: 1920 / 684;
+        background:
+          radial-gradient(40% 84% at 69% 52%, rgba(255, 255, 255, 0.96) 0%, rgba(235, 244, 255, 0.88) 38%, rgba(58, 126, 206, 0.3) 68%, rgba(9, 46, 98, 0) 100%),
+          linear-gradient(118deg, #06254E 0%, #0A3A75 34%, #1152A0 62%, #0A3A75 86%, #06254E 100%);
       }
 
       .bento-hero-inner {
@@ -444,13 +436,18 @@
 
       .bento-hero-topbar {
         grid-column: 1 / -1;
+        grid-row: 1;
         align-items: flex-start;
+        position: relative;
+        z-index: 2;
       }
 
       .bento-hero-left {
         grid-column: 1;
         grid-row: 2;
         padding-right: 0.5rem;
+        position: relative;
+        z-index: 2;
       }
 
       .bento-hero-media {
@@ -458,7 +455,7 @@
         grid-row: 1 / 3;
         height: 100%;
         min-height: 0;
-        padding: 0.25rem clamp(1rem, 8.5vw, 8.5rem) 0.25rem 0;
+        padding: 0.25rem clamp(3.5rem, 11.5vw, 11.5rem) 0.25rem 0;
       }
 
       .bento-hero-product-img {
@@ -762,13 +759,28 @@
       }
     }
 
+    /* Seamless #footer clearance above fixed #stickyBottomBar (zero overlap, zero white gap) */
+    body {
+      padding-bottom: 0 !important;
+    }
+
+    #footer {
+      padding-bottom: calc(var(--bottom-bar-height) + 22px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    @media (min-width: 640px) {
+      #footer {
+        padding-bottom: calc(var(--bottom-bar-height) + 24px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+
     summary::-webkit-details-marker {
       display: none;
     }
   </style>
 </head>
 
-<body class="bg-white text-tineco-dark font-sans antialiased pb-8">
+<body class="bg-white text-tineco-dark font-sans antialiased pb-0">
 
   <!-- ================= STICKY HEADER (ANNOUNCEMENT BAR + FLUSH-LEFT LOGO) ================= -->
   <header class="sticky top-0 left-0 right-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-tineco-border">
@@ -779,12 +791,12 @@
         <a href="tel:18003137163" class="font-bold underline hover:opacity-90">1800-313-7163</a>
       </p>
     </div>
-    <div class="w-full max-w-none h-[32px] sm:h-[36px] px-2 sm:px-4 flex items-center justify-between gap-2">
+    <div class="w-full max-w-none h-[44px] sm:h-[50px] px-2 sm:px-4 flex items-center justify-between gap-2">
 
       <!-- Left: Flush-Left Tineco India Logo -->
       <a href="#top" class="relative z-10 flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
         <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" loading="eager" decoding="sync"
-          class="block h-[20px] sm:h-[22px] w-auto max-w-none shrink-0 object-contain" />
+          class="block h-[22px] sm:h-[25px] w-auto max-w-none shrink-0 object-contain" />
       </a>
 
       <!-- Center: Single-Row Desktop Navigation -->
@@ -1071,9 +1083,9 @@
       <section class="hero-section" aria-label="Tineco India Hero Banner">
         <div class="hero-wrap p-0">
           <picture class="hero-picture">
-            <!-- Mobile asset: Tineco_M_hero.jpg (1000x1300) -->
-            <source media="(max-width: 767px)" srcset="Tineco_M_hero.jpg" />
-            <img src="hero-tineco-desktop.jpg?v=4" alt="Tineco FLOOR ONE Series hero banner" class="hero-img"
+            <!-- Mobile asset: hero-newyear-mobile.jpg (1000x1300) -->
+            <source media="(max-width: 767px)" srcset="hero-newyear-mobile.jpg" />
+            <img src="hero-newyear-desktop.jpg" alt="Tineco New Year Sale — FLOOR ONE Series hero banner" class="hero-img"
               loading="eager" fetchpriority="high" decoding="sync" />
           </picture>
         </div>
@@ -1249,6 +1261,223 @@
       </div>
     </section>
 
+
+    <!-- 3B. BOOK YOUR FREE DEMO + FROOTLE EXPERIENCE STORES (Fits Together in One Desktop Viewport) -->
+    <section id="demo-and-stores" class="page-section bg-white border-b border-tineco-border">
+      <div class="w-full max-w-[1280px] mx-auto px-3 sm:px-5 py-3 lg:py-2.5 flex flex-col justify-center">
+
+        <!-- TOP: Book your Free Demo -->
+        <div id="book-demo-section" class="w-full pb-3 lg:pb-2.5 border-b border-tineco-border">
+          <h2 class="text-center text-lg sm:text-xl lg:text-[22px] font-bold text-tineco-dark tracking-tight mb-2.5 lg:mb-2">Book your Free Demo</h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-center">
+            <!-- Left: Frootle Storefront Photo -->
+            <div class="lg:col-span-4 flex justify-center lg:justify-start">
+              <div class="w-full max-w-[420px] lg:max-w-[300px] aspect-[4/3] rounded-xl overflow-hidden border border-tineco-border bg-tineco-surface shadow-sm">
+                <img src="frootle-store.jpg" alt="Frootle Experience Store — A House of Global Electronic Brands"
+                  loading="eager" decoding="sync" class="w-full h-full object-cover" />
+              </div>
+            </div>
+
+            <!-- Middle: Benefits & Find Store Button -->
+            <div class="lg:col-span-4 flex flex-col justify-center">
+              <h3 class="text-base sm:text-lg font-bold text-tineco-dark tracking-tight mb-2 lg:mb-1.5">Experience Before you buy</h3>
+              <ul class="space-y-2 lg:space-y-1.5 text-xs sm:text-[13px] text-tineco-dark">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-[#003b83] flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.415 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.415 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span>Experience the complete range.</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-[#003b83] flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.415 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.415 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span>Personal guidance to select the right product for you.</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-slate-100 text-[#003b83] flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                      <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.25 7.25a1 1 0 01-1.415 0l-3.25-3.25a1 1 0 111.414-1.42l2.543 2.544 6.543-6.544a1 1 0 011.415 0z" clip-rule="evenodd" />
+                    </svg>
+                  </span>
+                  <span>Guaranteed Lowest Price.</span>
+                </li>
+              </ul>
+
+              <button id="openStoreMapBtn" type="button"
+                class="mt-3 lg:mt-3 w-full sm:w-fit inline-flex items-center justify-center gap-2 min-h-[38px] lg:min-h-[34px] px-4 rounded-lg border border-slate-300 bg-[#f8fafc] hover:bg-slate-100 text-xs sm:text-[13px] font-semibold text-[#003b83] transition shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+                </svg>
+                <span>Find Store Near Me / View Map</span>
+              </button>
+            </div>
+
+            <!-- Right: Compact Schedule Demo Form Card -->
+            <div class="lg:col-span-4">
+              <div class="rounded-xl border border-tineco-border bg-white shadow-sm p-3.5 lg:p-3 max-w-md lg:max-w-none mx-auto">
+                <h3 class="text-center text-sm font-bold text-tineco-dark mb-2">Schedule Demo</h3>
+
+                <form id="homeDemoForm" class="space-y-2 lg:space-y-1.5" novalidate>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-2">
+                    <div>
+                      <label for="homeDemoName" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">Name</label>
+                      <input id="homeDemoName" name="fullName" type="text" placeholder="Eg. Manish Kumar" autocomplete="name" required
+                        class="w-full h-[34px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-tineco-blue focus:ring-2 focus:ring-tineco-blue/20 transition" />
+                    </div>
+                    <div>
+                      <label for="homeDemoPhone" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">Contact Number</label>
+                      <input id="homeDemoPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="Eg. 9876543210" autocomplete="tel-national" required
+                        class="w-full h-[34px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-tineco-blue focus:ring-2 focus:ring-tineco-blue/20 transition" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="homeDemoCity" class="block text-[10.5px] font-semibold text-slate-700 mb-0.5">Location</label>
+                    <select id="homeDemoCity" name="city" required
+                      class="w-full h-[34px] px-2.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 outline-none focus:border-tineco-blue focus:ring-2 focus:ring-tineco-blue/20 transition">
+                      <option value="">Select Your City</option>
+            <optgroup label="Punjab">
+              <option value="Mohali, Punjab">Mohali</option>
+            </optgroup>
+            <optgroup label="Delhi">
+              <option value="Delhi">Delhi</option>
+            </optgroup>
+            <optgroup label="Uttar Pradesh">
+              <option value="Noida, Uttar Pradesh">Noida</option>
+              <option value="Lucknow, Uttar Pradesh">Lucknow</option>
+            </optgroup>
+            <optgroup label="Haryana">
+              <option value="Gurugram, Haryana">Gurugram</option>
+            </optgroup>
+            <optgroup label="Rajasthan">
+              <option value="Jaipur, Rajasthan">Jaipur</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option value="Gandhinagar, Gujarat">Gandhinagar</option>
+              <option value="Ahmedabad, Gujarat">Ahmedabad</option>
+              <option value="Vadodara, Gujarat">Vadodara</option>
+              <option value="Surat, Gujarat">Surat</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option value="Indore, Madhya Pradesh">Indore</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option value="Mumbai - Ghatkopar, Maharashtra">Mumbai - Ghatkopar</option>
+              <option value="Mumbai - Borivali, Maharashtra">Mumbai - Borivali</option>
+              <option value="Thane, Maharashtra">Thane</option>
+              <option value="Kharghar, Maharashtra">Kharghar</option>
+              <option value="Nashik, Maharashtra">Nashik</option>
+              <option value="Pune - Hinjewadi, Maharashtra">Pune - Hinjewadi</option>
+              <option value="Pune - Balewadi, Maharashtra">Pune - Balewadi</option>
+              <option value="Pune - Viman Nagar, Maharashtra">Pune - Viman Nagar</option>
+              <option value="Nagpur, Maharashtra">Nagpur</option>
+            </optgroup>
+            <optgroup label="Telangana">
+              <option value="Hyderabad - Hafeezpet, Telangana">Hyderabad - Hafeezpet</option>
+              <option value="Hyderabad - Gachibowli, Telangana">Hyderabad - Gachibowli</option>
+              <option value="Hyderabad - Kompally, Telangana">Hyderabad - Kompally</option>
+              <option value="Hyderabad - Hastinapuram, Telangana">Hyderabad - Hastinapuram</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh">
+              <option value="Vijayawada, Andhra Pradesh">Vijayawada</option>
+              <option value="Visakhapatnam, Andhra Pradesh">Visakhapatnam</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option value="Bengaluru - RR Nagar, Karnataka">Bengaluru - RR Nagar</option>
+              <option value="Bengaluru - Kalyan Nagar, Karnataka">Bengaluru - Kalyan Nagar</option>
+              <option value="Bengaluru - Whitefield, Karnataka">Bengaluru - Whitefield</option>
+              <option value="Bengaluru - HSR Layout, Karnataka">Bengaluru - HSR Layout</option>
+              <option value="Bengaluru - NTI Layout, Karnataka">Bengaluru - NTI Layout</option>
+            </optgroup>
+            <optgroup label="Tamil Nadu">
+              <option value="Chennai - Tambaram, Tamil Nadu">Chennai - Tambaram</option>
+              <option value="Chennai - Anna Nagar, Tamil Nadu">Chennai - Anna Nagar</option>
+              <option value="Coimbatore, Tamil Nadu">Coimbatore</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option value="Kochi, Kerala">Kochi</option>
+              <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram</option>
+            </optgroup>
+                    </select>
+                  </div>
+
+                  <p id="homeDemoError" class="hidden text-[11px] font-medium text-red-600" role="alert"></p>
+
+                  <button id="homeDemoSubmitBtn" type="submit"
+                    class="w-full h-[36px] px-4 rounded-lg bg-[#1d4b8f] hover:bg-[#003b83] text-white text-xs font-semibold shadow-sm transition disabled:opacity-70 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue focus-visible:ring-offset-2">
+                    <span id="homeDemoSubmitLabel">Book My Demo</span>
+                  </button>
+                </form>
+
+                <div id="homeDemoSuccess" class="hidden text-center py-3 space-y-2">
+                  <div class="mx-auto w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <p class="text-xs font-bold text-slate-900">Demo Request Confirmed!</p>
+                  <button id="homeDemoResetBtn" type="button"
+                    class="w-full h-[34px] px-3 rounded-lg bg-[#1d4b8f] hover:bg-[#003b83] text-white text-xs font-semibold transition">
+                    Book Another Demo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM: Frootle India Experience Store Directory -->
+        <div id="experience-stores" class="w-full pt-2.5 lg:pt-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2 lg:mb-1.5">
+            <p class="text-xs sm:text-[13px] font-bold text-tineco-dark text-center sm:text-left lg:text-center lg:flex-1 leading-snug">
+              Visit our exclusive Experience Stores for live product demonstrations and expert guidance.
+            </p>
+            <div class="flex justify-center sm:justify-end shrink-0">
+              <label for="storeCityFilter" class="sr-only">Filter Experience Stores by City</label>
+              <select id="storeCityFilter"
+                class="h-[32px] min-w-[140px] px-2.5 rounded-lg border border-slate-300 bg-white text-xs font-medium text-tineco-dark outline-none focus:border-tineco-blue focus:ring-2 focus:ring-tineco-blue/20 transition">
+                <option value="">Select City</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-center">
+            <!-- Left: India Map -->
+            <div class="lg:col-span-5 flex flex-col items-center justify-center">
+              <h3 class="text-sm sm:text-base font-bold text-tineco-dark mb-1 text-center">Frootle India Experience Store</h3>
+              <img src="Tineco_map.png" alt="Frootle India Experience Store Locations Map"
+                loading="eager" decoding="sync" class="w-full max-w-[340px] lg:max-w-[390px] lg:max-h-[370px] h-auto object-contain mx-auto" />
+            </div>
+
+            <!-- Right: 3x3 Store Cards Grid + Pagination -->
+            <div class="lg:col-span-7 flex flex-col items-center justify-center">
+              <div id="storeCardsGrid" class="w-full grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+              <div id="storePagination" class="mt-2.5 flex items-center justify-center gap-2.5">
+                <button id="storePrevBtn" type="button" aria-label="Previous stores page"
+                  class="w-7 h-7 rounded-full border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed text-slate-700 flex items-center justify-center transition text-xs">
+                  &#8592;
+                </button>
+                <div id="storeDots" class="flex items-center gap-1.5"></div>
+                <button id="storeNextBtn" type="button" aria-label="Next stores page"
+                  class="w-7 h-7 rounded-full border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed text-slate-700 flex items-center justify-center transition text-xs">
+                  &#8594;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- 4. WHERE CAN YOU USE IT? (Edge-to-Edge Filled Images & Spotlight Hover) -->
     <section id="where-to-use"
       class="page-section section-spaced desktop-single-screen bg-tineco-surface border-b border-tineco-border">
@@ -1322,15 +1551,14 @@
             <button type="button"
               class="reel-open group relative block w-full aspect-[9/16] mx-auto rounded-xl mb-1.5 overflow-hidden bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
               data-reel-src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/1.mp4"
-              data-reel-title="FLOOR ONE i5 Stretch Plus II" aria-label="Play reel: FLOOR ONE i5 Stretch Plus II">
+              data-reel-title="iLoop™ Smart Sensor" aria-label="Play reel: iLoop™ Smart Sensor">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/1.mp4" autoplay
                 muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"
                 class="absolute inset-0 w-full h-full object-cover block pointer-events-none"></video>
               <span class="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20"
                 aria-hidden="true"></span>
             </button>
-            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">FLOOR ONE i5
-              Stretch Plus II</h3>
+            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">iLoop™ Smart Sensor</h3>
             <p class="text-[10px] sm:text-[11px] text-tineco-muted leading-tight truncate">Powerful cleaning from dry
               dust to wet spills.</p>
           </article>
@@ -1340,16 +1568,14 @@
             <button type="button"
               class="reel-open group relative block w-full aspect-[9/16] mx-auto rounded-xl mb-1.5 overflow-hidden bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
               data-reel-src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/2.mp4"
-              data-reel-title="FLOOR ONE Switch S6 Power Kit" aria-label="Play reel: FLOOR ONE Switch S6 Power Kit">
+              data-reel-title="140°C Hyper-Steam" aria-label="Play reel: 140°C Hyper-Steam">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/2.mp4" autoplay
                 muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"
                 class="absolute inset-0 w-full h-full object-cover block pointer-events-none"></video>
               <span class="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20"
                 aria-hidden="true"></span>
             </button>
-            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">FLOOR ONE Switch S6
-              Power Kit
-            </h3>
+            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">140°C Hyper-Steam</h3>
             <p class="text-[10px] sm:text-[11px] text-tineco-muted leading-tight truncate">Vacuum, mop and steam for a
               cleaner home.</p>
           </article>
@@ -1359,15 +1585,14 @@
             <button type="button"
               class="reel-open group relative block w-full aspect-[9/16] mx-auto rounded-xl mb-1.5 overflow-hidden bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
               data-reel-src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/3.mp4"
-              data-reel-title="FLOOR ONE S6 Stretch Max" aria-label="Play reel: FLOOR ONE S6 Stretch Max">
+              data-reel-title="MHCBS™ Fresh-Water Rinse" aria-label="Play reel: MHCBS™ Fresh-Water Rinse">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/3.mp4" autoplay
                 muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"
                 class="absolute inset-0 w-full h-full object-cover block pointer-events-none"></video>
               <span class="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20"
                 aria-hidden="true"></span>
             </button>
-            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">FLOOR ONE S6
-              Stretch Max</h3>
+            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">MHCBS™ Fresh-Water Rinse</h3>
             <p class="text-[10px] sm:text-[11px] text-tineco-muted leading-tight truncate">From sticky spills to
               stubborn everyday stains.</p>
           </article>
@@ -1377,16 +1602,14 @@
             <button type="button"
               class="reel-open group relative block w-full aspect-[9/16] mx-auto rounded-xl mb-1.5 overflow-hidden bg-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
               data-reel-src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/4.mp4"
-              data-reel-title="FLOOR ONE S9 Artist Steam Pro" aria-label="Play reel: FLOOR ONE S9 Artist Steam Pro">
+              data-reel-title="180° Lay-Flat & Edge Care" aria-label="Play reel: 180° Lay-Flat & Edge Care">
               <video src="https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/4.mp4" autoplay
                 muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1"
                 class="absolute inset-0 w-full h-full object-cover block pointer-events-none"></video>
               <span class="absolute inset-0 bg-black/10 transition-colors group-hover:bg-black/20"
                 aria-hidden="true"></span>
             </button>
-            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">FLOOR ONE S9 Artist
-              Steam Pro
-            </h3>
+            <h3 class="text-[11px] sm:text-xs font-semibold text-tineco-dark leading-tight truncate">180° Lay-Flat &amp; Edge Care</h3>
             <p class="text-[10px] sm:text-[11px] text-tineco-muted leading-tight truncate">A smarter way to clean every
               corner.</p>
           </article>
@@ -1399,49 +1622,42 @@
     </section>
 
     <!-- 6. TINECO TECHNOLOGY INTERACTIVE TABS -->
+    <!-- 6. TINECO TECHNOLOGY (Interactive 3-Column Showcase) -->
     <section id="technology"
-      class="page-section section-spaced desktop-single-screen bg-tineco-surface border-b border-tineco-border">
-      <div class="w-full max-w-none px-2 sm:px-4">
-        <div class="text-center max-w-2xl mx-auto section-heading">
-          <h2 class="text-lg sm:text-2xl font-bold text-tineco-dark">Tineco Technology</h2>
+      class="page-section py-2.5 sm:py-3 bg-white border-b border-tineco-border">
+      <div class="w-full max-w-[1280px] mx-auto px-3 sm:px-5">
+        <div class="text-center max-w-2xl mx-auto mb-2.5 sm:mb-3">
+          <h2 class="text-2xl sm:text-3xl font-bold text-tineco-dark tracking-tight leading-none">Tineco Technology</h2>
         </div>
-
-        <div id="techTabs" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pb-1.5" role="tablist"
-          aria-label="Tineco Technology Tabs"></div>
 
         <div id="techPanel"
-          class="mt-2 bg-white rounded-2xl border border-tineco-border p-3 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
-          <div class="lg:col-span-6">
+          class="bg-white rounded-2xl border border-tineco-border shadow-sm p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
+          <!-- Left: Active Video/Image + Feature Card -->
+          <div class="lg:col-span-4 flex flex-col">
             <div id="techMediaWrap"
-              class="relative w-full aspect-[19/10] max-h-[48svh] rounded-xl overflow-hidden bg-white touch-pan-y">
+              class="relative w-full aspect-[19/10] rounded-xl overflow-hidden bg-transparent border border-tineco-border touch-pan-y">
             </div>
-            <p class="mt-1 text-center text-[11px] text-tineco-muted sm:hidden">Swipe left or right to explore</p>
+            <div class="mt-3 rounded-xl bg-tineco-surface border border-tineco-border p-4 space-y-2.5">
+              <h3 id="techTitle"
+                class="text-base sm:text-lg font-bold text-tineco-dark tracking-tight leading-snug"></h3>
+              <p id="techDesc" class="text-xs sm:text-[13px] text-tineco-muted leading-relaxed"></p>
+              <div id="techBullets" class="flex flex-wrap gap-2 pt-0.5"></div>
+            </div>
           </div>
-          <div class="lg:col-span-6 space-y-2 sm:space-y-3 lg:px-4">
-            <h3 id="techTitle"
-              class="text-2xl sm:text-3xl lg:text-4xl font-bold text-tineco-dark tracking-tight leading-tight"></h3>
-            <p id="techSubtitle" class="text-sm sm:text-base lg:text-lg font-semibold text-tineco-dark/80"></p>
-            <p id="techDesc" class="text-sm sm:text-base lg:text-lg text-tineco-muted leading-relaxed"></p>
-          </div>
-        </div>
 
-        <div class="mt-2.5 flex items-center justify-center gap-3" aria-label="Technology slide navigation">
-          <button id="techPrevBtn" type="button"
-            class="w-9 h-9 rounded-full bg-white border border-tineco-border text-tineco-dark hover:border-tineco-blue hover:text-tineco-blue shadow-sm flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
-            aria-label="Previous technology slide">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-          <button id="techNextBtn" type="button"
-            class="w-9 h-9 rounded-full bg-white border border-tineco-border text-tineco-dark hover:border-tineco-blue hover:text-tineco-blue shadow-sm flex items-center justify-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue"
-            aria-label="Next technology slide">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
-              aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
+          <!-- Right: Interactive 6-Node Selector Flanking Center Product -->
+          <div class="lg:col-span-8 min-w-0 overflow-hidden">
+            <div class="hidden lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(210px,285px)_minmax(0,1fr)] gap-3 items-center min-w-0">
+              <div id="techNodesLeft" class="flex flex-col justify-between gap-7 min-w-0"></div>
+              <div class="flex items-center justify-center min-w-0 overflow-hidden">
+                <img src="product-i5.jpg" alt="Tineco FLOOR ONE Wet-Dry Vacuum"
+                  loading="eager" decoding="sync" class="w-full max-w-[285px] max-h-[395px] h-auto object-contain mx-auto block" />
+              </div>
+              <div id="techNodesRight" class="flex flex-col justify-between gap-7 min-w-0"></div>
+            </div>
+            <!-- Mobile / Tablet 2x3 Selector Grid -->
+            <div id="techNodesMobile" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 lg:hidden"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1462,7 +1678,7 @@
                   autoplay controls muted loop playsinline webkit-playsinline preload="auto"
                   class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
-              <img src="bento-1-features-gold.jpg" alt="FLOOR ONE i5 Stretch Plus II feature highlights"
+              <img src="bento-1-features-gold.jpg?v=3" alt="FLOOR ONE i5 Stretch Plus II feature highlights"
                 class="block w-full h-full min-h-0 aspect-[8/5] object-contain bg-white rounded-xl border border-tineco-border"
                 loading="lazy" decoding="async" />
             </div>
@@ -1481,7 +1697,7 @@
                   autoplay controls muted loop playsinline webkit-playsinline preload="auto"
                   class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
-              <img src="bento-2-features-gold.jpg" alt="FLOOR ONE Switch S6 feature highlights"
+              <img src="bento-2-features-gold.jpg?v=3" alt="FLOOR ONE Switch S6 feature highlights"
                 class="block w-full h-full min-h-0 aspect-[8/5] object-contain bg-white rounded-xl border border-tineco-border"
                 loading="lazy" decoding="async" />
             </div>
@@ -1500,7 +1716,7 @@
                   autoplay controls muted loop playsinline webkit-playsinline preload="auto"
                   class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
-              <img src="bento-3-features-gold.jpg?v=2" alt="FLOOR ONE Switch S6 Power Kit feature highlights"
+              <img src="bento-3-features-gold.jpg?v=3" alt="FLOOR ONE Switch S6 Power Kit feature highlights"
                 class="block w-full h-full min-h-0 aspect-[8/5] object-contain bg-white rounded-xl border border-tineco-border"
                 loading="lazy" decoding="async" />
             </div>
@@ -1518,7 +1734,7 @@
                   autoplay controls muted loop playsinline webkit-playsinline preload="auto"
                   class="absolute inset-0 w-full h-full object-cover object-center"></video>
               </div>
-              <img src="bento-4-features-gold.jpg" alt="FLOOR ONE S9 Artist Steam Pro feature highlights"
+              <img src="bento-4-features-gold.jpg?v=3" alt="FLOOR ONE S9 Artist Steam Pro feature highlights"
                 class="block w-full h-full min-h-0 aspect-[8/5] object-contain bg-white rounded-xl border border-tineco-border"
                 loading="lazy" decoding="async" />
             </div>
@@ -2320,6 +2536,55 @@
     </div>
   </div>
 
+  <!-- ================= STORE LOCATIONS MAP MODAL ================= -->
+  <div id="storeMapModal" class="fixed inset-0 z-[95] hidden items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="storeMapModalTitle" aria-hidden="true">
+    <div class="relative w-full max-w-3xl max-h-[90dvh] bg-white rounded-2xl border border-tineco-border shadow-2xl overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-tineco-border shrink-0">
+        <h3 id="storeMapModalTitle" class="text-base sm:text-lg font-bold text-tineco-dark">Frootle Experience Store Locations</h3>
+        <button id="closeStoreMapBtn" type="button"
+          class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition"
+          aria-label="Close store map">
+          <span class="text-lg leading-none" aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 overflow-y-auto flex items-center justify-center bg-white">
+        <img src="Tineco_map.png" alt="Frootle India Store Locations Map" class="w-full h-auto max-h-[72dvh] object-contain" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STORE DETAILS MODAL ================= -->
+  <div id="storeDetailsModal" class="fixed inset-0 z-[96] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="storeDetailsTitle" aria-hidden="true">
+    <div class="relative w-full max-w-md bg-white rounded-2xl border border-tineco-border shadow-2xl overflow-hidden">
+      <button id="closeStoreDetailsBtn" type="button"
+        class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 shadow flex items-center justify-center transition"
+        aria-label="Close store details">
+        <span class="text-lg leading-none" aria-hidden="true">&times;</span>
+      </button>
+      <div class="w-full aspect-[4/3] bg-tineco-surface overflow-hidden">
+        <img src="frootle-store.jpg" alt="Frootle Experience Store" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-5 space-y-3">
+        <div>
+          <h3 id="storeDetailsTitle" class="text-lg font-bold text-tineco-dark leading-snug">Frootle Store</h3>
+          <p id="storeDetailsState" class="text-xs text-tineco-muted mt-0.5"></p>
+        </div>
+        <p class="text-xs text-tineco-muted leading-relaxed">
+          Visit for a live hands-on demo and expert guidance. Toll-free support:
+          <a href="tel:18002584467" class="font-semibold text-[#003b83] hover:underline">1800 258 4467</a>
+        </p>
+        <div class="flex gap-2 pt-1">
+          <button id="storeDetailsBookBtn" type="button"
+            class="flex-1 min-h-[42px] px-4 rounded-xl bg-[#1d4b8f] hover:bg-[#003b83] text-white text-xs sm:text-sm font-semibold transition">
+            Book Demo at This Store
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ================= SLIDE-OUT CART DRAWER ================= -->
   <div id="cartBackdrop" class="fixed inset-0 bg-black/40 z-50 hidden" aria-hidden="true"></div>
   <aside id="cartDrawer"
@@ -2358,59 +2623,87 @@
     const TECH_TABS = [
       {
         id: 'sensor',
-        label: 'Sensor',
-        title: 'iLoop™ Smart Sensor',
+        label: 'iLoop™ Sensor',
+        title: 'iLoop™ Smart Sensor Tech',
         subtitle: 'Smart debris detection',
-        desc: 'The iLoop™ sensor reads wet and dry debris in real time, then automatically adjusts suction power and water flow to suit the mess. That helps the cleaner respond as it moves between lighter dust and heavier spills, without requiring manual setting changes.',
+        desc: 'Automatically detects wet and dry debris, dynamically modulating suction power and water flow in real time for effortless efficiency.',
+        bullets: ['Real-time AI Adjustment', 'Battery Optimization'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/1.webp',
         type: 'video',
         media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/iloop.mp4',
-        fit: 'cover'
+        fit: 'cover',
+        aspect: '478 / 264',
+        zoom: 1.04
       },
       {
         id: 'water',
-        label: 'Water',
-        title: 'MHCBS™ Fresh-Water',
+        label: 'MHCBS™ Water',
+        title: 'MHCBS™ Fresh-Water System',
         subtitle: 'Fresh-water washing',
-        desc: 'MHCBS™ keeps clean water flowing to the brush roller while a scraper sends dirty water into a separate tank. By separating clean and used water during the pass, it helps the roller keep washing with fresh water instead of pushing collected grime back onto the floor.',
-        type: 'image',
-        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/2.webp'
+        desc: 'Keeps clean water flowing to the brush roller while scraping dirty water into a separate tank so every pass washes with fresh water.',
+        bullets: ['Continuous Clean Rinse', 'Dual-Tank Separation'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/2.webp',
+        type: 'video',
+        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/MHCBS.mp4',
+        fit: 'cover',
+        aspect: '478 / 264',
+        zoom: 1.04
       },
       {
         id: 'edge',
-        label: 'Edge',
-        title: 'Edge Precision',
-        subtitle: 'Flush skirting board glide',
-        desc: 'The brush is designed to reach within 5 mm of walls and skirting boards. Its edge-cleaning profile helps lift dust and spills along room boundaries and into corners that are easy to miss with a standard pass.',
+        label: 'Edge Clean',
+        title: 'Edge Precision Clean',
+        subtitle: 'Flush baseboard glide',
+        desc: 'Engineered to reach tightly along skirting boards, walls, and corners to lift hidden dust and sticky spills in a single smooth pass.',
+        bullets: ['Close-Wall Coverage', 'Corner Dirt Pickup'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/3.webp',
         type: 'video',
-        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/edge%20by%20edge.webm'
+        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/edge%20by%20edge.webm',
+        fit: 'cover',
+        aspect: '848 / 478',
+        zoom: 1.0
       },
       {
         id: 'dry',
-        label: 'Dry',
+        label: 'Self-Drying',
         title: 'Self-Drying System',
         subtitle: 'Centrifugal spin dry',
-        desc: 'After self-cleaning, the roller spins at high speed to remove excess moisture from the brush and internal air ducts. The self-drying cycle helps reduce lingering dampness and supports a fresher roller between cleaning sessions.',
+        desc: 'Spins the roller at high speed after self-cleaning to expel excess moisture from the brush and internal ducts, keeping it fresher.',
+        bullets: ['Hands-Free Rinse Cycle', 'Reduced Damp Odors'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/5.webp',
         type: 'video',
-        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/self%20cleaning.mp4'
+        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/self%20cleaning.mp4',
+        fit: 'cover',
+        aspect: '848 / 448',
+        zoom: 1.0
       },
       {
         id: 'brush',
-        label: 'Brush',
+        label: 'Zero-Tangle',
         title: 'Zero-Tangle Brush',
         subtitle: 'Anti-wrap roller',
-        desc: 'A comb-tooth scraper lifts pet and human hair from the brush roller and guides it into the suction path before it can wrap around the roller. This helps reduce tangles during cleaning and makes post-cleaning brush care easier.',
+        desc: 'A comb-tooth scraper lifts hair and pet fur straight into the suction path before it can wrap around the brush roller.',
+        bullets: ['Pet-Friendly Design', 'Easy Roller Care'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/4.webp',
         type: 'video',
-        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/antitangle.mp4'
+        media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/smart%20cleaning%20in%20action/antitangle.mp4',
+        fit: 'cover',
+        aspect: '848 / 448',
+        zoom: 1.0
       },
       {
         id: 'suction',
-        label: 'Suction',
-        title: 'Powerful Suction',
+        label: 'Powerful Suction',
+        title: 'Powerful Suction Motor',
         subtitle: 'Deep dirt extraction',
-        desc: 'The high-efficiency brushless motor delivers up to 20,000 Pa of suction to pull embedded grime, sticky spills, and debris from sealed hard floors. Focused suction helps pick up messes as the brush works across the surface, so less residue is left behind.',
+        desc: 'High-efficiency brushless suction pulls embedded dust, crumbs, and sticky wet spills cleanly off sealed hard floors.',
+        bullets: ['20,000Pa+ Deep Pickup', 'Wet & Dry Removal'],
+        thumb: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/technology/6.webp',
         type: 'video',
         media: 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/video/suction.mp4',
-        fit: 'cover'
+        fit: 'cover',
+        aspect: '478 / 252',
+        zoom: 1.04
       }
     ];
 
@@ -2476,33 +2769,66 @@
 
     let activeTechIndex = 0;
 
+    function buildTechNodeHtml(tab, idx, isActive, align) {
+      const thumbRing = isActive
+        ? 'border-2 border-[#0056B3] shadow-[0_0_0_4px_rgba(0,86,179,0.14)]'
+        : 'border border-slate-200 group-hover:border-[#0056B3]/50';
+      const dot = isActive
+        ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#0056B3] ring-2 ring-white"></span>'
+        : '';
+      const titleClr = isActive ? 'text-[#0056B3]' : 'text-tineco-dark group-hover:text-[#0056B3]';
+      const thumbHtml =
+        '<div class="relative w-16 h-16 rounded-xl overflow-visible shrink-0">' +
+          '<div class="w-16 h-16 rounded-xl overflow-hidden bg-slate-100 ' + thumbRing + ' transition">' +
+            '<img src="' + tab.thumb + '" alt="' + tab.label + '" loading="eager" decoding="async" class="w-full h-full object-cover" />' +
+          '</div>' + dot +
+        '</div>';
+      const textHtml =
+        '<div class="min-w-0 ' + (align === 'right' ? 'text-right' : 'text-left') + '">' +
+          '<span class="block text-[15px] font-bold leading-tight transition truncate ' + titleClr + '">' + tab.label + '</span>' +
+          '<span class="block text-xs text-tineco-muted leading-snug mt-0.5">' + tab.subtitle + '</span>' +
+        '</div>';
+      return '<button type="button" data-tech-index="' + idx + '" aria-pressed="' + isActive + '" ' +
+        'class="group flex items-center gap-3 w-full rounded-xl p-1.5 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue ' +
+        (align === 'right' ? 'justify-end' : 'justify-start') + '">' +
+        (align === 'right' ? textHtml + thumbHtml : thumbHtml + textHtml) +
+      '</button>';
+    }
+
     function renderTechTabs() {
       const active = TECH_TABS[activeTechIndex];
-      const tabContainer = document.getElementById('techTabs');
-      tabContainer.innerHTML = TECH_TABS.map((tab, idx) => {
-        const isActive = idx === activeTechIndex;
-        return `
-          <button
-            type="button"
-            role="tab"
-            aria-selected="${isActive}"
-            data-tech-index="${idx}"
-            class="shrink-0 min-h-[38px] sm:min-h-[40px] px-3 sm:px-4 rounded-full text-[11px] sm:text-sm font-semibold transition border ${isActive
-            ? 'bg-tineco-blue text-white border-tineco-blue shadow-sm'
-            : 'bg-white text-tineco-dark border-tineco-border hover:border-tineco-blue hover:text-tineco-blue'
-          }"
-          >
-            ${tab.label}
-          </button>
-        `;
-      }).join('');
+      const leftWrap = document.getElementById('techNodesLeft');
+      const rightWrap = document.getElementById('techNodesRight');
+      const mobileWrap = document.getElementById('techNodesMobile');
+
+      if (leftWrap) {
+        leftWrap.innerHTML = TECH_TABS.slice(0, 3).map((t, i) => buildTechNodeHtml(t, i, i === activeTechIndex, 'left')).join('');
+      }
+      if (rightWrap) {
+        rightWrap.innerHTML = TECH_TABS.slice(3, 6).map((t, i) => buildTechNodeHtml(t, i + 3, i + 3 === activeTechIndex, 'right')).join('');
+      }
+      if (mobileWrap) {
+        mobileWrap.innerHTML = TECH_TABS.map((t, i) => {
+          const isActive = i === activeTechIndex;
+          return '<button type="button" data-tech-index="' + i + '" aria-pressed="' + isActive + '" ' +
+            'class="flex flex-col items-center text-center gap-1.5 p-2 rounded-xl border transition ' +
+            (isActive ? 'border-[#0056B3] bg-blue-50/40 shadow-sm' : 'border-tineco-border bg-white') + '">' +
+            '<div class="w-14 h-14 rounded-lg overflow-hidden border ' + (isActive ? 'border-[#0056B3]' : 'border-slate-200') + '">' +
+              '<img src="' + t.thumb + '" alt="' + t.label + '" loading="eager" decoding="async" class="w-full h-full object-cover" />' +
+            '</div>' +
+            '<span class="text-[11px] font-bold leading-tight ' + (isActive ? 'text-[#0056B3]' : 'text-tineco-dark') + '">' + t.label + '</span>' +
+          '</button>';
+        }).join('');
+      }
 
       const mediaWrap = document.getElementById('techMediaWrap');
+      mediaWrap.style.aspectRatio = active.aspect || '19 / 10';
       const fitClass = active.fit === 'cover' ? 'object-cover' : 'object-contain';
+      const scaleStyle = active.zoom && active.zoom > 1 ? ` style="transform: scale(${active.zoom}); transform-origin: center center;"` : '';
       if (active.type === 'image') {
-        mediaWrap.innerHTML = `<img src="${active.media}" alt="${active.title}" class="absolute inset-0 w-full h-full ${fitClass} object-center block" loading="lazy" decoding="async" />`;
+        mediaWrap.innerHTML = `<img src="${active.media}" alt="${active.title}" class="absolute inset-0 w-full h-full ${fitClass} object-center block" loading="eager" decoding="async" />`;
       } else {
-        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full ${fitClass} object-center block"></video>`;
+        mediaWrap.innerHTML = `<video src="${active.media}" autoplay loop muted playsinline webkit-playsinline preload="auto" class="absolute inset-0 w-full h-full ${fitClass} object-center block"${scaleStyle}></video>`;
         const tv = mediaWrap.querySelector('video');
         if (tv) {
           tv.muted = true;
@@ -2520,30 +2846,39 @@
       }
 
       document.getElementById('techTitle').textContent = active.title;
-      document.getElementById('techSubtitle').textContent = active.subtitle;
       document.getElementById('techDesc').textContent = active.desc;
+      const bulletsWrap = document.getElementById('techBullets');
+      if (bulletsWrap && Array.isArray(active.bullets)) {
+        bulletsWrap.innerHTML = active.bullets.map(b =>
+          '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white border border-tineco-border text-[11px] font-semibold text-tineco-dark">' +
+            '<span class="text-[#0056B3]" aria-hidden="true">&#10003;</span>' + b +
+          '</span>'
+        ).join('');
+      }
 
-      tabContainer.querySelectorAll('button').forEach(btn => {
+      document.querySelectorAll('#technology [data-tech-index]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeTechIndex = Number(btn.dataset.techIndex);
           renderTechTabs();
+          restartTechAutoRotate();
         });
       });
     }
 
-    function bindTechSwipe() {
-      const prevBtn = document.getElementById('techPrevBtn');
-      const nextBtn = document.getElementById('techNextBtn');
-      prevBtn.addEventListener('click', () => {
-        activeTechIndex = (activeTechIndex - 1 + TECH_TABS.length) % TECH_TABS.length;
-        renderTechTabs();
-      });
-      nextBtn.addEventListener('click', () => {
+    let techAutoTimer = null;
+    function restartTechAutoRotate() {
+      if (techAutoTimer) clearInterval(techAutoTimer);
+      techAutoTimer = setInterval(() => {
+        if (document.hidden) return;
         activeTechIndex = (activeTechIndex + 1) % TECH_TABS.length;
         renderTechTabs();
-      });
+      }, 3000);
+    }
 
+    function bindTechSwipe() {
+      restartTechAutoRotate();
       const mediaWrap = document.getElementById('techMediaWrap');
+      if (!mediaWrap) return;
       let touchStart = null;
 
       mediaWrap.addEventListener('touchstart', (event) => {
@@ -2561,6 +2896,7 @@
         if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
         activeTechIndex = (activeTechIndex + (deltaX < 0 ? 1 : -1) + TECH_TABS.length) % TECH_TABS.length;
         renderTechTabs();
+        restartTechAutoRotate();
       }, { passive: true });
 
       mediaWrap.addEventListener('touchcancel', () => {
@@ -3743,44 +4079,55 @@
           <svg class="bento-hero-arch" viewBox="0 0 1920 684" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="bhGold-${frame.dataset.bentoHero}" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#F6F1E6" stop-opacity="0.1"/>
-                <stop offset="30%" stop-color="#E6D8BD" stop-opacity="0.52"/>
-                <stop offset="65%" stop-color="#D1B788" stop-opacity="0.44"/>
-                <stop offset="88%" stop-color="#E3D2B2" stop-opacity="0.36"/>
-                <stop offset="100%" stop-color="#F2E9D8" stop-opacity="0.18"/>
+                <stop offset="0%" stop-color="#FFEBB0" stop-opacity="0.14"/>
+                <stop offset="28%" stop-color="#F2CA72" stop-opacity="0.58"/>
+                <stop offset="58%" stop-color="#D9A94B" stop-opacity="0.52"/>
+                <stop offset="86%" stop-color="#F6D98B" stop-opacity="0.44"/>
+                <stop offset="100%" stop-color="#FFF0BF" stop-opacity="0.16"/>
+              </linearGradient>
+              <linearGradient id="bhGoldThin-${frame.dataset.bentoHero}" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FFF0BF" stop-opacity="0.06"/>
+                <stop offset="45%" stop-color="#F7D57E" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#C9963A" stop-opacity="0.12"/>
               </linearGradient>
             </defs>
             <path d="M-40 440 C 380 280, 960 220, 1980 390 L1980 455 C 960 285, 380 345, -40 505 Z" fill="url(#bhGold-${frame.dataset.bentoHero})"/>
-            <path d="M520 -20 C 900 220, 1320 180, 1980 -10 L1980 28 C 1320 220, 880 260, 480 -20 Z" fill="url(#bhGold-${frame.dataset.bentoHero})" opacity="0.45"/>
-            <line x1="0" y1="538" x2="1920" y2="538" stroke="#EAE9E4" stroke-width="2" opacity="0.7"/>
+            <path d="M-20 468 C 400 310, 960 250, 1980 416 L1980 426 C 960 262, 400 322, -20 478 Z" fill="url(#bhGoldThin-${frame.dataset.bentoHero})"/>
+            <path d="M520 -20 C 900 220, 1320 180, 1980 -10 L1980 28 C 1320 220, 880 260, 480 -20 Z" fill="url(#bhGold-${frame.dataset.bentoHero})" opacity="0.52"/>
+            <line x1="0" y1="538" x2="1920" y2="538" stroke="#F0CC76" stroke-width="1.5" opacity="0.32"/>
           </svg>
           <div class="bento-hero-inner">
             <div class="bento-hero-topbar">
               <div class="flex flex-col items-start">
-                <img src="tineco-logo.png" alt="Tineco" width="212" height="37" class="h-5 sm:h-6 lg:h-7 w-auto max-w-none block object-contain" loading="lazy" decoding="async" />
-                <span class="mt-0.5 text-[9px] sm:text-[10px] lg:text-xs text-slate-600 tracking-wide">Live Easy. Close to You.</span>
+                <img src="tineco-logo.png" alt="Tineco" width="212" height="37" class="h-5 sm:h-6 lg:h-7 w-auto max-w-none block object-contain brightness-0 invert" loading="lazy" decoding="async" />
+                <span class="mt-0.5 text-[9px] sm:text-[10px] lg:text-xs text-blue-100/90 tracking-wide">Live Easy. Close to You.</span>
               </div>
-              <div class="relative z-10 flex items-center gap-2 shrink-0 select-none" aria-label="World's No. 1 Wet Dry Vacuum Cleaner Brand, 4 Years in a Row">
-                <div class="hidden sm:flex items-baseline gap-1 text-[#A68955] leading-none">
-                  <span class="text-[8px] lg:text-[9px] font-bold uppercase tracking-wider text-slate-700 text-right leading-tight">World's<br/>No.</span>
-                  <span class="text-2xl lg:text-4xl font-extrabold tracking-tight">1</span>
-                </div>
-                <div class="px-2 py-1 lg:px-2.5 lg:py-1.5 rounded-lg border border-[#C8AE7D] bg-white/90 text-center shadow-sm">
-                  <span class="block text-[7px] lg:text-[8px] font-bold uppercase tracking-wide text-slate-600 leading-tight">Wet Dry Vacuum<br/>Cleaner Brand</span>
-                  <span class="block mt-0.5 text-[8px] lg:text-[10px] font-extrabold text-[#9A7D4A] leading-tight">4 Years in a Row</span>
-                </div>
+              <div class="relative z-10 shrink-0 select-none" aria-label="World's No. 1 Wet Dry Vacuum Cleaner Brand, 4 Years in a Row">
+                <svg viewBox="0 0 265 110" class="w-[104px] sm:w-[132px] lg:w-[158px] h-auto block" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                  <!-- WORLD'S NO. -->
+                  <text x="64" y="64" text-anchor="end" fill="#FFFFFF" fill-opacity="0.92" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500" letter-spacing="0.4">WORLD'S</text>
+                  <text x="64" y="96" text-anchor="end" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="33" font-weight="800" letter-spacing="-0.5">NO.</text>
+                  <!-- Iconic split-arc numeral 1 -->
+                  <path d="M98 11 C98 29, 86 42, 68 44 L68 62 C97 59, 117 39, 117 11 Z" fill="#FFFFFF"/>
+                  <path d="M93 52 L117 39 L117 97 L93 97 Z" fill="#FFFFFF"/>
+                  <!-- Open-left crisp white frame -->
+                  <path d="M128 11 H255 V97 H128" stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="1.6" fill="none"/>
+                  <text x="191" y="31" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.96" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">WET DRY VACUUM</text>
+                  <text x="191" y="45" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.96" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.4">CLEANER BRAND</text>
+                  <text x="191" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.5">4 YEARS</text>
+                  <text x="191" y="89" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="600" letter-spacing="0.8">IN A ROW</text>
+                </svg>
               </div>
             </div>
 
             <div class="bento-hero-left">
-              <p class="text-[11px] sm:text-sm lg:text-lg font-medium text-slate-600 tracking-wide">New Launch 2026</p>
-              <h3 class="mt-0.5 lg:mt-1 text-xl sm:text-2xl lg:text-[2.35rem] font-extrabold text-tineco-dark tracking-tight leading-[1.12]">${data.title}</h3>
-              <p class="mt-1 lg:mt-2 text-xs sm:text-sm lg:text-xl font-medium text-slate-600">${data.tagline}</p>
+              <h3 class="text-xl sm:text-2xl lg:text-[2.35rem] font-extrabold text-white tracking-tight leading-[1.12]">${data.title}</h3>
+              <p class="mt-1 lg:mt-2 text-xs sm:text-sm lg:text-xl font-medium text-blue-100/95">${data.tagline}</p>
               <div class="bento-hero-icons">
                 ${data.features.map(f => `
                   <div class="text-center">
-                    ${BENTO_ICONS[f.icon]}
-                    <p class="mt-1.5 text-[9px] sm:text-[10px] lg:text-xs font-medium text-slate-700 leading-tight">${f.label}</p>
+                    ${BENTO_ICONS[f.icon].replace(/text-\[#9B8258\]/g, 'text-[#F3CE76]')}
+                    <p class="mt-1.5 text-[9px] sm:text-[10px] lg:text-xs font-medium text-blue-50 leading-tight">${f.label}</p>
                   </div>
                 `).join('')}
               </div>
@@ -3797,6 +4144,262 @@
     initLineupCarousel();
     initComparisonCarousel();
     initQuickFaqs();
+    // Inline Home "Book your Free Demo" Form + Store Map Modal
+    (function initHomeBookDemoSection() {
+      const form = document.getElementById('homeDemoForm');
+      const nameInput = document.getElementById('homeDemoName');
+      const phoneInput = document.getElementById('homeDemoPhone');
+      const citySelect = document.getElementById('homeDemoCity');
+      const errEl = document.getElementById('homeDemoError');
+      const submitBtn = document.getElementById('homeDemoSubmitBtn');
+      const submitLabel = document.getElementById('homeDemoSubmitLabel');
+      const successBox = document.getElementById('homeDemoSuccess');
+      const resetBtn = document.getElementById('homeDemoResetBtn');
+
+      if (phoneInput) {
+        phoneInput.addEventListener('input', () => {
+          phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const phone = phoneInput.value.replace(/\D/g, '');
+          const city = citySelect.value;
+
+          if (!name) {
+            errEl.textContent = 'Please enter your name.';
+            errEl.classList.remove('hidden');
+            nameInput.focus();
+            return;
+          }
+          if (phone.length !== 10) {
+            errEl.textContent = 'Please enter a valid 10-digit mobile number.';
+            errEl.classList.remove('hidden');
+            phoneInput.focus();
+            return;
+          }
+          if (!city) {
+            errEl.textContent = 'Please select your city.';
+            errEl.classList.remove('hidden');
+            citySelect.focus();
+            return;
+          }
+
+          errEl.classList.add('hidden');
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Submitting...';
+
+          const formattedTimestamp = new Date().toLocaleString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', hour12: true
+          });
+
+          const payload = new URLSearchParams({
+            fullName: name,
+            phone,
+            city,
+            product: 'Home Page Free Demo',
+            source: window.location.href,
+            timestamp: formattedTimestamp
+          });
+
+          fetch(DEMO_SHEET_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            keepalive: true,
+            body: payload
+          }).catch(() => { });
+
+          form.classList.add('hidden');
+          successBox.classList.remove('hidden');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Book My Demo';
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          errEl.classList.add('hidden');
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+      }
+
+      const openMapBtn = document.getElementById('openStoreMapBtn');
+      const mapModal = document.getElementById('storeMapModal');
+      const closeMapBtn = document.getElementById('closeStoreMapBtn');
+
+      function openStoreMap() {
+        if (!mapModal) return;
+        mapModal.classList.remove('hidden');
+        mapModal.classList.add('flex');
+        mapModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+      }
+      function closeStoreMap() {
+        if (!mapModal || mapModal.classList.contains('hidden')) return;
+        mapModal.classList.add('hidden');
+        mapModal.classList.remove('flex');
+        mapModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      if (openMapBtn) openMapBtn.addEventListener('click', openStoreMap);
+      if (closeMapBtn) closeMapBtn.addEventListener('click', closeStoreMap);
+      if (mapModal) {
+        mapModal.addEventListener('click', (e) => {
+          if (e.target === mapModal) closeStoreMap();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeStoreMap();
+      });
+    })();
+
+    // Frootle Experience Store Directory (3x3 paginated grid + city filter + details modal)
+    (function initExperienceStoreDirectory() {
+      const STORES = [{"value":"Ahmedabad, Gujarat","label":"Ahmedabad","display":"Ahmedabad","city":"Ahmedabad","state":"Gujarat"},{"value":"Bengaluru - HSR Layout, Karnataka","label":"Bengaluru - HSR Layout","display":"Bengaluru: HSR Layout","city":"Bengaluru","state":"Karnataka"},{"value":"Bengaluru - Kalyan Nagar, Karnataka","label":"Bengaluru - Kalyan Nagar","display":"Bengaluru: Kalyan Nagar","city":"Bengaluru","state":"Karnataka"},{"value":"Bengaluru - NTI Layout, Karnataka","label":"Bengaluru - NTI Layout","display":"Bengaluru: NTI Layout","city":"Bengaluru","state":"Karnataka"},{"value":"Bengaluru - RR Nagar, Karnataka","label":"Bengaluru - RR Nagar","display":"Bengaluru: RR Nagar","city":"Bengaluru","state":"Karnataka"},{"value":"Bengaluru - Whitefield, Karnataka","label":"Bengaluru - Whitefield","display":"Bengaluru: Whitefield","city":"Bengaluru","state":"Karnataka"},{"value":"Chennai - Anna Nagar, Tamil Nadu","label":"Chennai - Anna Nagar","display":"Chennai: Anna Nagar","city":"Chennai","state":"Tamil Nadu"},{"value":"Chennai - Tambaram, Tamil Nadu","label":"Chennai - Tambaram","display":"Chennai: Tambaram","city":"Chennai","state":"Tamil Nadu"},{"value":"Coimbatore, Tamil Nadu","label":"Coimbatore","display":"Coimbatore","city":"Coimbatore","state":"Tamil Nadu"},{"value":"Delhi","label":"Delhi","display":"Delhi","city":"Delhi","state":"Delhi"},{"value":"Gandhinagar, Gujarat","label":"Gandhinagar","display":"Gandhinagar","city":"Gandhinagar","state":"Gujarat"},{"value":"Gurugram, Haryana","label":"Gurugram","display":"Gurugram","city":"Gurugram","state":"Haryana"},{"value":"Hyderabad - Gachibowli, Telangana","label":"Hyderabad - Gachibowli","display":"Hyderabad: Gachibowli","city":"Hyderabad","state":"Telangana"},{"value":"Hyderabad - Hafeezpet, Telangana","label":"Hyderabad - Hafeezpet","display":"Hyderabad: Hafeezpet","city":"Hyderabad","state":"Telangana"},{"value":"Hyderabad - Hastinapuram, Telangana","label":"Hyderabad - Hastinapuram","display":"Hyderabad: Hastinapuram","city":"Hyderabad","state":"Telangana"},{"value":"Hyderabad - Kompally, Telangana","label":"Hyderabad - Kompally","display":"Hyderabad: Kompally","city":"Hyderabad","state":"Telangana"},{"value":"Indore, Madhya Pradesh","label":"Indore","display":"Indore","city":"Indore","state":"Madhya Pradesh"},{"value":"Jaipur, Rajasthan","label":"Jaipur","display":"Jaipur","city":"Jaipur","state":"Rajasthan"},{"value":"Kharghar, Maharashtra","label":"Kharghar","display":"Kharghar","city":"Kharghar","state":"Maharashtra"},{"value":"Kochi, Kerala","label":"Kochi","display":"Kochi","city":"Kochi","state":"Kerala"},{"value":"Lucknow, Uttar Pradesh","label":"Lucknow","display":"Lucknow","city":"Lucknow","state":"Uttar Pradesh"},{"value":"Mohali, Punjab","label":"Mohali","display":"Mohali","city":"Mohali","state":"Punjab"},{"value":"Mumbai - Borivali, Maharashtra","label":"Mumbai - Borivali","display":"Mumbai: Borivali","city":"Mumbai","state":"Maharashtra"},{"value":"Mumbai - Ghatkopar, Maharashtra","label":"Mumbai - Ghatkopar","display":"Mumbai: Ghatkopar","city":"Mumbai","state":"Maharashtra"},{"value":"Nagpur, Maharashtra","label":"Nagpur","display":"Nagpur","city":"Nagpur","state":"Maharashtra"},{"value":"Nashik, Maharashtra","label":"Nashik","display":"Nashik","city":"Nashik","state":"Maharashtra"},{"value":"Noida, Uttar Pradesh","label":"Noida","display":"Noida","city":"Noida","state":"Uttar Pradesh"},{"value":"Pune - Balewadi, Maharashtra","label":"Pune - Balewadi","display":"Pune: Balewadi","city":"Pune","state":"Maharashtra"},{"value":"Pune - Hinjewadi, Maharashtra","label":"Pune - Hinjewadi","display":"Pune: Hinjewadi","city":"Pune","state":"Maharashtra"},{"value":"Pune - Viman Nagar, Maharashtra","label":"Pune - Viman Nagar","display":"Pune: Viman Nagar","city":"Pune","state":"Maharashtra"},{"value":"Surat, Gujarat","label":"Surat","display":"Surat","city":"Surat","state":"Gujarat"},{"value":"Thane, Maharashtra","label":"Thane","display":"Thane","city":"Thane","state":"Maharashtra"},{"value":"Thiruvananthapuram, Kerala","label":"Thiruvananthapuram","display":"Thiruvananthapuram","city":"Thiruvananthapuram","state":"Kerala"},{"value":"Vadodara, Gujarat","label":"Vadodara","display":"Vadodara","city":"Vadodara","state":"Gujarat"},{"value":"Vijayawada, Andhra Pradesh","label":"Vijayawada","display":"Vijayawada","city":"Vijayawada","state":"Andhra Pradesh"},{"value":"Visakhapatnam, Andhra Pradesh","label":"Visakhapatnam","display":"Visakhapatnam","city":"Visakhapatnam","state":"Andhra Pradesh"}];
+      const grid = document.getElementById('storeCardsGrid');
+      const filter = document.getElementById('storeCityFilter');
+      const pagination = document.getElementById('storePagination');
+      const prevBtn = document.getElementById('storePrevBtn');
+      const nextBtn = document.getElementById('storeNextBtn');
+      const dotsEl = document.getElementById('storeDots');
+      const detailsModal = document.getElementById('storeDetailsModal');
+      const detailsTitle = document.getElementById('storeDetailsTitle');
+      const detailsState = document.getElementById('storeDetailsState');
+      const detailsBookBtn = document.getElementById('storeDetailsBookBtn');
+      const closeDetailsBtn = document.getElementById('closeStoreDetailsBtn');
+      const homeCitySelect = document.getElementById('homeDemoCity');
+      const homeNameInput = document.getElementById('homeDemoName');
+
+      if (!grid || !filter) return;
+
+      const uniqueCities = Array.from(new Set(STORES.map(s => s.city))).sort();
+      uniqueCities.forEach(city => {
+        const opt = document.createElement('option');
+        opt.value = city;
+        opt.textContent = city;
+        filter.appendChild(opt);
+      });
+
+      function getPerPage() {
+        return window.innerWidth < 640 ? 6 : 9;
+      }
+      let currentPage = 0;
+      let activeCity = '';
+      let activeStore = STORES[0];
+
+      function getFiltered() {
+        return activeCity ? STORES.filter(s => s.city === activeCity) : STORES;
+      }
+
+      function openStoreDetails(store) {
+        activeStore = store;
+        if (!detailsModal) return;
+        detailsTitle.textContent = 'Frootle — ' + store.display;
+        detailsState.textContent = store.state;
+        detailsModal.classList.remove('hidden');
+        detailsModal.classList.add('flex');
+        detailsModal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('overflow-hidden');
+        render();
+      }
+
+      function closeStoreDetails() {
+        if (!detailsModal || detailsModal.classList.contains('hidden')) return;
+        detailsModal.classList.add('hidden');
+        detailsModal.classList.remove('flex');
+        detailsModal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function render() {
+        const PER_PAGE = getPerPage();
+        const list = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        if (currentPage >= totalPages) currentPage = totalPages - 1;
+        const slice = list.slice(currentPage * PER_PAGE, currentPage * PER_PAGE + PER_PAGE);
+
+        grid.innerHTML = slice.map((s) => {
+          const isActive = activeStore && s.value === activeStore.value;
+          const isOddLast = (slice.length % 2 === 1 && s === slice[slice.length - 1]);
+          const oddCenterCls = isOddLast ? ' max-sm:col-span-2 max-sm:justify-self-center max-sm:w-[calc(50%-0.25rem)]' : '';
+          return '<button type="button" data-store-val="' + s.value.replace(/"/g, '&quot;') + '" ' +
+            'class="group w-full rounded-lg bg-white p-2 flex flex-col items-center justify-between text-center transition border ' +
+            (isActive ? 'border-[#003b83] ring-1 ring-[#003b83]/30 shadow-sm' : 'border-tineco-border hover:border-[#003b83]/50 shadow-[0_1px_2px_rgba(0,0,0,0.03)]') + oddCenterCls + '">' +
+              '<span class="text-[10.5px] font-bold text-tineco-dark leading-tight line-clamp-1 w-full">' + s.display + '</span>' +
+              '<div class="my-1.5 w-[72px] h-[54px] rounded-md overflow-hidden border border-slate-200 bg-slate-50 shrink-0">' +
+                '<img src="frootle-store.jpg" alt="Frootle ' + s.display + '" loading="eager" decoding="async" class="w-full h-full object-cover" />' +
+              '</div>' +
+              '<span class="text-[10px] font-semibold text-[#003b83] group-hover:underline whitespace-nowrap">Click for details &#8594;</span>' +
+            '</button>';
+        }).join('');
+
+        grid.querySelectorAll('[data-store-val]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-store-val');
+            const found = STORES.find(s => s.value === val);
+            if (found) openStoreDetails(found);
+          });
+        });
+
+        if (pagination) {
+          pagination.classList.toggle('hidden', totalPages <= 1);
+          prevBtn.disabled = currentPage === 0;
+          nextBtn.disabled = currentPage >= totalPages - 1;
+          dotsEl.innerHTML = Array.from({ length: totalPages }, (_, i) =>
+            '<button type="button" data-page="' + i + '" aria-label="Page ' + (i + 1) + '" ' +
+            'class="h-1.5 rounded-full transition-all ' + (i === currentPage ? 'w-5 bg-[#003b83]' : 'w-1.5 bg-slate-300 hover:bg-slate-400') + '"></button>'
+          ).join('');
+          dotsEl.querySelectorAll('[data-page]').forEach(d => {
+            d.addEventListener('click', () => {
+              currentPage = Number(d.getAttribute('data-page'));
+              render();
+            });
+          });
+        }
+      }
+
+      filter.addEventListener('change', () => {
+        activeCity = filter.value;
+        currentPage = 0;
+        const list = getFiltered();
+        if (list.length) activeStore = list[0];
+        render();
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => { if (currentPage > 0) { currentPage--; render(); } });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        const totalPages = Math.ceil(getFiltered().length / getPerPage());
+        if (currentPage < totalPages - 1) { currentPage++; render(); }
+      });
+      window.addEventListener('resize', () => { render(); });
+
+      if (closeDetailsBtn) closeDetailsBtn.addEventListener('click', closeStoreDetails);
+      if (detailsModal) {
+        detailsModal.addEventListener('click', (e) => { if (e.target === detailsModal) closeStoreDetails(); });
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeStoreDetails(); });
+
+      if (detailsBookBtn) {
+        detailsBookBtn.addEventListener('click', () => {
+          closeStoreDetails();
+          if (homeCitySelect && activeStore) homeCitySelect.value = activeStore.value;
+          const topSec = document.getElementById('book-demo-section');
+          if (topSec) topSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (homeNameInput) setTimeout(() => homeNameInput.focus(), 350);
+        });
+      }
+
+      render();
+    })();
+
     updateCartUI();
   </script>
 </body>
