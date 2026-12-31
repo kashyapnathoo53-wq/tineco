@@ -274,12 +274,14 @@
     }
 
     #productOverview .overview-stage-box {
-      height: min(32svh, 250px);
+      height: min(60vw, 240px);
+      min-height: 195px;
     }
 
     @media (min-width: 640px) {
       #productOverview .overview-stage-box {
         height: min(36svh, 280px);
+        min-height: 220px;
       }
     }
 
@@ -302,6 +304,8 @@
 
     #mobileSwipeTrack {
       display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
       width: 100%;
       height: 100%;
       overflow-x: auto;
@@ -317,6 +321,7 @@
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
+      overflow: hidden;
       scroll-snap-align: center;
       scroll-snap-stop: always;
     }
@@ -324,17 +329,19 @@
     #productOverview #productHighlightsList {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      width: 100%;
       gap: 6px;
+      width: 100%;
     }
 
     #productOverview #productHighlightsList li {
+      display: flex;
+      align-items: flex-start;
       background-color: #F5F6F8;
       border: 1px solid #EAECEF;
       border-radius: 0.65rem;
-      padding: 5px 8px;
-      font-size: 10px;
-      line-height: 1.24;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      line-height: 1.28;
       gap: 5px;
       min-width: 0;
     }
@@ -345,7 +352,7 @@
 
     #productOverview #productHighlightsList li > span:last-child {
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
       overflow-wrap: anywhere;
@@ -353,17 +360,13 @@
 
     @media (min-width: 640px) {
       #productOverview #productHighlightsList {
-        gap: 7px;
+        gap: 8px;
       }
 
       #productOverview #productHighlightsList li {
-        padding: 6px 9px;
-        font-size: 11px;
-        line-height: 1.28;
-      }
-
-      #productOverview #productHighlightsList li > span:last-child {
-        -webkit-line-clamp: 3;
+        padding: 8px 10px;
+        font-size: 11.5px;
+        line-height: 1.32;
       }
     }
 
@@ -630,30 +633,30 @@
         max-height: none !important;
         overflow: visible !important;
         padding-top: 10px !important;
-        padding-bottom: 18px !important;
+        padding-bottom: 14px !important;
       }
 
       #productOverview .overview-stage-box {
-        height: min(44vw, 310px);
-        min-height: 220px;
+        height: min(62vw, 250px);
+        min-height: 190px;
       }
 
       #productOverview #productHighlightsList {
-        grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
-        gap: 7px !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
       }
 
       #productOverview #productHighlightsList li {
-        font-size: 12px !important;
-        line-height: 1.38 !important;
-        padding: 8px 10px !important;
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        padding: 7px 8px !important;
+        align-items: center !important;
       }
 
-      #productOverview #productHighlightsList li > span:last-child {
-        display: block !important;
-        -webkit-line-clamp: unset !important;
-        overflow: visible !important;
+      #productOverview #productHighlightsList li > span:first-child {
+        margin-top: 0 !important;
       }
+
 
       .vp-band-section {
         height: auto !important;
@@ -702,14 +705,127 @@
     }
 
     @media (min-width: 1024px) {
+      #book-demo-section {
+        max-height: none;
+        padding-top: 28px;
+        padding-bottom: 28px;
+      }
+      #sectionCare {
+        max-height: none;
+        padding-top: 28px;
+        padding-bottom: 28px;
+      }
+      #sectionCare .vp-band-frame {
+        width: 100%;
+      }
       #productOverview {
-        height: var(--vp-h);
-        min-height: 540px;
-        max-height: 780px;
+        height: var(--av-h, var(--vp-h));
+        min-height: 480px;
+        max-height: none;
+      }
+    }
+
+
+    /* Hide verbose sentence tail on narrow phones so all 8 Key Highlights fit in 1 viewport */
+    @media (max-width: 639px) {
+      #productOverview #productHighlightsList li > span:last-child {
+        font-size: 0 !important;
+        line-height: 0 !important;
+      }
+      #productOverview #productHighlightsList li > span:last-child > strong {
+        font-size: 11px !important;
+        line-height: 1.25 !important;
+        display: inline !important;
       }
     }
 
     summary::-webkit-details-marker { display: none; }
+    /* ===== AUTOMATED VIEWPORT AUTO-FIT ENGINE ===== */
+    html {
+      scroll-snap-type: y proximity;
+    }
+
+    [data-vp-fit] {
+      min-height: var(--av-h, var(--vp-h));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+      scroll-margin-top: var(--av-top, calc(var(--top-bar-height) + var(--nav-height)));
+      box-sizing: border-box;
+    }
+
+    [data-vp-fit][data-fit-mode="tight"] {
+      padding-top: 8px !important;
+      padding-bottom: 8px !important;
+    }
+
+    [data-vp-fit][data-fit-mode="tight"] .section-heading,
+    [data-vp-fit][data-fit-mode="tight"] h2 {
+      margin-bottom: 6px;
+    }
+
+    [data-vp-fit][data-fit-mode="scaled"] .vp-band-img {
+      max-height: var(--vp-media-max, calc(var(--av-h, 700px) - 180px)) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+    }
+
+    [data-vp-fit][data-fit-mode="scaled"] .vp-banner-img {
+      width: 100% !important;
+      height: auto !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+    }
+
+    [data-vp-fit][data-fit-mode="fallback"] {
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+    }
+
+    /* Keep #productShowcaseBanner 100% edge-to-edge full width, centered vertically */
+    #productShowcaseBanner[data-vp-fit] {
+      min-height: var(--av-h, var(--vp-h));
+      max-height: none !important;
+      padding-top: 12px !important;
+      padding-bottom: 12px !important;
+      justify-content: center;
+    }
+
+    /* Keep final Quick FAQs + Footer snug inside 1 viewport */
+    .vp-final-group[data-vp-fit] {
+      min-height: var(--av-h, var(--vp-h));
+      justify-content: space-between;
+      padding-top: 12px;
+      scroll-snap-align: end;
+    }
+
+    .vp-final-group[data-vp-fit] > #faqs {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @media (max-width: 1023px) {
+      #productOverview[data-vp-fit] {
+        min-height: var(--av-h, var(--vp-h));
+        height: auto !important;
+        justify-content: center;
+      }
+      #sectionPerformance[data-vp-fit],
+      #sectionCare[data-vp-fit],
+      #book-demo-section[data-vp-fit] {
+        min-height: var(--av-h, var(--vp-h));
+        height: auto !important;
+        justify-content: center;
+      }
+      [data-vp-fit][data-fit-mode="scaled"] .vp-band-img {
+        max-height: var(--vp-media-max, 260px) !important;
+      }
+    }
   </style>
 </head>
 
@@ -720,7 +836,7 @@
     <div
       class="w-full h-[35px] bg-[#003b83] text-white px-2 flex items-center justify-center border-b border-white/15 m-0">
       <p class="text-center text-[11px] sm:text-xs leading-none truncate">
-        Want a Better Price? Just Call us or Visit our Store.
+        Want a Better Price? Just Call Us or Visit Our Store.
         <a href="tel:18003137163" class="font-bold underline hover:opacity-90">1800-313-7163</a>
       </p>
     </div>
@@ -998,7 +1114,7 @@
 
   <main id="top">
     <!-- 1. PRODUCT OVERVIEW -->
-    <section id="productOverview" class="page-section vp-section bg-white border-b border-tineco-border">
+    <section id="productOverview" data-vp-fit class="page-section vp-section bg-white border-b border-tineco-border">
       <div class="w-full h-full min-h-0 min-w-0 max-w-none px-2.5 sm:px-5 flex flex-col">
         <nav class="mb-1.5 sm:mb-2 shrink-0 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs text-tineco-muted" aria-label="Breadcrumb">
           <a href="index.html" class="hover:text-tineco-blue transition">Home</a>
@@ -1067,14 +1183,14 @@
             <div id="highlightsWrapper" class="pt-2 sm:pt-3 border-t border-tineco-border min-h-0 overflow-y-auto no-scrollbar">
               <h2 class="text-[11px] font-bold uppercase tracking-wider text-tineco-dark mb-1.5">Key Highlights</h2>
               <ul id="productHighlightsList" class="space-y-2">
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Vertical Steam Jet (140&#176;C Hyper-Steam):</strong> Breaks down stubborn floor grease and everyday stains with targeted steam cleaning.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Up to 90** Min Runtime:</strong> Extended cordless endurance built for large homes and deep floor-care sessions.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Triple-Edge Cleaning:</strong> Optimized brush head cleans closely along both sides, front edges, and hard-to-reach corners.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">ReverseScrub &amp; SmoothDrive Technology:</strong> Dual-action scrubbing and smooth drive assistance make deep cleaning effortless.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">LED Headlight &amp; 90&#176; Swivel:</strong> Illuminates hidden dust under furniture while maneuvering smoothly around obstacles.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">DualBlock Anti-Tangle:</strong> Helps prevent long hair and pet fur from wrapping around the brush roller.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">FlashDry &amp; Auto Water Recycling:</strong> Automated self-cleaning, drying, and water recycling simplify day-to-day maintenance.</span></li>
-              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Smart Displays, App &amp; Voice Support:</strong> Easy-to-read thumb screen, 3D dynamic display, Crystal IMD finish, app control, and voice assistant.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Vertical Steam Jet (140&#176;C Hyper-Steam)<span class="hidden sm:inline">:</span></strong> Breaks down stubborn floor grease and everyday stains with targeted steam cleaning.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Up to 90** Min Runtime<span class="hidden sm:inline">:</span></strong> Extended cordless endurance built for large homes and deep floor-care sessions.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Triple-Edge Cleaning<span class="hidden sm:inline">:</span></strong> Optimized brush head cleans closely along both sides, front edges, and hard-to-reach corners.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">ReverseScrub &amp; SmoothDrive Technology<span class="hidden sm:inline">:</span></strong> Dual-action scrubbing and smooth drive assistance make deep cleaning effortless.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">LED Headlight &amp; 90&#176; Swivel<span class="hidden sm:inline">:</span></strong> Illuminates hidden dust under furniture while maneuvering smoothly around obstacles.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">DualBlock Anti-Tangle<span class="hidden sm:inline">:</span></strong> Helps prevent long hair and pet fur from wrapping around the brush roller.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">FlashDry &amp; Auto Water Recycling<span class="hidden sm:inline">:</span></strong> Automated self-cleaning, drying, and water recycling simplify day-to-day maintenance.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Smart Displays, App &amp; Voice Support<span class="hidden sm:inline">:</span></strong> Easy-to-read thumb screen, 3D dynamic display, Crystal IMD finish, app control, and voice assistant.</span></li>
               </ul>
             </div>
           </div>
@@ -1083,11 +1199,10 @@
     </section>
 
     <!-- 2. SECTION 1: FULL SHOWCASE BANNER -->
-    <section id="productShowcaseBanner" class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
+    <section id="productShowcaseBanner" data-vp-fit class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
       <div class="w-full max-w-none px-0 flex flex-col items-center justify-center gap-2.5 sm:gap-3.5 min-w-0">
         <div class="text-center max-w-3xl mx-auto shrink-0 min-w-0 px-3 sm:px-6">
           <h2 class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-tineco-dark tracking-tight leading-tight">Steam to Pure Clean</h2>
-          <p class="mt-1 text-xs sm:text-sm text-tineco-muted leading-snug">Flagship 140&#176;C Hyper-Steam cleaning paired with Triple-Edge precision and 3D Dynamic Display.</p>
         </div>
         <div class="vp-banner-frame">
           <img src="bento-4-section-hero-wide.png" alt="FLOOR ONE S9 Artist Steam Pro — Steam to Pure Clean" class="vp-banner-img" loading="lazy" decoding="async" />
@@ -1096,7 +1211,7 @@
     </section>
 
     <!-- 3. SECTION 2: COMBINED PERFORMANCE & REACH -->
-    <section id="sectionPerformance" class="page-section vp-band-section bg-white border-b border-tineco-border">
+    <section id="sectionPerformance" data-vp-fit class="page-section vp-band-section bg-white border-b border-tineco-border">
       <div class="w-full max-w-none px-3 sm:px-6 min-w-0">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center min-w-0">
           <div class="w-full min-w-0 lg:col-span-6 flex items-center justify-center">
@@ -1130,28 +1245,145 @@
     </section>
 
     <!-- 4. SECTION 3: COMBINED HYGIENE, DESIGN & SMART CARE -->
-    <section id="sectionCare" class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
+    <section id="sectionCare" data-vp-fit class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
       <div class="w-full max-w-none px-3 sm:px-6 min-w-0">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center min-w-0">
-          <div class="w-full min-w-0 lg:col-span-5 lg:order-2 flex items-center justify-center">
-            <div class="vp-band-frame p-2 sm:p-4">
-              <img src="https://tinecoindia.in/images/Products/floor-one-s9-artist-steam-pro/thumbnil/s9-artist-steam-pro-main.jpg" alt="FLOOR ONE S9 Artist Steam Pro — Visibility, Hygiene &amp; Smart Tech" class="vp-band-img" style="max-height: min(52svh, 460px);" loading="lazy" decoding="async" />
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-stretch min-w-0">
+          <div class="w-full min-w-0 lg:col-span-6 lg:order-2 flex items-center justify-center">
+            <div class="vp-band-frame w-full h-full p-1 sm:p-2">
+              <img src="product-s9.jpg" alt="FLOOR ONE S9 Artist Steam Pro — Visibility, Hygiene &amp; Smart Tech" class="vp-band-img" style="max-height: min(74svh, 640px); width: 100%;" loading="lazy" decoding="async" />
             </div>
           </div>
-          <div class="w-full min-w-0 lg:col-span-7 lg:order-1 space-y-3 sm:space-y-4">
-            <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-tineco-dark tracking-tight leading-tight text-center lg:text-left">Visibility, Hygiene &amp; Smart Tech</h2>
-            <div class="grid grid-cols-1 gap-2.5 sm:gap-3">
-              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
-                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">DualBlock Anti-Tangle &amp; LED Headlight</h3>
-                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Front LED illumination reveals fine dust while DualBlock prevents hair tangles.</p>
+          <div class="w-full min-w-0 lg:col-span-6 lg:order-1 flex flex-col justify-center gap-3 sm:gap-4 lg:gap-5">
+            <h2 class="text-xl sm:text-3xl lg:text-4xl font-extrabold text-tineco-dark tracking-tight leading-tight text-center lg:text-left">Visibility, Hygiene &amp; Smart Tech</h2>
+            <div class="flex-1 flex flex-col justify-between gap-3 sm:gap-4">
+              <div class="flex-1 flex flex-col justify-center rounded-2xl border border-tineco-border bg-white p-4 sm:p-5 lg:p-6 shadow-sm">
+                <h3 class="text-sm sm:text-base lg:text-xl font-bold text-tineco-dark leading-snug">DualBlock Anti-Tangle &amp; LED Headlight</h3>
+                <p class="mt-1.5 text-xs sm:text-sm lg:text-base text-tineco-muted leading-relaxed">Front LED illumination reveals fine dust while DualBlock prevents hair tangles.</p>
               </div>
-              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
-                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">FlashDry &amp; Water Recycling</h3>
-                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">FlashDry keeps the roller fresh while Automatic Water Recycling streamlines upkeep.</p>
+              <div class="flex-1 flex flex-col justify-center rounded-2xl border border-tineco-border bg-white p-4 sm:p-5 lg:p-6 shadow-sm">
+                <h3 class="text-sm sm:text-base lg:text-xl font-bold text-tineco-dark leading-snug">FlashDry &amp; Water Recycling</h3>
+                <p class="mt-1.5 text-xs sm:text-sm lg:text-base text-tineco-muted leading-relaxed">FlashDry keeps the roller fresh while Automatic Water Recycling streamlines upkeep.</p>
               </div>
-              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
-                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">Thumb Screen, 3D Display &amp; App</h3>
-                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Thumb screen, 3D dynamic display, Crystal IMD layer, app support, and voice assistant.</p>
+              <div class="flex-1 flex flex-col justify-center rounded-2xl border border-tineco-border bg-white p-4 sm:p-5 lg:p-6 shadow-sm">
+                <h3 class="text-sm sm:text-base lg:text-xl font-bold text-tineco-dark leading-snug">Thumb Screen, 3D Display &amp; App</h3>
+                <p class="mt-1.5 text-xs sm:text-sm lg:text-base text-tineco-muted leading-relaxed">Thumb screen, 3D dynamic display, Crystal IMD layer, app support, and voice assistant.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BOOK A DEMO (Frootle Store Map + Clean Inline Form) -->
+    <section id="book-demo-section" data-vp-fit class="page-section vp-band-section bg-white border-b border-tineco-border">
+      <div class="w-full max-w-none px-3 sm:px-6 min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-10 items-center min-w-0">
+          <!-- Left: Frootle Store Network Image -->
+          <div class="w-full min-w-0 lg:col-span-6 flex items-center justify-center">
+            <div class="vp-band-frame w-full p-2 sm:p-4">
+              <img src="Tineco_map.png" alt="Frootle India Tineco Store Locations Map" class="vp-band-img mx-auto" style="max-height: min(68svh, 580px);" loading="lazy" decoding="async" />
+            </div>
+          </div>
+
+          <!-- Right: Clean Inline Book a Demo Form -->
+          <div class="w-full min-w-0 lg:col-span-6 flex items-center justify-center">
+            <div class="w-full max-w-lg rounded-2xl border border-tineco-border bg-white p-5 sm:p-7 shadow-sm">
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">Book Your Product Demo</h2>
+
+              <form id="inlineDemoForm" class="mt-4 space-y-3.5" novalidate>
+                <div>
+                  <label for="inlineDemoFullName" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+                  <input id="inlineDemoFullName" name="fullName" type="text" placeholder="Enter your full name" required
+                    class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
+                </div>
+                <div>
+                  <label for="inlineDemoPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">Contact Number</label>
+                  <div class="flex rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/20">
+                    <span class="inline-flex items-center px-3.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-700">+91</span>
+                    <input id="inlineDemoPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required
+                      class="w-full min-h-[44px] px-3.5 text-sm text-slate-900 outline-none bg-transparent" />
+                  </div>
+                </div>
+                <div>
+                  <label for="inlineDemoCity" class="block text-xs font-semibold text-slate-700 mb-1.5">City / Preferred Location</label>
+                  <select id="inlineDemoCity" name="city" required
+                    class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+            <option value="">Select Your City</option>
+            <optgroup label="Punjab">
+              <option value="Mohali, Punjab">Mohali</option>
+            </optgroup>
+            <optgroup label="Delhi">
+              <option value="Delhi">Delhi</option>
+            </optgroup>
+            <optgroup label="Uttar Pradesh">
+              <option value="Noida, Uttar Pradesh">Noida</option>
+              <option value="Lucknow, Uttar Pradesh">Lucknow</option>
+            </optgroup>
+            <optgroup label="Haryana">
+              <option value="Gurugram, Haryana">Gurugram</option>
+            </optgroup>
+            <optgroup label="Rajasthan">
+              <option value="Jaipur, Rajasthan">Jaipur</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option value="Gandhinagar, Gujarat">Gandhinagar</option>
+              <option value="Ahmedabad, Gujarat">Ahmedabad</option>
+              <option value="Vadodara, Gujarat">Vadodara</option>
+              <option value="Surat, Gujarat">Surat</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option value="Indore, Madhya Pradesh">Indore</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option value="Mumbai - Ghatkopar, Maharashtra">Mumbai - Ghatkopar</option>
+              <option value="Mumbai - Borivali, Maharashtra">Mumbai - Borivali</option>
+              <option value="Thane, Maharashtra">Thane</option>
+              <option value="Kharghar, Maharashtra">Kharghar</option>
+              <option value="Nashik, Maharashtra">Nashik</option>
+              <option value="Pune - Hinjewadi, Maharashtra">Pune - Hinjewadi</option>
+              <option value="Pune - Balewadi, Maharashtra">Pune - Balewadi</option>
+              <option value="Pune - Viman Nagar, Maharashtra">Pune - Viman Nagar</option>
+              <option value="Nagpur, Maharashtra">Nagpur</option>
+            </optgroup>
+            <optgroup label="Telangana">
+              <option value="Hyderabad - Hafeezpet, Telangana">Hyderabad - Hafeezpet</option>
+              <option value="Hyderabad - Gachibowli, Telangana">Hyderabad - Gachibowli</option>
+              <option value="Hyderabad - Kompally, Telangana">Hyderabad - Kompally</option>
+              <option value="Hyderabad - Hastinapuram, Telangana">Hyderabad - Hastinapuram</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh">
+              <option value="Vijayawada, Andhra Pradesh">Vijayawada</option>
+              <option value="Visakhapatnam, Andhra Pradesh">Visakhapatnam</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option value="Bengaluru - RR Nagar, Karnataka">Bengaluru - RR Nagar</option>
+              <option value="Bengaluru - Kalyan Nagar, Karnataka">Bengaluru - Kalyan Nagar</option>
+              <option value="Bengaluru - Whitefield, Karnataka">Bengaluru - Whitefield</option>
+              <option value="Bengaluru - HSR Layout, Karnataka">Bengaluru - HSR Layout</option>
+              <option value="Bengaluru - NTI Layout, Karnataka">Bengaluru - NTI Layout</option>
+            </optgroup>
+            <optgroup label="Tamil Nadu">
+              <option value="Chennai - Tambaram, Tamil Nadu">Chennai - Tambaram</option>
+              <option value="Chennai - Anna Nagar, Tamil Nadu">Chennai - Anna Nagar</option>
+              <option value="Coimbatore, Tamil Nadu">Coimbatore</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option value="Kochi, Kerala">Kochi</option>
+              <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram</option>
+            </optgroup>
+          </select>
+                </div>
+                <p id="inlineDemoError" class="hidden text-xs font-medium text-red-600" role="alert"></p>
+                <button type="submit"
+                  class="w-full min-h-[46px] px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:opacity-95 text-white text-sm font-semibold shadow-md transition">
+                  Book My Demo
+                </button>
+              </form>
+
+              <div id="inlineDemoConfirmation" class="hidden mt-4 text-center space-y-2.5 py-4">
+                <div class="mx-auto w-11 h-11 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold">&#10003;</div>
+                <h3 class="text-lg font-bold text-slate-900">Demo Request Confirmed</h3>
+                <button id="inlineDemoResetBtn" type="button" class="mt-2 min-h-[40px] px-5 rounded-xl bg-tineco-surface border border-tineco-border text-xs font-semibold text-tineco-dark">Book Another Demo</button>
               </div>
             </div>
           </div>
@@ -1161,7 +1393,7 @@
   </main>
 
   <!-- 4. QUICK FAQS + FOOTER -->
-  <div class="vp-final-group">
+  <div class="vp-final-group" data-vp-fit>
     <section id="faqs" class="page-section bg-white border-t border-tineco-border">
       <div class="w-full max-w-none px-2.5 sm:px-5">
         <div class="text-center max-w-2xl mx-auto mb-2.5 sm:mb-3">
@@ -1245,47 +1477,78 @@
     </section>
 
     <!-- ================= GLOBAL DARK-NAVY FOOTER ================= -->
-    <footer id="footer" class="page-section bg-[#002855] text-white border-t border-white/15 pt-3 sm:pt-4 pb-4 sm:pb-3">
-    <div class="w-full max-w-none px-2 sm:px-4 flex flex-col gap-2.5 sm:gap-3">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+    <footer id="footer" class="page-section bg-[#002855] text-white border-t border-white/15 py-5 sm:py-6">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 items-start">
+        <!-- Column 1: Logo, Toll-Free, Email & Social Handles -->
         <div class="space-y-3">
           <a href="index.html" class="inline-flex items-center" aria-label="Tineco India Home">
-            <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" class="brightness-0 invert block h-[26px] w-auto max-w-none object-contain" loading="lazy" decoding="async" />
+            <img src="tineco-logo.png" alt="Tineco India" width="212" height="37"
+              class="brightness-0 invert block h-[24px] sm:h-[26px] w-auto max-w-none object-contain" loading="lazy" decoding="async" />
           </a>
-          <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed max-w-xs">
-            Official Tineco India wet-dry floor care for modern homes.
-          </p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+            <li>
+              <a href="tel:18002584467" class="inline-flex items-center gap-2 font-semibold text-white hover:text-sky-200 transition">
+                <svg class="w-3.5 h-3.5 shrink-0 opacity-85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span>1800 258 4467</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@tinecoindia.in" class="inline-flex items-center gap-2 font-medium text-white hover:text-sky-200 transition">
+                <svg class="w-3.5 h-3.5 shrink-0 opacity-85" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>info@tinecoindia.in</span>
+              </a>
+            </li>
+          </ul>
+          <div class="flex items-center gap-2.5 pt-0.5">
+            <a href="#footer" aria-label="Instagram"
+              class="w-8 h-8 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-[#002855] transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm5.25-2.5a1 1 0 110 2 1 1 0 010-2z" />
+              </svg>
+            </a>
+            <a href="#footer" aria-label="Facebook"
+              class="w-8 h-8 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-[#002855] transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+              </svg>
+            </a>
+            <a href="#footer" aria-label="YouTube"
+              class="w-8 h-8 rounded-full bg-white/10 border border-white/25 flex items-center justify-center text-white hover:bg-white hover:text-[#002855] transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 00.5 6.2 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.8zM9.6 15.6V8.4l6.24 3.6-6.24 3.6z" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div>
+
+        <!-- Column 2: Quick Links -->
+        <nav aria-label="Footer Quick Links">
+          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Quick Links</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/90">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="#book-demo-section" class="hover:text-white transition">Visit Our Store</a></li>
+            <li><a href="#faqs" class="hover:text-white transition">Quick FAQs</a></li>
+            <li><a href="#footer" class="hover:text-white transition">Extended Warranty</a></li>
+            <li><a href="#footer" class="hover:text-white transition">Warranty Registration</a></li>
+          </ul>
+        </nav>
+
+        <!-- Column 3: Products -->
+        <nav aria-label="Footer Products">
           <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Products</h3>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/90">
             <li><a href="floor-one-i5-stretch-plus-ii.html" class="hover:text-white transition">FLOOR ONE i5 Stretch Plus II</a></li>
             <li><a href="floor-one-switch-s6-power-kit.html" class="hover:text-white transition">FLOOR ONE Switch S6 Power Kit</a></li>
             <li><a href="floor-one-s6-stretch-max.html" class="hover:text-white transition">FLOOR ONE S6 Stretch Max</a></li>
             <li><a href="floor-one-s9-artist-steam-pro.html" class="hover:text-white transition">FLOOR ONE S9 Artist Steam Pro</a></li>
+            <li><a href="index.html#products" class="hover:text-white transition">Accessories</a></li>
           </ul>
-        </div>
-        <div>
-          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Explore</h3>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
-            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
-            <li><a href="index.html#why-tineco" class="hover:text-white transition">Why Tineco?</a></li>
-            <li><a href="index.html#technology" class="hover:text-white transition">Tineco Technology</a></li>
-            <li><a href="#faqs" class="hover:text-white transition">Quick FAQs</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Contact Us</h3>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
-            <li><a href="mailto:info@tinecoindia.in" class="font-medium text-white hover:text-sky-200 transition">info@tinecoindia.in</a></li>
-            <li><a href="tel:18002584467" class="font-semibold text-white hover:text-sky-200 transition">1800 258 4467</a></li>
-            <li class="pt-0.5 text-[11px] text-slate-300/85">Official partner: <span class="font-semibold text-white">Frootle India Pvt Ltd</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="pt-2 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-300/85 text-center">
-        <p>&copy; 2026 Tineco Intelligent Technology. All Rights Reserved.</p>
-        <p>Powered by Frootle India Pvt Ltd</p>
+        </nav>
       </div>
     </div>
   </footer>
@@ -1473,7 +1736,6 @@
       <div id="demoConfirmation" class="hidden mt-5 text-center space-y-3 py-3">
         <div class="mx-auto w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-bold">✓</div>
         <h3 class="text-lg font-bold text-slate-900">Demo Request Confirmed</h3>
-        <p id="demoConfirmationText" class="text-sm text-slate-600 leading-relaxed"></p>
         <button id="demoDoneBtn" type="button" class="mt-2 min-h-[42px] px-6 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white text-sm font-semibold">Done</button>
       </div>
     </div>
@@ -1485,6 +1747,42 @@
     </div>
   </div>
 
+  <!-- Share Product Modal / Popover -->
+  <div id="shareModal" class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-950/45 backdrop-blur-[2px] p-4" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" aria-hidden="true">
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-tineco-border shadow-2xl p-4 sm:p-5 space-y-3.5">
+      <div class="flex items-center justify-between gap-2">
+        <h2 id="shareModalTitle" class="text-sm sm:text-base font-bold text-tineco-dark">Share this product</h2>
+        <button id="closeShareModalBtn" type="button" aria-label="Close share menu"
+          class="w-8 h-8 rounded-full bg-tineco-surface hover:bg-slate-200 text-slate-700 flex items-center justify-center text-lg leading-none transition">&times;</button>
+      </div>
+      <div class="flex items-center gap-2 rounded-xl border border-tineco-border bg-tineco-surface p-1.5 pl-3">
+        <input id="shareUrlInput" type="text" readonly class="flex-1 min-w-0 bg-transparent text-xs text-tineco-dark outline-none truncate" aria-label="Product link" />
+        <button id="shareCopyBtn" type="button" class="shrink-0 min-h-[34px] px-3 rounded-lg bg-tineco-blue hover:bg-tineco-accent text-white text-xs font-semibold transition">Copy</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a id="shareWhatsAppLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="min-h-[40px] px-3 rounded-xl border border-tineco-border bg-white hover:bg-emerald-50 hover:border-emerald-300 text-xs font-semibold text-tineco-dark flex items-center justify-center gap-2 transition">
+          WhatsApp
+        </a>
+        <a id="shareEmailLink" href="#"
+          class="min-h-[40px] px-3 rounded-xl border border-tineco-border bg-white hover:bg-tineco-surface text-xs font-semibold text-tineco-dark flex items-center justify-center gap-2 transition">
+          Email
+        </a>
+        <a id="shareTwitterLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="min-h-[40px] px-3 rounded-xl border border-tineco-border bg-white hover:bg-tineco-surface text-xs font-semibold text-tineco-dark flex items-center justify-center gap-2 transition">
+          X / Twitter
+        </a>
+        <a id="shareFacebookLink" href="#" target="_blank" rel="noopener noreferrer"
+          class="min-h-[40px] px-3 rounded-xl border border-tineco-border bg-white hover:bg-tineco-surface text-xs font-semibold text-tineco-dark flex items-center justify-center gap-2 transition">
+          Facebook
+        </a>
+      </div>
+      <button id="shareNativeBtn" type="button" class="hidden w-full min-h-[40px] px-3 rounded-xl bg-tineco-dark hover:bg-black text-white text-xs font-semibold transition">
+        More Sharing Options
+      </button>
+    </div>
+  </div>
+
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-tineco-dark text-white text-xs font-medium shadow-lg"></div>
 
   <script>
@@ -1493,7 +1791,7 @@
       name: 'Tineco FLOOR ONE S9 Artist Steam Pro',
       price: 64999,
       gallery: [
-        { src: 'https://tinecoindia.in/images/Products/floor-one-s9-artist-steam-pro/thumbnil/s9-artist-steam-pro-main.jpg',   label: 'FLOOR ONE S9 Artist Steam Pro — Studio View',    caption: 'Studio View' },
+        { src: 'product-s9.jpg',   label: 'FLOOR ONE S9 Artist Steam Pro — Studio View',    caption: 'Studio View' },
         { src: 'bento-4-features-gold.jpg',   label: 'FLOOR ONE S9 Artist Steam Pro — Key Features',   caption: 'Key Features' },
         { src: 'bento-4-section-hero-wide.png', label: 'FLOOR ONE S9 Artist Steam Pro — Full Showcase',  caption: 'Full Showcase' }
       ]
@@ -1591,37 +1889,94 @@
       }, { passive: true });
     }
 
-    // Share button (copies page link or triggers native share)
-    const shareProductBtn = document.getElementById('shareProductBtn');
-    if (shareProductBtn) {
-      shareProductBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const url = window.location.href;
-        if (navigator.share) {
-          navigator.share({ title: PRODUCT_DATA.name, url }).catch(() => {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => showToast('Product link copied!')).catch(() => showToast('Copy link from address bar.'));
-        } else {
-          showToast('Copy link from address bar.');
-        }
-      });
+    // Share product modal + reliable Copy Link (works on https, http, and file:///)
+    const shareModal = document.getElementById('shareModal');
+    const closeShareModalBtn = document.getElementById('closeShareModalBtn');
+    const shareUrlInput = document.getElementById('shareUrlInput');
+    const shareCopyBtn = document.getElementById('shareCopyBtn');
+    const shareWhatsAppLink = document.getElementById('shareWhatsAppLink');
+    const shareEmailLink = document.getElementById('shareEmailLink');
+    const shareTwitterLink = document.getElementById('shareTwitterLink');
+    const shareFacebookLink = document.getElementById('shareFacebookLink');
+    const shareNativeBtn = document.getElementById('shareNativeBtn');
+
+    const getShareUrl = () => {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return window.location.href;
+      }
+      return 'https://tineco.netlify.app/floor-one-s9-artist-steam-pro.html';
+    };
+
+    function openShareModal(e) {
+      if (e) e.stopPropagation();
+      const url = getShareUrl();
+      const text = 'Check out ' + PRODUCT_DATA.name + ' on Tineco India:';
+      if (shareUrlInput) shareUrlInput.value = url;
+      if (shareCopyBtn) shareCopyBtn.textContent = 'Copy';
+      if (shareWhatsAppLink) shareWhatsAppLink.href = 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url);
+      if (shareEmailLink) shareEmailLink.href = 'mailto:?subject=' + encodeURIComponent(PRODUCT_DATA.name + ' — Tineco India') + '&body=' + encodeURIComponent(text + '\n' + url);
+      if (shareTwitterLink) shareTwitterLink.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url);
+      if (shareFacebookLink) shareFacebookLink.href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+      if (shareNativeBtn) shareNativeBtn.classList.toggle('hidden', !navigator.share);
+      if (shareModal) {
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+        shareModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
     }
 
-    // Mobile Share button
-    const mobileShareBtn = document.getElementById('mobileShareBtn');
-    if (mobileShareBtn) {
-      mobileShareBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const url = window.location.href;
-        if (navigator.share) {
-          navigator.share({ title: PRODUCT_DATA.name, url }).catch(() => {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(() => showToast('Product link copied!')).catch(() => showToast('Copy link from address bar.'));
-        } else {
-          showToast('Copy link from address bar.');
-        }
-      });
+    function closeShareModal() {
+      if (!shareModal || shareModal.classList.contains('hidden')) return;
+      shareModal.classList.add('hidden');
+      shareModal.classList.remove('flex');
+      shareModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
+
+    function copyShareUrl() {
+      const url = getShareUrl();
+      const done = () => {
+        if (shareCopyBtn) shareCopyBtn.textContent = 'Copied!';
+        showToast('Product link copied!');
+        setTimeout(() => { if (shareCopyBtn) shareCopyBtn.textContent = 'Copy'; }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      } else {
+        fallbackCopy(url, done);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        onDone();
+      } catch (err) {
+        if (shareUrlInput) { shareUrlInput.focus(); shareUrlInput.select(); }
+        showToast('Press Ctrl+C to copy the link.');
+      }
+    }
+
+    const shareProductBtn = document.getElementById('shareProductBtn');
+    if (shareProductBtn) shareProductBtn.addEventListener('click', openShareModal);
+    const mobileShareBtn = document.getElementById('mobileShareBtn');
+    if (mobileShareBtn) mobileShareBtn.addEventListener('click', openShareModal);
+    if (closeShareModalBtn) closeShareModalBtn.addEventListener('click', closeShareModal);
+    if (shareCopyBtn) shareCopyBtn.addEventListener('click', copyShareUrl);
+    if (shareModal) shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
+    if (shareNativeBtn) shareNativeBtn.addEventListener('click', () => {
+      if (navigator.share) navigator.share({ title: PRODUCT_DATA.name, text: 'Check out ' + PRODUCT_DATA.name, url: getShareUrl() }).catch(() => {});
+    });
 
     // Mobile tap-to-zoom & drag inspection (no popup modal)
     if (mobileTrack) {
@@ -1921,7 +2276,6 @@
     const demoCity = document.getElementById('demoCity');
     const demoFormError = document.getElementById('demoFormError');
     const demoConfirm = document.getElementById('demoConfirmation');
-    const demoConfirmText = document.getElementById('demoConfirmationText');
     let flyTimer = null;
 
     function openDemoModal() {
@@ -1969,8 +2323,6 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ timestamp: istNow, fullName: name, phone: phone, city: city, product: PRODUCT_DATA.name, source: window.location.href })
       }).catch(() => {});
-
-      demoConfirmText.textContent = 'Thank you, ' + name + '! Our team in ' + city + ' will call +91 ' + phone + ' shortly to confirm your demo.';
       const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduced) {
         demoForm.classList.add('hidden');
@@ -1999,9 +2351,122 @@
       setEnquiry(false);
     });
 
+    // Inline Book a Demo section form (synced to live Google Sheet endpoint)
+    const inlineDemoForm = document.getElementById('inlineDemoForm');
+    const inlineDemoFullName = document.getElementById('inlineDemoFullName');
+    const inlineDemoPhone = document.getElementById('inlineDemoPhone');
+    const inlineDemoCity = document.getElementById('inlineDemoCity');
+    const inlineDemoError = document.getElementById('inlineDemoError');
+    const inlineDemoConfirmation = document.getElementById('inlineDemoConfirmation');
+    const inlineDemoResetBtn = document.getElementById('inlineDemoResetBtn');
+
+    if (inlineDemoPhone) {
+      inlineDemoPhone.addEventListener('input', () => {
+        inlineDemoPhone.value = inlineDemoPhone.value.replace(/\D/g, '').slice(0, 10);
+      });
+    }
+    if (inlineDemoResetBtn) {
+      inlineDemoResetBtn.addEventListener('click', () => {
+        inlineDemoForm.reset();
+        inlineDemoError.classList.add('hidden');
+        inlineDemoConfirmation.classList.add('hidden');
+        inlineDemoForm.classList.remove('hidden');
+      });
+    }
+    if (inlineDemoForm) {
+      inlineDemoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = inlineDemoFullName.value.trim();
+        const phone = inlineDemoPhone.value.replace(/\D/g, '');
+        const city = inlineDemoCity.value;
+        if (!name) { inlineDemoError.textContent = 'Please enter your full name.'; inlineDemoError.classList.remove('hidden'); return; }
+        if (phone.length !== 10) { inlineDemoError.textContent = 'Please enter a valid 10-digit contact number.'; inlineDemoError.classList.remove('hidden'); return; }
+        if (!city) { inlineDemoError.textContent = 'Please select your city.'; inlineDemoError.classList.remove('hidden'); return; }
+        inlineDemoError.classList.add('hidden');
+
+        const istNow = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+        fetch(DEMO_SHEET_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ timestamp: istNow, fullName: name, phone: phone, city: city, product: PRODUCT_DATA.name, source: window.location.href })
+        }).catch(() => {});
+        inlineDemoForm.classList.add('hidden');
+        inlineDemoConfirmation.classList.remove('hidden');
+      });
+    }
+
     renderGallery();
     updateCart();
     toggleTop();
+    // ===== AUTOMATED VIEWPORT AUTO-FIT ENGINE =====
+    (function initAutoViewportFit() {
+      const root = document.documentElement;
+      const header = document.querySelector('header.sticky, header');
+      const bottomBar = document.getElementById('stickyBottomBar');
+      const sections = Array.from(document.querySelectorAll('[data-vp-fit]'));
+      if (!sections.length) return;
+
+      let rafId = null;
+
+      function measureAndFit() {
+        rafId = null;
+        const vh = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+        const topH = header ? Math.ceil(header.getBoundingClientRect().height) : 71;
+        const botH = bottomBar ? Math.ceil(bottomBar.getBoundingClientRect().height) : 29;
+        const avH = Math.max(260, Math.floor(vh - topH - botH));
+
+        root.style.setProperty('--av-top', topH + 'px');
+        root.style.setProperty('--av-bottom', botH + 'px');
+        root.style.setProperty('--av-h', avH + 'px');
+
+        // Also keep #productOverview desktop height synced to real --av-h
+        sections.forEach((sec) => {
+          sec.style.removeProperty('--vp-media-max');
+          if (avH < 480) {
+            sec.setAttribute('data-fit-mode', 'fallback');
+            return;
+          }
+          sec.setAttribute('data-fit-mode', 'normal');
+
+          // Measure natural height without overflow distortion
+          if (sec.scrollHeight > avH + 4) {
+            sec.setAttribute('data-fit-mode', 'tight');
+            if (sec.scrollHeight > avH + 4) {
+              sec.setAttribute('data-fit-mode', 'scaled');
+              const media = sec.querySelector('.vp-band-img');
+              if (media && sec.id !== 'productShowcaseBanner') {
+                const mH = media.getBoundingClientRect().height || 300;
+                const excess = sec.scrollHeight - avH;
+                const targetMax = Math.max(150, Math.floor(mH - excess - 16));
+                sec.style.setProperty('--vp-media-max', targetMax + 'px');
+              }
+            }
+          }
+        });
+      }
+
+      function scheduleFit() {
+        if (rafId !== null) return;
+        rafId = requestAnimationFrame(measureAndFit);
+      }
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(scheduleFit);
+        if (header) ro.observe(header);
+        if (bottomBar) ro.observe(bottomBar);
+      }
+      window.addEventListener('resize', scheduleFit, { passive: true });
+      window.addEventListener('orientationchange', scheduleFit, { passive: true });
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleFit, { passive: true });
+      window.addEventListener('load', scheduleFit);
+      document.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) img.addEventListener('load', scheduleFit, { once: true });
+      });
+      document.querySelectorAll('#faqs .faq-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => setTimeout(scheduleFit, 320));
+      });
+      scheduleFit();
+    })();
   </script>
 </body>
 
