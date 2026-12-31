@@ -377,8 +377,8 @@
       position: relative;
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
-      padding: 1.15rem 1.25rem 1.25rem;
+      gap: 0.65rem;
+      padding: 0.85rem 0.9rem 0.9rem;
       align-items: center;
     }
 
@@ -387,7 +387,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.5rem;
     }
 
     .bento-hero-left {
@@ -402,13 +402,15 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      height: 240px;
       position: relative;
+      min-height: 200px;
     }
 
     .bento-hero-product-img {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 270px;
       object-fit: contain;
       object-position: center;
       mix-blend-mode: multiply;
@@ -419,8 +421,8 @@
     .bento-hero-icons {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.5rem;
-      margin-top: 1rem;
+      gap: 0.35rem;
+      margin-top: 0.7rem;
     }
 
     @media (min-width: 768px) {
@@ -455,7 +457,14 @@
         grid-column: 2;
         grid-row: 1 / 3;
         height: 100%;
+        min-height: 0;
         padding: 0.25rem clamp(1rem, 8.5vw, 8.5rem) 0.25rem 0;
+      }
+
+      .bento-hero-product-img {
+        width: 100%;
+        height: 100%;
+        max-height: none;
       }
 
       .bento-hero-icons {
@@ -582,10 +591,12 @@
 
     .lineup-media-img.is-active {
       opacity: 1;
+      z-index: 2;
     }
 
     .lineup-media-img.is-inactive {
       opacity: 0;
+      z-index: 1;
       pointer-events: none;
     }
 
@@ -638,6 +649,7 @@
     }
 
     .pd-stage {
+      position: relative;
       perspective: 1100px;
       user-select: none;
       -webkit-user-select: none;
@@ -645,7 +657,8 @@
     }
 
     .pd-turntable {
-      position: relative;
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       transform-style: preserve-3d;
@@ -1545,8 +1558,8 @@
         <article id="lineupCard"
           class="product-card bg-white rounded-2xl border border-tineco-border overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm">
           <div id="lineupMediaWrap"
-            class="lg:col-span-5 relative bg-white overflow-hidden h-[168px] sm:h-auto sm:aspect-square lg:aspect-auto lg:min-h-[320px] sm:max-h-[54svh] touch-pan-y">
-            <div id="lineupSlides" class="relative w-full h-full"></div>
+            class="lg:col-span-5 relative bg-white overflow-hidden h-[min(230px,31svh)] min-h-[190px] sm:h-auto sm:min-h-0 sm:aspect-square lg:aspect-auto lg:min-h-[320px] sm:max-h-[54svh] touch-pan-y">
+            <div id="lineupSlides" class="absolute inset-0 w-full h-full"></div>
           </div>
           <div id="lineupPanel" class="lg:col-span-7 p-2.5 sm:p-5 lg:p-6 flex flex-col justify-center"
             aria-live="polite"></div>
@@ -2597,8 +2610,8 @@
         const showMrp = p.mrp > p.price;
         return `
           <article class="product-card cursor-pointer w-full sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.75rem)] max-w-sm bg-tineco-surface rounded-2xl border border-tineco-border p-3 sm:p-4 flex flex-col">
-            <div class="w-full aspect-square rounded-xl mb-3 overflow-hidden bg-white border border-tineco-border/60">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            <div class="relative w-full aspect-square rounded-xl mb-3 overflow-hidden bg-white border border-tineco-border/60">
+              <img src="${p.image}" alt="${p.name}" class="block w-full h-full object-contain object-center bg-white" loading="eager" decoding="async" />
             </div>
             <h3 class="text-sm font-bold text-tineco-dark leading-snug mb-2">${p.name}</h3>
             <div class="mt-auto">
@@ -3281,7 +3294,7 @@
         <img
           src="${item.image}"
           alt="${item.name}"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           class="lineup-media-img absolute inset-0 w-full h-full object-contain object-center bg-white p-1 sm:p-4 block ${i === 0 ? 'is-active' : 'is-inactive'}"
         />
@@ -3477,7 +3490,7 @@
         <img
           src="${p.image}"
           alt="${p.name}"
-          loading="lazy"
+          loading="eager"
           decoding="async"
           class="absolute inset-0 w-full h-full object-contain object-center bg-white transition-opacity duration-500 ease-in-out ${i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}"
         />
@@ -3795,7 +3808,7 @@
             </div>
 
             <div class="bento-hero-media">
-              <img src="${data.image}" alt="${data.alt}" loading="lazy" decoding="async" class="bento-hero-product-img" />
+              <img src="${data.image}" alt="${data.alt}" loading="eager" decoding="async" class="bento-hero-product-img" />
             </div>
           </div>
         `;
