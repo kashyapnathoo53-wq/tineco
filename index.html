@@ -110,6 +110,36 @@
       margin-bottom: 12px;
     }
 
+    @media (max-width: 639px) {
+      #where-to-use.section-spaced {
+        padding-top: 10px;
+      }
+
+      #where-to-use .section-heading {
+        margin-bottom: 8px;
+      }
+
+      #where-to-use .product-card {
+        width: 100%;
+        max-width: calc(46vh * 0.75);
+        max-width: calc(46svh * 0.75);
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      #where-to-use .product-card > div {
+        border-radius: 0;
+        margin-bottom: 0;
+        max-height: none;
+      }
+
+      #where-to-use .product-card > h3 {
+        padding: 0.45rem 0.75rem;
+      }
+    }
+
     #opening-view {
       display: flex;
       flex-direction: column;
@@ -1183,7 +1213,7 @@
     </section>
 
     <!-- 4. WHERE YOU CAN USE IT? (Edge-to-Edge Filled Images & Spotlight Hover) -->
-    <section class="page-section section-spaced desktop-single-screen bg-tineco-surface border-b border-tineco-border">
+    <section id="where-to-use" class="page-section section-spaced desktop-single-screen bg-tineco-surface border-b border-tineco-border">
       <div class="w-full max-w-none px-2 sm:px-4">
         <div class="text-center max-w-2xl mx-auto section-heading">
           <h2 class="text-lg sm:text-2xl font-bold text-tineco-dark">Where You Can Use It?</h2>
@@ -2539,17 +2569,17 @@
                 ${showMrp ? `<span class="text-xs text-tineco-muted line-through">${formatINR(p.mrp)}</span>` : ''}
               </div>
               <div class="grid grid-cols-1 gap-2">
-                ${p.inStock
-            ? `<button type="button" data-add-cart="${p.id}" class="w-full min-h-[44px] sm:min-h-[40px] rounded-xl bg-tineco-blue hover:bg-tineco-accent text-white text-xs font-semibold transition">Add to Cart</button>`
-            : `<button type="button" data-notify="${p.name}" class="w-full min-h-[44px] sm:min-h-[40px] rounded-xl bg-tineco-dark hover:bg-black text-white text-xs font-semibold transition">Notify Me</button>`
-          }
+                <a href="#footer" data-book-demo="${p.name}" class="w-full min-h-[44px] sm:min-h-[40px] rounded-xl bg-tineco-blue hover:bg-tineco-accent text-white text-xs font-semibold flex items-center justify-center transition">
+                  Book a Demo
+                </a>
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" data-know-more="${p.name}" class="w-full min-h-[42px] sm:min-h-[38px] px-2 rounded-xl bg-white border border-tineco-border hover:border-tineco-blue text-tineco-dark hover:text-tineco-blue text-xs font-semibold flex items-center justify-center transition">
                     Know More
                   </button>
-                  <a href="#footer" data-book-demo="${p.name}" class="w-full min-h-[42px] sm:min-h-[38px] px-2 rounded-xl bg-white border border-tineco-blue text-tineco-blue hover:bg-tineco-blue hover:text-white text-xs font-semibold flex items-center justify-center transition">
-                    Book Your Demo
-                  </a>
+                  ${p.inStock
+            ? `<button type="button" data-add-cart="${p.id}" class="w-full min-h-[42px] sm:min-h-[38px] px-2 rounded-xl bg-white border border-tineco-blue text-tineco-blue hover:bg-tineco-blue hover:text-white text-xs font-semibold flex items-center justify-center transition">Add to Cart</button>`
+            : `<button type="button" data-notify="${p.name}" class="w-full min-h-[42px] sm:min-h-[38px] px-2 rounded-xl bg-tineco-dark hover:bg-black text-white text-xs font-semibold flex items-center justify-center transition">Notify Me</button>`
+          }
                 </div>
               </div>
             </div>
@@ -2994,32 +3024,55 @@
       const videos = Array.from(document.querySelectorAll('#why-tineco video, #smart-cleaning video, #series-bento video'));
       const visible = new Set();
 
-      const tryPlay = (v) => {
+      const prepareVideo = (v) => {
         v.muted = true;
         v.defaultMuted = true;
+        v.volume = 0;
+        v.loop = true;
         v.playsInline = true;
+        v.disableRemotePlayback = true;
+        v.setAttribute('autoplay', '');
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
         v.setAttribute('webkit-playsinline', '');
+      };
+
+      const tryPlay = (v) => {
+        prepareVideo(v);
+        if (!v.paused) return;
         const p = v.play();
         if (p && typeof p.catch === 'function') p.catch(() => { });
       };
 
+      const isInView = (el) => {
+        const r = el.getBoundingClientRect();
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        return r.bottom > 0 && r.top < vh;
+      };
+
       const playVisible = () => {
         videos.forEach((v) => {
-          if (visible.has(v) && v.paused) tryPlay(v);
+          if (visible.has(v) || isInView(v)) {
+            visible.add(v);
+            if (v.paused) tryPlay(v);
+          }
         });
       };
 
       videos.forEach((v) => {
-        v.addEventListener('loadeddata', () => {
-          if (visible.has(v) && v.paused) tryPlay(v);
+        prepareVideo(v);
+        ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'stalled'].forEach((evt) => {
+          v.addEventListener(evt, () => {
+            if (visible.has(v) && v.paused) tryPlay(v);
+          });
         });
-        v.addEventListener('canplay', () => {
-          if (visible.has(v) && v.paused) tryPlay(v);
+        v.addEventListener('pause', () => {
+          if (!document.hidden && visible.has(v) && !v.hasAttribute('controls')) {
+            setTimeout(() => {
+              if (visible.has(v) && v.paused) tryPlay(v);
+            }, 120);
+          }
         });
-        visible.add(v);
-        tryPlay(v);
       });
 
       if ('IntersectionObserver' in window) {
@@ -3031,26 +3084,36 @@
               tryPlay(v);
             } else {
               visible.delete(v);
-              v.pause();
+              if (!v.paused) v.pause();
             }
           });
-        }, { rootMargin: '150px 0px', threshold: 0.01 });
+        }, { rootMargin: '0px', threshold: 0.05 });
         videos.forEach((v) => observer.observe(v));
+      } else {
+        videos.forEach((v) => {
+          visible.add(v);
+          tryPlay(v);
+        });
       }
+
+      playVisible();
+
+      let scrollTick = null;
+      window.addEventListener('scroll', () => {
+        if (scrollTick) return;
+        scrollTick = setTimeout(() => {
+          scrollTick = null;
+          playVisible();
+        }, 200);
+      }, { passive: true });
 
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) playVisible();
       });
-
-      const unlockOnGesture = () => {
-        playVisible();
-        document.removeEventListener('touchstart', unlockOnGesture, true);
-        document.removeEventListener('pointerdown', unlockOnGesture, true);
-        document.removeEventListener('click', unlockOnGesture, true);
-      };
-      document.addEventListener('touchstart', unlockOnGesture, true);
-      document.addEventListener('pointerdown', unlockOnGesture, true);
-      document.addEventListener('click', unlockOnGesture, true);
+      window.addEventListener('pageshow', playVisible);
+      document.addEventListener('touchstart', playVisible, { passive: true, capture: true });
+      document.addEventListener('pointerdown', playVisible, { passive: true, capture: true });
+      document.addEventListener('click', playVisible, { capture: true });
     }
 
     const openCallModalBtn = document.getElementById('openCallModalBtn');
