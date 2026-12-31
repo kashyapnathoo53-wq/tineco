@@ -145,8 +145,8 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 46vh;
-        max-height: 46svh;
+        max-height: calc(100vh - var(--top-bar-height) - var(--nav-height) - var(--bottom-bar-height) - 96px);
+        max-height: calc(100svh - var(--top-bar-height) - var(--nav-height) - var(--bottom-bar-height) - 96px);
       }
 
       #where-to-use .product-card > h3 {
