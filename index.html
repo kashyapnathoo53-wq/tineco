@@ -709,9 +709,9 @@
     <div class="w-full max-w-none h-[32px] sm:h-[36px] px-2 sm:px-4 flex items-center justify-between gap-2">
 
       <!-- Left: Flush-Left Tineco India Logo -->
-      <a href="#top" class="flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
-        <img src="https://tinecoindia.in/images/logo.png" alt="Tineco India"
-          style="height: 18px; width: auto; display: block;" />
+      <a href="#top" class="relative z-10 flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
+        <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" loading="eager" decoding="sync"
+          class="block h-[20px] sm:h-[22px] w-auto max-w-none shrink-0 object-contain" />
       </a>
 
       <!-- Center: Single-Row Desktop Navigation -->
@@ -1452,10 +1452,10 @@
         <article id="lineupCard"
           class="product-card bg-white rounded-2xl border border-tineco-border overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-sm">
           <div id="lineupMediaWrap"
-            class="lg:col-span-5 relative bg-white overflow-hidden aspect-square lg:aspect-auto lg:min-h-[320px] max-h-[54svh] touch-pan-y">
+            class="lg:col-span-5 relative bg-white overflow-hidden h-[168px] sm:h-auto sm:aspect-square lg:aspect-auto lg:min-h-[320px] sm:max-h-[54svh] touch-pan-y">
             <div id="lineupSlides" class="relative w-full h-full"></div>
           </div>
-          <div id="lineupPanel" class="lg:col-span-7 p-4 sm:p-5 lg:p-6 flex flex-col justify-center" aria-live="polite"></div>
+          <div id="lineupPanel" class="lg:col-span-7 p-2.5 sm:p-5 lg:p-6 flex flex-col justify-center" aria-live="polite"></div>
         </article>
 
         <div class="mt-2.5 flex items-center justify-center gap-3" aria-label="Lineup slide navigation">
@@ -1746,9 +1746,8 @@
         <!-- Brand & Social -->
         <div class="space-y-3">
           <a href="#top" class="inline-flex items-center" aria-label="Tineco India Home">
-            <img src="https://tinecoindia.in/images/logo.png" alt="Tineco India"
-              class="brightness-0 invert"
-              style="height: 26px; width: auto; display: block;" loading="lazy" decoding="async" />
+            <img src="tineco-logo.png" alt="Tineco India" width="212" height="37"
+              class="brightness-0 invert block h-[26px] w-auto max-w-none object-contain" loading="lazy" decoding="async" />
           </a>
           <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed max-w-xs">
             Official Tineco India wet-dry floor care. Smart vacuuming, fresh-water mopping, and effortless self-cleaning for modern homes.
@@ -3088,7 +3087,7 @@
           alt="${item.name}"
           loading="lazy"
           decoding="async"
-          class="lineup-media-img absolute inset-0 w-full h-full object-contain object-center bg-white p-2 sm:p-4 block ${i === 0 ? 'is-active' : 'is-inactive'}"
+          class="lineup-media-img absolute inset-0 w-full h-full object-contain object-center bg-white p-1 sm:p-4 block ${i === 0 ? 'is-active' : 'is-inactive'}"
         />
       `).join('');
 
@@ -3106,27 +3105,27 @@
 
         panel.classList.remove('lineup-panel-anim');
         panel.innerHTML = `
-          <h3 class="text-2xl sm:text-3xl font-bold text-tineco-dark tracking-tight leading-tight">${item.headline}</h3>
-          <p class="mt-2 text-sm text-tineco-muted leading-relaxed max-w-2xl">${item.description}</p>
-          <div class="mt-4 flex flex-wrap items-baseline gap-2.5">
-            <span class="text-xl sm:text-2xl font-bold text-tineco-dark">${formatINR(item.price)}</span>
-            ${showMrp ? `<span class="text-sm text-tineco-muted line-through">${formatINR(item.mrp)}</span>` : ''}
+          <h3 class="text-base sm:text-3xl font-bold text-tineco-dark tracking-tight leading-snug sm:leading-tight">${item.headline}</h3>
+          <p class="mt-1 sm:mt-2 text-[11px] sm:text-sm text-tineco-muted leading-snug sm:leading-relaxed max-w-2xl line-clamp-2 sm:line-clamp-none">${item.description}</p>
+          <div class="mt-1.5 sm:mt-4 flex flex-wrap items-baseline gap-2 sm:gap-2.5">
+            <span class="text-base sm:text-2xl font-bold text-tineco-dark">${formatINR(item.price)}</span>
+            ${showMrp ? `<span class="text-xs sm:text-sm text-tineco-muted line-through">${formatINR(item.mrp)}</span>` : ''}
           </div>
-          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div class="mt-2 sm:mt-5 grid grid-cols-2 gap-1.5 sm:gap-3">
             ${item.features.map((f) => `
-              <div class="rounded-xl border border-tineco-border bg-tineco-surface/60 p-2.5">
-                <p class="text-sm font-semibold text-tineco-dark">${f.title}</p>
-                <p class="text-xs text-tineco-muted mt-0.5 leading-snug">${f.desc}</p>
+              <div class="rounded-lg sm:rounded-xl border border-tineco-border bg-tineco-surface/60 p-1.5 sm:p-2.5">
+                <p class="text-[11px] sm:text-sm font-semibold text-tineco-dark leading-tight truncate sm:whitespace-normal">${f.title}</p>
+                <p class="text-[9.5px] sm:text-xs text-tineco-muted mt-0.5 leading-tight sm:leading-snug line-clamp-2 sm:line-clamp-none">${f.desc}</p>
               </div>
             `).join('')}
           </div>
-          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div class="mt-2.5 sm:mt-6 grid grid-cols-2 gap-2 sm:gap-3">
             <button type="button" data-lineup-demo="${item.name}"
-              class="w-full min-h-[40px] px-4 rounded-xl bg-tineco-dark hover:bg-black text-white text-sm font-semibold transition">
+              class="w-full min-h-[36px] sm:min-h-[40px] px-2 sm:px-4 rounded-xl bg-tineco-dark hover:bg-black text-white text-xs sm:text-sm font-semibold transition">
               Book a Demo
             </button>
             <button type="button" data-open-enquiry="${item.name}"
-              class="w-full min-h-[40px] px-4 rounded-xl bg-white border border-tineco-dark text-tineco-dark hover:bg-tineco-surface text-sm font-semibold transition">
+              class="w-full min-h-[36px] sm:min-h-[40px] px-2 sm:px-4 rounded-xl bg-white border border-tineco-dark text-tineco-dark hover:bg-tineco-surface text-xs sm:text-sm font-semibold transition">
               Get Offer Price
             </button>
           </div>
@@ -3570,7 +3569,7 @@
           <div class="bento-hero-inner">
             <div class="bento-hero-topbar">
               <div class="flex flex-col items-start">
-                <img src="https://tinecoindia.in/images/logo.png" alt="Tineco" class="h-5 sm:h-6 lg:h-7 w-auto block" loading="lazy" decoding="async" />
+                <img src="tineco-logo.png" alt="Tineco" width="212" height="37" class="h-5 sm:h-6 lg:h-7 w-auto max-w-none block object-contain" loading="lazy" decoding="async" />
                 <span class="mt-0.5 text-[9px] sm:text-[10px] lg:text-xs text-slate-600 tracking-wide">Live Easy. Close to You.</span>
               </div>
               <div class="relative z-10 flex items-center gap-2 shrink-0 select-none" aria-label="World's No. 1 Wet Dry Vacuum Cleaner Brand, 4 Years in a Row">
