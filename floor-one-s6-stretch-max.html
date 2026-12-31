@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Tineco FLOOR ONE S6 Stretch Max — Tineco India</title>
+  <meta name="description" content="Lay-Flat Wet-Dry Vacuum with 25,000Pa Suction, Up to 60 Min* Runtime &amp; FlashDry Self-Cleaning" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            tineco: {
+              blue: '#0056B3',
+              accent: '#004494',
+              dark: '#111827',
+              muted: '#4B5563',
+              surface: '#F5F6F8',
+              border: '#EAECEF',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --top-bar-height: 35px;
+      --nav-height: 32px;
+      --bottom-bar-height: 29px;
+      --chrome-h: calc(var(--top-bar-height) + var(--nav-height) + var(--bottom-bar-height));
+      --vp-h: calc(100vh - var(--chrome-h));
+      --section-py: 10px;
+      --section-title-mb: 8px;
+    }
+
+    @supports (height: 100svh) {
+      :root {
+        --vp-h: calc(100svh - var(--chrome-h));
+      }
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --nav-height: 36px;
+        --section-py: 14px;
+        --section-title-mb: 12px;
+      }
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      padding-bottom: var(--bottom-bar-height);
+    }
+
+    header.sticky {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      z-index: 40;
+    }
+
+    #stickyBottomBar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      z-index: 40;
+      min-height: var(--bottom-bar-height);
+      padding-bottom: max(0px, env(safe-area-inset-bottom));
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+
+    .page-section {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      overflow-x: clip;
+    }
+
+    .vp-section {
+      width: 100%;
+      height: var(--vp-h);
+      min-height: 0;
+      padding-top: var(--section-py);
+      padding-bottom: var(--section-py);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      overflow-x: clip;
+      scroll-margin-top: calc(var(--top-bar-height) + var(--nav-height));
+    }
+
+    .vp-band-section {
+      width: 100%;
+      min-height: 0;
+      max-height: var(--vp-h);
+      padding-top: 20px;
+      padding-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      overflow-x: clip;
+      scroll-margin-top: calc(var(--top-bar-height) + var(--nav-height));
+    }
+
+    @media (min-width: 640px) {
+      .vp-band-section {
+        padding-top: 28px;
+        padding-bottom: 28px;
+      }
+    }
+
+    .vp-band-frame {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+      background-color: #FFFFFF;
+      border: 1px solid #EAECEF;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .vp-band-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(var(--vp-h) - 140px);
+      object-fit: contain;
+    }
+
+    @media (min-width: 1024px) {
+      .vp-band-img {
+        max-height: calc(var(--vp-h) - 64px);
+      }
+    }
+
+    #productShowcaseBanner {
+      padding-top: 16px;
+      padding-bottom: 0;
+      max-height: none;
+    }
+
+    @media (min-width: 640px) {
+      #productShowcaseBanner {
+        padding-top: 22px;
+        padding-bottom: 0;
+      }
+    }
+
+    .vp-banner-frame {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .vp-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .vp-final-group {
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overflow-x: clip;
+      scroll-margin-top: calc(var(--top-bar-height) + var(--nav-height));
+    }
+
+    .vp-final-group > #faqs {
+      flex: 0 0 auto;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .vp-final-group > #faqs {
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+    }
+
+    .vp-final-group > #footer {
+      flex: 0 0 auto;
+    }
+
+    .vp-img-card {
+      position: relative;
+      background-color: #FFFFFF;
+      border: 1px solid #EAECEF;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .vp-img-fit {
+      position: absolute;
+      inset: 8px;
+      margin: auto;
+      display: block;
+      max-width: calc(100% - 16px);
+      max-height: calc(100% - 16px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .vp-thumb-img {
+      position: absolute;
+      inset: 4px;
+      margin: auto;
+      display: block;
+      max-width: calc(100% - 8px);
+      max-height: calc(100% - 8px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    #productOverview {
+      box-sizing: border-box;
+    }
+
+    #productOverview .overview-stage-box {
+      height: min(32svh, 250px);
+    }
+
+    @media (min-width: 640px) {
+      #productOverview .overview-stage-box {
+        height: min(36svh, 280px);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #productOverview .overview-stage-box {
+        height: auto;
+        flex: 1 1 0%;
+        min-height: 0;
+      }
+    }
+
+    #desktopThumbnailStrip {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #desktopThumbnailStrip::-webkit-scrollbar {
+      display: none;
+    }
+
+    #mobileSwipeTrack {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+
+    #mobileSwipeTrack > .mobile-swipe-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    #productOverview #productHighlightsList {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    #productOverview #productHighlightsList li {
+      background-color: #F5F6F8;
+      border: 1px solid #EAECEF;
+      border-radius: 0.65rem;
+      padding: 5px 8px;
+      font-size: 10px;
+      line-height: 1.24;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    #productOverview #productHighlightsList li > span:first-child {
+      margin-top: 4px;
+    }
+
+    #productOverview #productHighlightsList li > span:last-child {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+
+    @media (min-width: 640px) {
+      #productOverview #productHighlightsList {
+        gap: 7px;
+      }
+
+      #productOverview #productHighlightsList li {
+        padding: 6px 9px;
+        font-size: 11px;
+        line-height: 1.28;
+      }
+
+      #productOverview #productHighlightsList li > span:last-child {
+        -webkit-line-clamp: 3;
+      }
+    }
+
+    #productOverview .vp-mobile-gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .promo-strip-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.75rem;
+      border: 1px solid #EAECEF;
+      background-color: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+    }
+
+    .promo-strip-card:hover {
+      border-color: #0056B3;
+      box-shadow: 0 4px 12px rgba(0, 86, 179, 0.10);
+      transform: translateY(-1px);
+    }
+
+    .promo-strip-thumb {
+      position: relative;
+      width: 100%;
+      height: 50px;
+      background-color: #F5F6F8;
+      border-bottom: 1px solid #EAECEF;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .promo-strip-thumb {
+        height: 62px;
+      }
+    }
+
+    /* Amazon-style Hover Zoom Lens + Side Preview Panel (Desktop >= 1024px) */
+    #zoomLens {
+      position: absolute;
+      pointer-events: none;
+      display: none;
+      z-index: 25;
+      border: 1.5px solid rgba(0, 86, 179, 0.72);
+      border-radius: 4px;
+      background-color: rgba(0, 86, 179, 0.12);
+      background-image: radial-gradient(rgba(0, 86, 179, 0.55) 1px, transparent 1px);
+      background-size: 4px 4px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+    }
+
+    #zoomPreviewPane {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      background-color: #FFFFFF;
+      background-repeat: no-repeat;
+      border: 1px solid #CBD5E1;
+      border-radius: 1rem;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.26);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      #mainDisplayContainer.is-zooming #zoomLens {
+        display: block;
+      }
+
+      #mainDisplayContainer.is-zooming {
+        cursor: crosshair;
+      }
+
+      #zoomPreviewPane.is-active {
+        display: block;
+      }
+
+      #mainProductStage .vp-img-fit {
+        inset: 14px;
+        max-width: calc(100% - 28px);
+        max-height: calc(100% - 28px);
+      }
+    }
+
+    .section-spaced {
+      padding-top: var(--section-py);
+      padding-bottom: var(--section-py);
+    }
+
+    .section-heading {
+      margin-bottom: var(--section-title-mb);
+    }
+
+    #faqs .faq-trigger {
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    #faqs .faq-item.is-open .faq-answer p {
+      padding-bottom: 8px;
+    }
+
+    @media (min-width: 640px) {
+      #faqs .faq-trigger {
+        padding-top: 11px;
+        padding-bottom: 11px;
+      }
+
+      #faqs .faq-item.is-open .faq-answer p {
+        padding-bottom: 11px;
+      }
+    }
+
+    .nav-dropdown {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+    }
+
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .faq-item .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+
+    .faq-item .faq-answer-inner {
+      overflow: hidden;
+    }
+
+    .faq-item .faq-icon {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+
+    .faq-item.is-open .faq-answer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .faq-item.is-open .faq-icon {
+      transform: rotate(45deg);
+      color: #0056B3;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .faq-item:hover .faq-answer {
+        grid-template-rows: 1fr;
+        opacity: 1;
+      }
+
+      .faq-item:hover .faq-icon {
+        transform: rotate(45deg);
+        color: #0056B3;
+      }
+    }
+
+    #demoModal {
+      background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .demo-modal-card {
+      width: calc(100% - 32px);
+      max-width: 480px;
+      border-radius: 22px;
+      background-color: #FFFFFF;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.28);
+    }
+
+    @keyframes demoCardFold {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      45% { transform: scale(0.54, 0.26) rotate(-8deg); opacity: 0.92; }
+      100% { transform: scale(0.06, 0.04) rotate(-20deg); opacity: 0; }
+    }
+
+    @keyframes demoPlaneScreenFly {
+      0% { transform: translate(-1.5vw, 0.66vh) rotate(0deg) scale(0.55); opacity: 0; }
+      18% { transform: translate(0vw, 0vh) rotate(0deg) scale(1.08); opacity: 1; }
+      34% { transform: translate(-2vw, 0.88vh) rotate(-2deg) scale(1.04); opacity: 1; }
+      55% { transform: translate(11vw, -4.9vh) rotate(1deg) scale(1.02); opacity: 1; }
+      85% { transform: translate(39vw, -17.3vh) rotate(-1deg) scale(0.84); opacity: 0.95; }
+      100% { transform: translate(62vw, -27.5vh) rotate(-2deg) scale(0.68); opacity: 0; }
+    }
+
+    @keyframes demoConfirmPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .demo-card-fold { animation: demoCardFold 0.52s cubic-bezier(0.32, 0.72, 0, 1) forwards; will-change: transform, opacity; pointer-events: none; }
+    .demo-plane-screen-fly { animation: demoPlaneScreenFly 1.55s 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94) both; will-change: transform, opacity; }
+    .demo-confirm-enter { animation: demoConfirmPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .demo-card-fold, .demo-plane-screen-fly, .demo-confirm-enter { animation: none; }
+      .faq-item .faq-answer, .faq-item .faq-icon { transition: none; }
+    }
+
+    summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+
+<body class="bg-white text-tineco-dark font-sans antialiased pb-8">
+
+  <!-- ================= STICKY HEADER (ANNOUNCEMENT BAR + TINECO NAVBAR) ================= -->
+  <header class="sticky top-0 left-0 right-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-tineco-border">
+    <div
+      class="w-full h-[35px] bg-[#003b83] text-white px-2 flex items-center justify-center border-b border-white/15 m-0">
+      <p class="text-center text-[11px] sm:text-xs leading-none truncate">
+        Want a Better Price? Just Call us or Visit our Store.
+        <a href="tel:18003137163" class="font-bold underline hover:opacity-90">1800-313-7163</a>
+      </p>
+    </div>
+    <div class="w-full max-w-none h-[32px] sm:h-[36px] px-2 sm:px-4 flex items-center justify-between gap-2">
+
+      <!-- Left: Flush-Left Tineco India Logo -->
+      <a href="index.html" class="relative z-10 flex items-center shrink-0 min-h-[28px] pr-2" aria-label="Tineco India Home">
+        <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" loading="eager" decoding="sync"
+          class="block h-[20px] sm:h-[22px] w-auto max-w-none shrink-0 object-contain" />
+      </a>
+
+      <!-- Center: Single-Row Desktop Navigation (Exact Tineco Front-Page Navbar) -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
+        <!-- Home -->
+        <a href="index.html"
+          class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center">
+          <span>Home</span>
+        </a>
+        <!-- Products Dropdown -->
+        <div class="nav-item relative">
+          <button type="button"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            aria-haspopup="true" aria-expanded="false">
+            <span>Products</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full pt-2 w-72 z-50" role="menu">
+            <div class="bg-white border border-tineco-border rounded-xl shadow-lg p-2">
+              <a href="floor-one-i5-stretch-plus-ii.html"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">
+                FLOOR ONE i5 Stretch Plus II
+                <span class="block text-xs text-tineco-muted font-normal mt-0.5">Cordless Wet-Dry Vacuum</span>
+              </a>
+              <a href="floor-one-switch-s6-power-kit.html"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">
+                FLOOR ONE Switch S6 Power Kit
+                <span class="block text-xs text-tineco-muted font-normal mt-0.5">5-in-1 Floor Care</span>
+              </a>
+              <a href="floor-one-s6-stretch-max.html"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">
+                FLOOR ONE S6 Stretch Max
+                <span class="block text-xs text-tineco-muted font-normal mt-0.5">Lay-Flat Wet-Dry Vacuum</span>
+              </a>
+              <a href="floor-one-s9-artist-steam-pro.html"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">
+                FLOOR ONE S9 Artist Steam Pro
+                <span class="block text-xs text-tineco-muted font-normal mt-0.5">Steam Wet-Dry Vacuum</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accessories Dropdown -->
+        <div class="nav-item relative">
+          <button type="button"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            aria-haspopup="true" aria-expanded="false">
+            <span>Accessories</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full pt-2 w-60 z-50" role="menu">
+            <div class="bg-white border border-tineco-border rounded-xl shadow-lg p-2">
+              <a href="index.html#products"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Brush Rollers</a>
+              <a href="index.html#products"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">HEPA Filters</a>
+              <a href="index.html#products"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Cleaning Solutions</a>
+              <a href="index.html#products"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Charging Docks &amp; Batteries</a>
+              <a href="index.html#products"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-blue hover:bg-tineco-surface transition font-semibold border-t border-tineco-border/70 mt-1 pt-2.5"
+                role="menuitem">View All Accessories</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Support Dropdown -->
+        <div class="nav-item relative">
+          <button type="button"
+            class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center gap-1"
+            aria-haspopup="true" aria-expanded="false">
+            <span>Support</span>
+            <svg class="w-3.5 h-3.5 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clip-rule="evenodd" />
+            </svg>
+          </button>
+          <div class="nav-dropdown absolute left-0 top-full pt-2 w-56 z-50" role="menu">
+            <div class="bg-white border border-tineco-border rounded-xl shadow-lg p-2">
+              <a href="#footer"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Extended Warranty</a>
+              <a href="#footer"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Warranty Registration</a>
+              <a href="index.html#smart-cleaning"
+                class="block px-3 py-2.5 rounded-lg text-sm text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition font-medium"
+                role="menuitem">Video Center</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visit a Store -->
+        <a href="#footer"
+          class="min-h-[28px] px-2.5 rounded-lg text-[13px] font-medium text-tineco-dark hover:text-tineco-blue hover:bg-tineco-surface transition flex items-center">
+          <span>Visit a Store</span>
+        </a>
+      </nav>
+
+      <!-- Right: Cart, Mobile Hamburger -->
+      <div class="flex items-center gap-0.5 sm:gap-1.5 shrink-0">
+        <button id="openCartBtn" type="button"
+          class="relative overflow-hidden w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface hover:text-tineco-blue transition"
+          aria-label="Open shopping cart">
+          <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span id="cartBadge"
+            class="hidden absolute top-0 right-0 min-w-[14px] h-[14px] px-0.5 rounded-full bg-tineco-blue text-white text-[8px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <button id="openMobileMenuBtn" type="button"
+          class="lg:hidden w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface transition"
+          aria-label="Open menu" aria-controls="mobileDrawer" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE DRAWER (Exact Tineco Front-Page Drawer) ================= -->
+  <div id="mobileBackdrop" class="fixed inset-0 bg-black/40 z-50 hidden lg:hidden" aria-hidden="true"></div>
+  <aside id="mobileDrawer"
+    class="fixed top-0 right-0 h-full w-[86%] max-w-sm bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col lg:hidden"
+    aria-label="Mobile Navigation" aria-hidden="true">
+    <div class="h-14 sm:h-16 px-4 border-b border-tineco-border flex items-center justify-between">
+      <span class="font-display font-bold text-base text-tineco-dark">Menu</span>
+      <button id="closeMobileMenuBtn" type="button"
+        class="w-11 h-11 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface"
+        aria-label="Close menu">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 space-y-2">
+      <button id="mobileCartTrigger" type="button"
+        class="w-full min-h-[44px] mb-1 rounded-xl bg-tineco-surface border border-tineco-border text-xs font-semibold text-tineco-dark flex items-center justify-center gap-1.5">
+        <svg class="w-4 h-4 text-tineco-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+        Cart (<span id="mobileCartCount">0</span>)
+      </button>
+
+      <a href="index.html"
+        class="mobile-nav-link min-h-[48px] px-4 rounded-xl flex items-center text-sm font-semibold text-tineco-dark hover:bg-tineco-surface">
+        <span>Home</span>
+      </a>
+
+      <details class="group rounded-xl border border-tineco-border">
+        <summary
+          class="min-h-[48px] px-4 flex items-center justify-between text-sm font-semibold cursor-pointer list-none">
+          <span class="flex items-center">
+            <span>Products</span>
+          </span>
+          <svg class="w-4 h-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd" />
+          </svg>
+        </summary>
+        <div class="px-4 pb-3 space-y-1 border-t border-tineco-border/70 pt-2">
+          <a href="floor-one-i5-stretch-plus-ii.html"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">FLOOR ONE i5 Stretch
+            Plus II</a>
+          <a href="floor-one-switch-s6-power-kit.html"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">FLOOR ONE Switch S6
+            Power Kit</a>
+          <a href="floor-one-s6-stretch-max.html"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">FLOOR ONE S6 Stretch
+            Max</a>
+          <a href="floor-one-s9-artist-steam-pro.html"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">FLOOR ONE S9 Artist
+            Steam Pro</a>
+        </div>
+      </details>
+
+      <details class="group rounded-xl border border-tineco-border">
+        <summary
+          class="min-h-[48px] px-4 flex items-center justify-between text-sm font-semibold cursor-pointer list-none">
+          <span class="flex items-center">
+            <span>Accessories</span>
+          </span>
+          <svg class="w-4 h-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd" />
+          </svg>
+        </summary>
+        <div class="px-4 pb-3 space-y-1 border-t border-tineco-border/70 pt-2">
+          <a href="index.html#products"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Brush Rollers</a>
+          <a href="index.html#products"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">HEPA Filters</a>
+          <a href="index.html#products"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Cleaning Solutions</a>
+          <a href="index.html#products"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Charging Docks &amp;
+            Batteries</a>
+          <a href="index.html#products"
+            class="mobile-nav-link block py-2.5 text-sm font-semibold text-tineco-blue">View All Accessories</a>
+        </div>
+      </details>
+
+      <details class="group rounded-xl border border-tineco-border">
+        <summary
+          class="min-h-[48px] px-4 flex items-center justify-between text-sm font-semibold cursor-pointer list-none">
+          <span class="flex items-center">
+            <span>Support</span>
+          </span>
+          <svg class="w-4 h-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd"
+              d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+              clip-rule="evenodd" />
+          </svg>
+        </summary>
+        <div class="px-4 pb-3 space-y-1 border-t border-tineco-border/70 pt-2">
+          <a href="#footer"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Extended Warranty</a>
+          <a href="#footer"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Warranty
+            Registration</a>
+          <a href="index.html#smart-cleaning"
+            class="mobile-nav-link block py-2.5 text-sm text-tineco-muted hover:text-tineco-blue">Video Center</a>
+        </div>
+      </details>
+
+      <a href="#footer"
+        class="mobile-nav-link min-h-[48px] px-4 rounded-xl flex items-center text-sm font-semibold text-tineco-dark hover:bg-tineco-surface">
+        <span>Visit a Store</span>
+      </a>
+    </div>
+
+    <div class="p-4 border-t border-tineco-border space-y-2">
+      <a href="tel:18002584467"
+        class="w-full min-h-[44px] rounded-xl bg-tineco-surface text-tineco-dark text-xs font-medium flex items-center justify-center">
+        Hotline: 1800 258 4467
+      </a>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- 1. PRODUCT OVERVIEW -->
+    <section id="productOverview" class="page-section vp-section bg-white border-b border-tineco-border">
+      <div class="w-full h-full min-h-0 min-w-0 max-w-none px-2.5 sm:px-5 flex flex-col">
+        <nav class="mb-1.5 sm:mb-2 shrink-0 flex flex-wrap items-center gap-1.5 text-[11px] sm:text-xs text-tineco-muted" aria-label="Breadcrumb">
+          <a href="index.html" class="hover:text-tineco-blue transition">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="index.html#products" class="hover:text-tineco-blue transition">Products</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-tineco-dark font-medium">FLOOR ONE S6 Stretch Max</span>
+        </nav>
+
+        <div class="flex-1 min-h-0 min-w-0 w-full flex flex-col lg:grid lg:grid-cols-12 gap-2.5 sm:gap-4 lg:gap-6 items-stretch">
+          <!-- Left: Gallery (Desktop All-Images Sidebar + Big Main Stage; Mobile Swipe Track + Rail) -->
+          <div class="w-full min-w-0 lg:col-span-6 lg:h-full lg:min-h-0 flex flex-col justify-center">
+            <!-- Desktop Gallery -->
+            <div class="hidden lg:flex gap-3 items-stretch w-full h-full min-h-0">
+              <div id="desktopThumbnailStrip" class="relative z-10 w-[58px] xl:w-[66px] shrink-0 h-full min-h-0 overflow-y-auto no-scrollbar flex flex-col justify-start gap-2.5 py-2 pr-1" aria-label="Product image thumbnails"></div>
+              <div class="flex-1 min-w-0 h-full min-h-0 flex flex-col">
+                <div id="mainDisplayContainer" class="overview-stage-box relative flex-1 min-h-0 w-full bg-white rounded-2xl overflow-hidden lg:border-0">
+                  <div id="mainProductStage" class="relative w-full h-full overflow-hidden"></div>
+                  <div id="zoomLens" aria-hidden="true"></div>
+                  <button id="shareProductBtn" type="button" aria-label="Share product link"
+                    class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-tineco-surface border border-tineco-border text-slate-700 hover:text-tineco-blue shadow-sm flex items-center justify-center transition">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12l-4 4m4-4l4 4" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Swipeable Gallery -->
+            <div id="mobileSwiperContainer" class="lg:hidden vp-mobile-gallery">
+              <div id="mobileMainStage" class="overview-stage-box relative w-full vp-img-card p-0 bg-white overflow-hidden">
+                <div id="mobileSwipeTrack" class="no-scrollbar" aria-label="Swipe product images"></div>
+              </div>
+              <div id="mobileSwiperDots" class="mt-1.5 flex items-center justify-center gap-1.5"></div>
+            </div>
+          </div>
+          <!-- Right: Buy Box & Highlights -->
+          <div class="relative w-full min-w-0 lg:col-span-6 lg:h-full lg:min-h-0 flex flex-col justify-center gap-2 sm:gap-3">
+            <div id="zoomPreviewPane" aria-hidden="true"></div>
+            <div>
+              <h1 class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-tineco-dark tracking-tight leading-tight text-center lg:text-left">Tineco FLOOR ONE S6 Stretch Max</h1>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-center lg:justify-start gap-2">
+              <span class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-tineco-dark">₹37,999</span>
+              <span class="text-sm text-tineco-muted line-through">M.R.P.: ₹74,999</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">49% OFF</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="bookDemoHeroBtn" type="button"
+                class="w-full min-h-[38px] sm:min-h-[42px] px-3 sm:px-4 rounded-xl bg-tineco-blue hover:bg-tineco-accent text-white text-sm font-semibold shadow-sm transition">
+                Book Demo
+              </button>
+            <button id="heroNotifyBtn" type="button"
+              class="w-full min-h-[38px] sm:min-h-[42px] px-3 sm:px-4 rounded-xl bg-tineco-dark hover:bg-black text-white text-sm font-semibold transition">
+              Notify Me
+            </button>
+            </div>
+
+            <div id="highlightsWrapper" class="pt-2 sm:pt-3 border-t border-tineco-border min-h-0 overflow-y-auto no-scrollbar">
+              <h2 class="text-[11px] font-bold uppercase tracking-wider text-tineco-dark mb-1.5">Key Highlights</h2>
+              <ul id="productHighlightsList" class="space-y-2">
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">25,000Pa Powerful Suction:</strong> High-powered pickup engineered for wet spills, sticky messes, and fine household dust.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Up to 60 Min* Runtime:</strong> Extended cordless runtime designed for larger multi-room cleaning sessions.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">180&#176; Lay-Flat Design:</strong> Cleans effortlessly underneath beds, low sofas, and cabinets.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Flexible Turning &amp; 45&#176; Swivel:</strong> Steers smoothly around chair legs, tight doorways, and furniture edges.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Repositioned Clean Water Tank:</strong> Low-positioned clean water tank design aids weight balance and consistent floor contact.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">FlashDry Self-Cleaning System:</strong> Dock-based rinse and heat-drying cycle keeps the brush roller dry and odor-free.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">Anti-Tangle &amp; Dual-Sided Edge:</strong> Helps minimize hair wrap while cleaning closely along both sides and skirting boards.</span></li>
+              <li class="flex items-start gap-2.5 text-xs sm:text-sm text-tineco-muted leading-snug"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-tineco-blue shrink-0"></span><span><strong class="font-semibold text-tineco-dark">MHCBS™ Fresh-Water Rinse:</strong> Continuously rinses the roller with fresh water while extracting dirty water away.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SECTION 1: FULL SHOWCASE BANNER -->
+    <section id="productShowcaseBanner" class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
+      <div class="w-full max-w-none px-0 flex flex-col items-center justify-center gap-2.5 sm:gap-3.5 min-w-0">
+        <div class="text-center max-w-3xl mx-auto shrink-0 min-w-0 px-3 sm:px-6">
+          <h2 class="text-lg sm:text-2xl lg:text-3xl font-extrabold text-tineco-dark tracking-tight leading-tight">Stretch to Pure Clean</h2>
+          <p class="mt-1 text-xs sm:text-sm text-tineco-muted leading-snug">Maximum lay-flat reach paired with 25,000Pa suction power and up to 60 min* runtime.</p>
+        </div>
+        <div class="vp-banner-frame">
+          <img src="bento-2-s6-hero-cropped.png" alt="FLOOR ONE S6 Stretch Max — Stretch to Pure Clean" class="vp-banner-img" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION 2: COMBINED PERFORMANCE & REACH -->
+    <section id="sectionPerformance" class="page-section vp-band-section bg-white border-b border-tineco-border">
+      <div class="w-full max-w-none px-3 sm:px-6 min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center min-w-0">
+          <div class="w-full min-w-0 lg:col-span-6 flex items-center justify-center">
+            <div class="vp-band-frame">
+              <img src="bento-2-features-gold.jpg" alt="FLOOR ONE S6 Stretch Max — Power, Runtime &amp; Steering" class="vp-band-img" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="w-full min-w-0 lg:col-span-6 space-y-3 sm:space-y-4">
+            <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-tineco-dark tracking-tight leading-tight text-center lg:text-left">Power, Runtime &amp; Steering</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 items-stretch">
+              <div class="rounded-xl border border-tineco-border bg-tineco-surface/70 p-3 sm:p-3.5 h-full flex flex-col justify-start">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">Vacuum &amp; Mop in One Pass</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Replaces separate broom, mop, and bucket routines across marble, tiles, and sealed wood.</p>
+              </div>
+              <div class="rounded-xl border border-tineco-border bg-tineco-surface/70 p-3 sm:p-3.5 h-full flex flex-col justify-start">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">25,000Pa Powerful Suction</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Stronger airflow lifts dust, pet hair, and sticky liquid spills into the dirty-water tank.</p>
+              </div>
+              <div class="rounded-xl border border-tineco-border bg-tineco-surface/70 p-3 sm:p-3.5 h-full flex flex-col justify-start">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">Up to 60* Minutes Runtime</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Long-lasting cordless endurance designed to tackle multi-room homes on a single charge.</p>
+              </div>
+              <div class="rounded-xl border border-tineco-border bg-tineco-surface/70 p-3 sm:p-3.5 h-full flex flex-col justify-start">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">Flexible Turning &amp; 45&#176; Swivel</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Navigate smoothly around dining tables, sofa corners, and tight hallways.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION 3: COMBINED HYGIENE, DESIGN & SMART CARE -->
+    <section id="sectionCare" class="page-section vp-band-section bg-tineco-surface border-b border-tineco-border">
+      <div class="w-full max-w-none px-3 sm:px-6 min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-center min-w-0">
+          <div class="w-full min-w-0 lg:col-span-5 lg:order-2 flex items-center justify-center">
+            <div class="vp-band-frame p-2 sm:p-4">
+              <img src="https://tinecoindia.in/images/Products/floor-one-s6-stretch-max/thumbnil/1.jpg" alt="FLOOR ONE S6 Stretch Max — Balance, Hygiene &amp; Support" class="vp-band-img" style="max-height: min(52svh, 460px);" loading="lazy" decoding="async" />
+            </div>
+          </div>
+          <div class="w-full min-w-0 lg:col-span-7 lg:order-1 space-y-3 sm:space-y-4">
+            <h2 class="text-lg sm:text-2xl lg:text-3xl font-bold text-tineco-dark tracking-tight leading-tight text-center lg:text-left">Balance, Hygiene &amp; Support</h2>
+            <div class="grid grid-cols-1 gap-2.5 sm:gap-3">
+              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">Repositioned Clean Water Tank</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Optimizes balance and maintains steady cleaning contact across wet and dry messes.</p>
+              </div>
+              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">FlashDry Self-Cleaning System</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Automatically flushes and dries the roller on its dock so it stays fresh between cleans.</p>
+              </div>
+              <div class="rounded-xl border border-tineco-border bg-white p-3 sm:p-3.5">
+                <h3 class="text-xs sm:text-sm font-bold text-tineco-dark leading-snug">MHCBS™ &amp; 24H/7 Support</h3>
+                <p class="mt-1 text-[11px] sm:text-xs text-tineco-muted leading-relaxed">Continuous clean-water brush rinsing backed by responsive 24H/7 customer support.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. QUICK FAQS + FOOTER -->
+  <div class="vp-final-group">
+    <section id="faqs" class="page-section bg-white border-t border-tineco-border">
+      <div class="w-full max-w-none px-2.5 sm:px-5">
+        <div class="text-center max-w-2xl mx-auto mb-2.5 sm:mb-3">
+          <h2 class="text-lg sm:text-2xl font-bold text-tineco-dark tracking-tight">Quick FAQs</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 sm:gap-2 items-start">
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">How powerful is the S6 Stretch Max suction?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">It delivers up to 25,000Pa of powerful suction to handle wet spills, everyday dust, and stubborn dirt.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">How long can it run on a single charge?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">It is rated for up to 60* minutes of cordless runtime for larger home layouts.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">What is the benefit of the 45&#176; Swivel Design?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">The flexible turning and 45&#176; swivel head lets you steer smoothly around furniture legs and tight corners.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">Does it have FlashDry self-cleaning?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">Yes. FlashDry self-cleaning rinses and dries the brush roller automatically on the dock.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">Is it currently available to order?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">It is currently listed as Out of Stock. Click Notify Me or Book Demo to get availability updates from our team.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item rounded-xl border border-tineco-border bg-white hover:border-tineco-blue/40 transition-colors">
+            <button type="button" aria-expanded="false"
+              class="faq-trigger w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue rounded-xl">
+              <span class="text-sm font-semibold text-tineco-dark leading-snug">How does it handle pet hair and edges?</span>
+              <span class="faq-icon text-slate-400 text-xl leading-none font-light shrink-0" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p class="px-4 sm:px-5 pb-2.5 text-[11px] sm:text-xs text-tineco-muted leading-snug">It features Anti-Tangle Design to minimize hair wrap and Dual-Sided Edge Cleaning for skirting boards.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOBAL DARK-NAVY FOOTER ================= -->
+    <footer id="footer" class="page-section bg-[#002855] text-white border-t border-white/15 pt-3 sm:pt-4 pb-2">
+    <div class="w-full max-w-none px-2 sm:px-4 flex flex-col gap-2.5 sm:gap-3">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+        <div class="space-y-3">
+          <a href="index.html" class="inline-flex items-center" aria-label="Tineco India Home">
+            <img src="tineco-logo.png" alt="Tineco India" width="212" height="37" class="brightness-0 invert block h-[26px] w-auto max-w-none object-contain" loading="lazy" decoding="async" />
+          </a>
+          <p class="text-xs sm:text-sm text-slate-200/85 leading-relaxed max-w-xs">
+            Official Tineco India wet-dry floor care for modern homes.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Products</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
+            <li><a href="floor-one-i5-stretch-plus-ii.html" class="hover:text-white transition">FLOOR ONE i5 Stretch Plus II</a></li>
+            <li><a href="floor-one-switch-s6-power-kit.html" class="hover:text-white transition">FLOOR ONE Switch S6 Power Kit</a></li>
+            <li><a href="floor-one-s6-stretch-max.html" class="hover:text-white transition">FLOOR ONE S6 Stretch Max</a></li>
+            <li><a href="floor-one-s9-artist-steam-pro.html" class="hover:text-white transition">FLOOR ONE S9 Artist Steam Pro</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Explore</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="index.html#why-tineco" class="hover:text-white transition">Why Tineco?</a></li>
+            <li><a href="index.html#technology" class="hover:text-white transition">Tineco Technology</a></li>
+            <li><a href="#faqs" class="hover:text-white transition">Quick FAQs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs sm:text-sm font-bold text-white uppercase tracking-wider mb-2.5">Contact Us</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-200/85">
+            <li><a href="mailto:info@tinecoindia.in" class="font-medium text-white hover:text-sky-200 transition">info@tinecoindia.in</a></li>
+            <li><a href="tel:18002584467" class="font-semibold text-white hover:text-sky-200 transition">1800 258 4467</a></li>
+            <li class="pt-0.5 text-[11px] text-slate-300/85">Official partner: <span class="font-semibold text-white">Frootle India Pvt Ltd</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-2 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-300/85 text-center">
+        <p>&copy; 2026 Tineco Intelligent Technology. All Rights Reserved.</p>
+        <p>Powered by Frootle India Pvt Ltd</p>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div id="stickyBottomBar" class="fixed bottom-0 left-0 right-0 z-40 w-full bg-[#003b83] text-white border-t border-white/20 px-2 flex items-center justify-center">
+    <p class="text-center text-[10px] sm:text-xs leading-none flex items-center justify-center whitespace-nowrap gap-1 sm:gap-1.5 min-h-[29px]">
+      <span class="font-semibold uppercase tracking-wide hidden sm:inline">Guaranteed Better Price</span>
+      <span aria-hidden="true" class="opacity-60 hidden sm:inline">&middot;</span>
+      <span class="font-semibold sm:hidden">Better Price:</span>
+      <a href="tel:18002584467" class="font-medium underline sm:no-underline hover:underline">Call 1800 258 4467</a>
+      <span aria-hidden="true" class="opacity-60">or</span>
+      <a href="#footer" class="font-medium hover:underline">Visit Store</a>
+    </p>
+  </div>
+
+  <!-- Floating Controls -->
+  <button id="openCallModalBtn" type="button" aria-label="Call us for offers" aria-controls="callInfoModal" aria-expanded="false"
+    class="fixed bottom-9 sm:bottom-10 left-3 sm:left-4 z-30 w-12 h-12 sm:w-14 sm:h-14 shrink-0 aspect-square rounded-full bg-[#7BA4EB] hover:bg-tineco-blue text-white shadow-lg flex items-center justify-center transition">
+    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+    </svg>
+  </button>
+  <button id="backToTopBtn" type="button" aria-label="Back to top"
+    class="fixed bottom-[96px] sm:bottom-[108px] right-4 sm:right-[22px] z-30 w-10 h-10 sm:w-11 sm:h-11 shrink-0 aspect-square rounded-full bg-tineco-blue hover:bg-tineco-accent text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-200">
+    <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+  <button id="openEnquiryBtn" type="button" aria-label="Open Sales Enquiry" aria-controls="salesEnquiryModal" aria-expanded="false"
+    class="fixed bottom-9 sm:bottom-10 right-3 sm:right-4 z-30 w-12 h-12 sm:w-14 sm:h-14 shrink-0 aspect-square rounded-full bg-[#7BA4EB] hover:bg-tineco-blue text-white shadow-lg flex items-center justify-center transition">
+    <span class="absolute top-0.5 right-0.5 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-emerald-500 ring-2 ring-white" aria-hidden="true"></span>
+    <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 0116 0v3a2 2 0 01-2 2h-1a1 1 0 01-1-1v-4a1 1 0 011-1h3M4 13h3a1 1 0 011 1v4a1 1 0 01-1 1H6a2 2 0 01-2-2v-3z" />
+    </svg>
+  </button>
+
+  <!-- Call Info Modal -->
+  <div id="callInfoModal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/45 p-4" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="w-fit max-w-[calc(100%-24px)] bg-white rounded-md shadow-2xl px-5 py-4 text-center">
+      <h2 class="text-lg sm:text-xl font-semibold text-neutral-700 tracking-tight whitespace-nowrap">Call On : <a href="tel:18002588085" class="hover:text-tineco-blue transition">1800 258 8085</a></h2>
+      <p class="mt-1.5 text-xs sm:text-sm text-neutral-600 font-serif">Call us for more exciting offers</p>
+      <div class="mt-3 flex items-center justify-center gap-2">
+        <a href="tel:18002588085" class="inline-flex items-center justify-center gap-1.5 min-h-[34px] px-4 rounded bg-tineco-blue hover:bg-tineco-accent text-white text-xs sm:text-sm font-semibold shadow-sm transition">Call Now</a>
+        <button id="closeCallModalBtn" type="button" class="min-w-[68px] min-h-[34px] px-4 rounded bg-[#00A9D6] hover:bg-[#0093BA] text-white text-xs sm:text-sm font-semibold font-serif shadow-sm transition">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales Enquiry Popup -->
+  <div id="salesEnquiryModal" class="fixed bottom-[96px] sm:bottom-[108px] right-3 sm:right-4 z-[85] hidden w-[calc(100%-24px)] max-w-[320px] bg-white rounded-2xl border border-tineco-border shadow-2xl p-5" role="dialog" aria-modal="false" aria-hidden="true">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <h2 class="text-lg font-bold text-tineco-dark leading-tight">Sales Enquiry</h2>
+        <p class="mt-0.5 text-xs text-tineco-muted">Leave your details and we'll call you back.</p>
+      </div>
+      <button id="closeEnquiryBtn" type="button" aria-label="Close Sales Enquiry" class="w-7 h-7 rounded-lg flex items-center justify-center text-tineco-muted hover:bg-tineco-surface">&times;</button>
+    </div>
+    <form id="salesEnquiryForm" class="mt-4 space-y-2.5" novalidate>
+      <input id="enquiryName" type="text" placeholder="Your Name" required class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+      <input id="enquiryPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Contact Number" required class="w-full min-h-[42px] px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" />
+      <p id="enquiryError" class="hidden text-xs font-medium text-red-600"></p>
+      <button type="submit" class="w-full min-h-[44px] rounded-xl bg-[#0D0D0D] hover:bg-black text-white text-sm font-semibold transition">Submit</button>
+    </form>
+    <div id="enquiryThankYou" class="hidden mt-4 text-center space-y-2.5 py-2">
+      <p class="text-sm font-bold text-tineco-dark">Thank you!</p>
+      <p class="text-xs text-tineco-muted">Frootle will contact you shortly.</p>
+      <button id="enquiryDoneBtn" type="button" class="w-full min-h-[40px] rounded-xl bg-tineco-surface border border-tineco-border text-xs font-semibold text-tineco-dark">Close</button>
+    </div>
+  </div>
+
+
+  <!-- Cart Drawer -->
+  <div id="cartBackdrop" class="fixed inset-0 bg-black/40 z-50 hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col" aria-hidden="true">
+    <div class="h-14 px-4 border-b border-tineco-border flex items-center justify-between">
+      <h2 class="font-bold text-base text-tineco-dark">Your Cart</h2>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-9 h-9 rounded-lg flex items-center justify-center text-tineco-dark hover:bg-tineco-surface">&times;</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    <div class="p-4 border-t border-tineco-border space-y-3 bg-tineco-surface">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-tineco-muted">Subtotal</span>
+        <span id="cartSubtotal" class="font-bold text-tineco-dark">₹0</span>
+      </div>
+      <button id="checkoutBtn" type="button" class="w-full min-h-[44px] rounded-xl bg-tineco-blue hover:bg-tineco-accent text-white text-sm font-semibold transition">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Book Demo Modal (reuses live Google Sheet endpoint + whole-form airplane animation) -->
+  <div id="demoModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" aria-hidden="true">
+    <div class="demo-modal-card relative p-5 sm:p-7 max-h-[calc(100dvh-2rem)] overflow-y-auto">
+      <button id="closeDemoModalBtn" type="button" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-900 text-white shadow-md flex items-center justify-center transition" aria-label="Close demo booking modal">
+        <span class="text-xl leading-none" aria-hidden="true">&times;</span>
+      </button>
+      <h2 id="demoModalTitle" class="pr-10 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">Book Your Product Demo</h2>
+      <p class="mt-1.5 text-sm text-slate-500 leading-relaxed">Experience live hands-on demonstration and expert consultation for your home.</p>
+      <form id="demoForm" class="mt-5 space-y-4" novalidate>
+        <div>
+          <label for="demoFullName" class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+          <input id="demoFullName" name="fullName" type="text" placeholder="Enter your full name" required class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
+        </div>
+        <div>
+          <label for="demoPhone" class="block text-xs font-semibold text-slate-700 mb-1.5">Contact Number</label>
+          <div class="flex rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-600/20">
+            <span class="inline-flex items-center px-3.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-700">+91</span>
+            <input id="demoPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required class="w-full min-h-[44px] px-3.5 text-sm text-slate-900 outline-none bg-transparent" />
+          </div>
+        </div>
+        <div>
+          <label for="demoCity" class="block text-xs font-semibold text-slate-700 mb-1.5">City / Preferred Location</label>
+          <select id="demoCity" name="city" required
+            class="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 transition">
+            <option value="">Select Your City</option>
+            <optgroup label="Punjab">
+              <option value="Mohali, Punjab">Mohali</option>
+            </optgroup>
+            <optgroup label="Delhi">
+              <option value="Delhi">Delhi</option>
+            </optgroup>
+            <optgroup label="Uttar Pradesh">
+              <option value="Noida, Uttar Pradesh">Noida</option>
+              <option value="Lucknow, Uttar Pradesh">Lucknow</option>
+            </optgroup>
+            <optgroup label="Haryana">
+              <option value="Gurugram, Haryana">Gurugram</option>
+            </optgroup>
+            <optgroup label="Rajasthan">
+              <option value="Jaipur, Rajasthan">Jaipur</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option value="Gandhinagar, Gujarat">Gandhinagar</option>
+              <option value="Ahmedabad, Gujarat">Ahmedabad</option>
+              <option value="Vadodara, Gujarat">Vadodara</option>
+              <option value="Surat, Gujarat">Surat</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option value="Indore, Madhya Pradesh">Indore</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option value="Mumbai - Ghatkopar, Maharashtra">Mumbai - Ghatkopar</option>
+              <option value="Mumbai - Borivali, Maharashtra">Mumbai - Borivali</option>
+              <option value="Thane, Maharashtra">Thane</option>
+              <option value="Kharghar, Maharashtra">Kharghar</option>
+              <option value="Nashik, Maharashtra">Nashik</option>
+              <option value="Pune - Hinjewadi, Maharashtra">Pune - Hinjewadi</option>
+              <option value="Pune - Balewadi, Maharashtra">Pune - Balewadi</option>
+              <option value="Pune - Viman Nagar, Maharashtra">Pune - Viman Nagar</option>
+              <option value="Nagpur, Maharashtra">Nagpur</option>
+            </optgroup>
+            <optgroup label="Telangana">
+              <option value="Hyderabad - Hafeezpet, Telangana">Hyderabad - Hafeezpet</option>
+              <option value="Hyderabad - Gachibowli, Telangana">Hyderabad - Gachibowli</option>
+              <option value="Hyderabad - Kompally, Telangana">Hyderabad - Kompally</option>
+              <option value="Hyderabad - Hastinapuram, Telangana">Hyderabad - Hastinapuram</option>
+            </optgroup>
+            <optgroup label="Andhra Pradesh">
+              <option value="Vijayawada, Andhra Pradesh">Vijayawada</option>
+              <option value="Visakhapatnam, Andhra Pradesh">Visakhapatnam</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option value="Bengaluru - RR Nagar, Karnataka">Bengaluru - RR Nagar</option>
+              <option value="Bengaluru - Kalyan Nagar, Karnataka">Bengaluru - Kalyan Nagar</option>
+              <option value="Bengaluru - Whitefield, Karnataka">Bengaluru - Whitefield</option>
+              <option value="Bengaluru - HSR Layout, Karnataka">Bengaluru - HSR Layout</option>
+              <option value="Bengaluru - NTI Layout, Karnataka">Bengaluru - NTI Layout</option>
+            </optgroup>
+            <optgroup label="Tamil Nadu">
+              <option value="Chennai - Tambaram, Tamil Nadu">Chennai - Tambaram</option>
+              <option value="Chennai - Anna Nagar, Tamil Nadu">Chennai - Anna Nagar</option>
+              <option value="Coimbatore, Tamil Nadu">Coimbatore</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option value="Kochi, Kerala">Kochi</option>
+              <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram</option>
+            </optgroup>
+          </select>
+        </div>
+        <p id="demoFormError" class="hidden text-xs font-medium text-red-600" role="alert"></p>
+        <button id="demoSubmitBtn" type="submit" class="w-full min-h-[48px] px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white text-sm font-semibold shadow-md flex items-center justify-center gap-2 transition">
+          Book My Demo
+        </button>
+      </form>
+      <div id="demoConfirmation" class="hidden mt-5 text-center space-y-3 py-3">
+        <div class="mx-auto w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl font-bold">✓</div>
+        <h3 class="text-lg font-bold text-slate-900">Demo Request Confirmed</h3>
+        <p id="demoConfirmationText" class="text-sm text-slate-600 leading-relaxed"></p>
+        <button id="demoDoneBtn" type="button" class="mt-2 min-h-[42px] px-6 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] text-white text-sm font-semibold">Done</button>
+      </div>
+    </div>
+    <div id="demoFlyOverlay" class="hidden fixed inset-0 pointer-events-none flex items-center justify-center z-[95]" aria-hidden="true">
+      <svg id="demoFlyPlane" viewBox="0 0 64 64" class="w-24 h-24 drop-shadow-xl" fill="none">
+        <path d="M58 6L6 29l20 7 7 20L58 6z" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round" />
+        <path d="M58 6L26 36" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2 rounded-full bg-tineco-dark text-white text-xs font-medium shadow-lg"></div>
+
+  <script>
+    const PRODUCT_DATA = {
+      id: 's6-stretch-max',
+      name: 'Tineco FLOOR ONE S6 Stretch Max',
+      price: 37999,
+      gallery: [
+        { src: 'https://tinecoindia.in/images/Products/floor-one-s6-stretch-max/thumbnil/1.jpg',   label: 'FLOOR ONE S6 Stretch Max — Studio View',    caption: 'Studio View' },
+        { src: 'bento-2-features-gold.jpg',   label: 'FLOOR ONE S6 Stretch Max — Key Features',   caption: 'Key Features' },
+        { src: 'bento-2-s6-hero-cropped.png', label: 'FLOOR ONE S6 Stretch Max — Full Showcase',  caption: 'Full Showcase' }
+      ]
+    };
+    const DEMO_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzcwDxJnBh3XlWz67_-nv_90IC3I5xqsbFC_CPsTnNnMTYPagyXO4UP72k5y2zZrDeV/exec';
+    const formatINR = (num) => '₹' + Number(num).toLocaleString('en-IN');
+
+    const PRODUCT_REEL_URL = 'https://d395gc8g8y2jw4.cloudfront.net/tinecoindia.in/Tineco_Home/v1/reels/3.mp4';
+    const galleryImgHtml = (item, extraClass = '') =>
+      '<img src="' + item.src + '" alt="' + item.label + '" class="vp-img-fit select-none ' + extraClass + '" draggable="false" loading="eager" decoding="async" />';
+    const galleryVideoHtml = () =>
+      '<div class="w-full h-full flex items-center justify-center bg-black rounded-xl overflow-hidden">' +
+      '<video src="' + PRODUCT_REEL_URL + '" controls autoplay muted loop playsinline webkit-playsinline preload="metadata" class="w-full h-full max-w-full max-h-full object-contain block"></video>' +
+      '</div>';
+
+    let activeSlide = 0;
+    const totalSlides = PRODUCT_DATA.gallery.length + 1; // 3 unique images + 1 inline reel video
+    const reelSlideIndex = PRODUCT_DATA.gallery.length;
+    const thumbStrip = document.getElementById('desktopThumbnailStrip');
+    const mainStage = document.getElementById('mainProductStage');
+    const mobileTrack = document.getElementById('mobileSwipeTrack');
+    const mobileDots = document.getElementById('mobileSwiperDots');
+
+    function updateActiveIndicators() {
+      if (mainStage) {
+        mainStage.innerHTML = activeSlide === reelSlideIndex
+          ? galleryVideoHtml()
+          : galleryImgHtml(PRODUCT_DATA.gallery[activeSlide], 'rounded-xl');
+      }
+      if (thumbStrip) {
+        thumbStrip.querySelectorAll('[data-slide]').forEach((btn) => {
+          const isActive = Number(btn.dataset.slide) === activeSlide;
+          btn.classList.toggle('ring-2', isActive);
+          btn.classList.toggle('ring-tineco-blue', isActive);
+          btn.classList.toggle('border-tineco-blue', isActive);
+          btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+        });
+      }
+      if (mobileDots) {
+        mobileDots.querySelectorAll('[data-slide]').forEach((dot) => {
+          const isActive = Number(dot.dataset.slide) === activeSlide;
+          dot.className = 'h-1.5 rounded-full transition-all ' + (isActive ? 'w-5 bg-tineco-blue' : 'w-1.5 bg-slate-300');
+        });
+      }
+    }
+
+    function goToSlide(index, smooth = true) {
+      activeSlide = (index + totalSlides) % totalSlides;
+      updateActiveIndicators();
+      if (mobileTrack && mobileTrack.clientWidth > 0) {
+        mobileTrack.scrollTo({ left: activeSlide * mobileTrack.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      }
+    }
+
+    function renderGallery() {
+      const reelTile =
+        '<button type="button" data-slide="' + reelSlideIndex + '" class="relative w-full aspect-square shrink-0 rounded-xl border border-tineco-border bg-slate-900 text-white flex flex-col items-center justify-center gap-0.5 transition hover:border-tineco-blue hover:bg-tineco-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue" aria-label="Play product demo reel">' +
+        '<svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+        '<span class="text-[8px] font-bold uppercase tracking-wider text-white/90">Reel</span>' +
+        '</button>';
+
+      thumbStrip.innerHTML = PRODUCT_DATA.gallery.map((item, i) =>
+        '<button type="button" data-slide="' + i + '" class="relative w-full aspect-square shrink-0 vp-img-card rounded-2xl border border-slate-300 bg-white transition hover:border-tineco-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tineco-blue" aria-label="' + item.label + '">' +
+        '<img src="' + item.src + '" alt="' + item.label + '" class="vp-thumb-img rounded-md" loading="eager" decoding="async" />' +
+        '</button>'
+      ).join('') + reelTile;
+
+      mobileTrack.innerHTML = PRODUCT_DATA.gallery.map((item) =>
+        '<div class="mobile-swipe-slide">' + galleryImgHtml(item, 'rounded-xl') + '</div>'
+      ).join('') + '<div class="mobile-swipe-slide p-2">' + galleryVideoHtml() + '</div>';
+
+      mobileDots.innerHTML = Array.from({ length: totalSlides }, (_, i) =>
+        '<button type="button" data-slide="' + i + '" aria-label="' + (i === reelSlideIndex ? 'Demo Reel' : 'Slide ' + (i + 1)) + '" class="h-1.5 rounded-full transition-all ' + (i === activeSlide ? 'w-5 bg-tineco-blue' : 'w-1.5 bg-slate-300') + '"></button>'
+      ).join('');
+
+      document.querySelectorAll('#productOverview [data-slide]').forEach((btn) => {
+        btn.addEventListener('click', () => goToSlide(Number(btn.dataset.slide), true));
+      });
+
+      updateActiveIndicators();
+    }
+
+    let swipeScrollTimer = null;
+    if (mobileTrack) {
+      mobileTrack.addEventListener('scroll', () => {
+        if (!mobileTrack.clientWidth) return;
+        clearTimeout(swipeScrollTimer);
+        swipeScrollTimer = setTimeout(() => {
+          const next = Math.round(mobileTrack.scrollLeft / mobileTrack.clientWidth);
+          if (next >= 0 && next < totalSlides && next !== activeSlide) {
+            activeSlide = next;
+            updateActiveIndicators();
+          }
+        }, 40);
+      }, { passive: true });
+    }
+
+    // Share button (copies page link or triggers native share)
+    const shareProductBtn = document.getElementById('shareProductBtn');
+    if (shareProductBtn) {
+      shareProductBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const url = window.location.href;
+        if (navigator.share) {
+          navigator.share({ title: PRODUCT_DATA.name, url }).catch(() => {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Product link copied!')).catch(() => showToast('Copy link from address bar.'));
+        } else {
+          showToast('Copy link from address bar.');
+        }
+      });
+    }
+
+    // Amazon-style hover zoom lens + right-side magnified preview panel (desktop >= 1024px)
+    const mainDisplayContainer = document.getElementById('mainDisplayContainer');
+    const zoomLens = document.getElementById('zoomLens');
+    const zoomPreviewPane = document.getElementById('zoomPreviewPane');
+    const canHoverZoom = () => window.innerWidth >= 1024;
+
+    function hideZoom() {
+      if (mainDisplayContainer) mainDisplayContainer.classList.remove('is-zooming', 'has-zoom-img');
+      if (zoomPreviewPane) zoomPreviewPane.classList.remove('is-active');
+    }
+
+    function getPaintedImageRect(img, containerRect) {
+      const box = img.getBoundingClientRect();
+      const natW = img.naturalWidth || box.width;
+      const natH = img.naturalHeight || box.height;
+      const natRatio = natW / natH;
+      const boxRatio = box.width / box.height;
+      let w, h, left, top;
+      if (natRatio > boxRatio) {
+        w = box.width;
+        h = w / natRatio;
+        left = box.left;
+        top = box.top + (box.height - h) / 2;
+      } else {
+        h = box.height;
+        w = h * natRatio;
+        top = box.top;
+        left = box.left + (box.width - w) / 2;
+      }
+      return {
+        left: left - containerRect.left,
+        top: top - containerRect.top,
+        clientLeft: left,
+        clientTop: top,
+        width: w,
+        height: h
+      };
+    }
+
+    function updateZoomAt(clientX, clientY) {
+      if (!canHoverZoom() || activeSlide === reelSlideIndex || !mainStage || !mainDisplayContainer || !zoomLens || !zoomPreviewPane) {
+        hideZoom();
+        return;
+      }
+      const img = mainStage.querySelector('img');
+      if (!img) {
+        hideZoom();
+        return;
+      }
+      const imgSrc = img.currentSrc || img.src || (PRODUCT_DATA.gallery[activeSlide] && PRODUCT_DATA.gallery[activeSlide].src);
+      if (!imgSrc) {
+        hideZoom();
+        return;
+      }
+      const cRect = mainDisplayContainer.getBoundingClientRect();
+      const pRect = getPaintedImageRect(img, cRect);
+      if (pRect.width < 20 || pRect.height < 20) {
+        hideZoom();
+        return;
+      }
+
+      mainDisplayContainer.classList.add('has-zoom-img', 'is-zooming');
+      zoomPreviewPane.classList.add('is-active');
+
+      const previewW = zoomPreviewPane.clientWidth || 500;
+      const previewH = zoomPreviewPane.clientHeight || 420;
+      const targetZoom = 2.5;
+
+      // Lens aspect ratio matches preview panel for crisp 1:1 magnification
+      let lensW = Math.min(pRect.width * 0.45, previewW / targetZoom);
+      let lensH = lensW * (previewH / previewW);
+      if (lensH > pRect.height * 0.65) {
+        lensH = pRect.height * 0.65;
+        lensW = lensH * (previewW / previewH);
+      }
+      lensW = Math.max(44, Math.min(lensW, pRect.width));
+      lensH = Math.max(44, Math.min(lensH, pRect.height));
+
+      const zoom = Math.min(previewW / lensW, previewH / lensH);
+
+      // Clamp cursor inside painted image area so lens activates everywhere over the card
+      const relX = Math.max(0, Math.min(clientX - pRect.clientLeft, pRect.width));
+      const relY = Math.max(0, Math.min(clientY - pRect.clientTop, pRect.height));
+      const maxX = Math.max(0, pRect.width - lensW);
+      const maxY = Math.max(0, pRect.height - lensH);
+      const lx = Math.max(0, Math.min(relX - lensW / 2, maxX));
+      const ly = Math.max(0, Math.min(relY - lensH / 2, maxY));
+
+      zoomLens.style.width = lensW + 'px';
+      zoomLens.style.height = lensH + 'px';
+      zoomLens.style.left = (pRect.left + lx) + 'px';
+      zoomLens.style.top = (pRect.top + ly) + 'px';
+
+      const bgW = pRect.width * zoom;
+      const bgH = pRect.height * zoom;
+      const offsetX = Math.max(0, Math.min(lx * zoom, Math.max(0, bgW - previewW)));
+      const offsetY = Math.max(0, Math.min(ly * zoom, Math.max(0, bgH - previewH)));
+      const centerPadX = bgW < previewW ? (previewW - bgW) / 2 : 0;
+      const centerPadY = bgH < previewH ? (previewH - bgH) / 2 : 0;
+
+      zoomPreviewPane.style.backgroundImage = 'url("' + imgSrc + '")';
+      zoomPreviewPane.style.backgroundSize = bgW + 'px ' + bgH + 'px';
+      zoomPreviewPane.style.backgroundPosition = (centerPadX - offsetX) + 'px ' + (centerPadY - offsetY) + 'px';
+    }
+
+    if (mainDisplayContainer) {
+      mainDisplayContainer.addEventListener('mouseenter', (e) => updateZoomAt(e.clientX, e.clientY));
+      mainDisplayContainer.addEventListener('mousemove', (e) => updateZoomAt(e.clientX, e.clientY));
+      mainDisplayContainer.addEventListener('mouseleave', hideZoom);
+      window.addEventListener('scroll', hideZoom, { passive: true });
+    }
+
+    // Hover-to-preview on desktop sidebar thumbnails
+    if (thumbStrip) {
+      thumbStrip.addEventListener('mouseover', (e) => {
+        if (!canHoverZoom()) return;
+        const btn = e.target.closest('[data-slide]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.slide);
+        if (idx !== activeSlide) {
+          hideZoom();
+          goToSlide(idx, false);
+        }
+      });
+    }
+
+    // Toast
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    // Mobile drawer
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileBackdrop = document.getElementById('mobileBackdrop');
+    const setDrawer = (open) => {
+      mobileDrawer.classList.toggle('translate-x-full', !open);
+      mobileBackdrop.classList.toggle('hidden', !open);
+      mobileDrawer.setAttribute('aria-hidden', String(!open));
+    };
+    document.getElementById('openMobileMenuBtn').addEventListener('click', () => setDrawer(true));
+    document.getElementById('closeMobileMenuBtn').addEventListener('click', () => setDrawer(false));
+    mobileBackdrop.addEventListener('click', () => setDrawer(false));
+    document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => setDrawer(false)));
+
+    // Cart drawer
+    const cart = [];
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    function updateCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const badge = document.getElementById('cartBadge');
+      badge.textContent = String(count);
+      badge.classList.toggle('hidden', count === 0);
+      const mCount = document.getElementById('mobileCartCount');
+      if (mCount) mCount.textContent = String(count);
+      document.getElementById('cartItems').innerHTML = cart.length === 0
+        ? '<p class="text-xs text-tineco-muted text-center py-8">Your cart is empty.</p>'
+        : cart.map(i => '<div class="rounded-xl border border-tineco-border p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-bold text-tineco-dark">' + i.name + '</p><p class="text-xs text-tineco-muted">' + formatINR(i.price) + ' × ' + i.qty + '</p></div><button type="button" data-rm="' + i.id + '" class="text-xs text-red-600 font-semibold">Remove</button></div>').join('');
+      document.getElementById('cartSubtotal').textContent = formatINR(cart.reduce((s, i) => s + i.price * i.qty, 0));
+      document.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => {
+        const idx = cart.findIndex(x => x.id === b.dataset.rm);
+        if (idx >= 0) cart.splice(idx, 1);
+        updateCart();
+      }));
+    }
+    const setCart = (open) => {
+      cartDrawer.classList.toggle('translate-x-full', !open);
+      cartBackdrop.classList.toggle('hidden', !open);
+      cartDrawer.setAttribute('aria-hidden', String(!open));
+    };
+    document.getElementById('openCartBtn').addEventListener('click', () => setCart(true));
+    const mobileCartTrigger = document.getElementById('mobileCartTrigger');
+    if (mobileCartTrigger) mobileCartTrigger.addEventListener('click', () => { setDrawer(false); setCart(true); });
+    document.getElementById('closeCartBtn').addEventListener('click', () => setCart(false));
+    cartBackdrop.addEventListener('click', () => setCart(false));
+    document.getElementById('checkoutBtn').addEventListener('click', () => showToast(cart.length ? 'Proceeding to checkout...' : 'Add a product to your cart first.'));
+    const heroAddCartBtn = document.getElementById('heroAddCartBtn');
+    if (heroAddCartBtn) heroAddCartBtn.addEventListener('click', () => {
+      const existing = cart.find(x => x.id === PRODUCT_DATA.id);
+      if (existing) existing.qty++;
+      else cart.push({ id: PRODUCT_DATA.id, name: PRODUCT_DATA.name, price: PRODUCT_DATA.price, qty: 1 });
+      updateCart();
+      setCart(true);
+    });
+    const heroNotifyBtn = document.getElementById('heroNotifyBtn');
+    if (heroNotifyBtn) heroNotifyBtn.addEventListener('click', () => showToast("We'll notify you when " + PRODUCT_DATA.name + ' is back in stock.'));
+
+    // FAQs accordion
+    document.querySelectorAll('#faqs .faq-item').forEach(item => {
+      const trig = item.querySelector('.faq-trigger');
+      trig.addEventListener('click', () => {
+        const open = item.classList.toggle('is-open');
+        trig.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    // Back to top
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const toggleTop = () => {
+      const show = window.scrollY > 300;
+      backToTopBtn.classList.toggle('opacity-0', !show);
+      backToTopBtn.classList.toggle('pointer-events-none', !show);
+    };
+    window.addEventListener('scroll', toggleTop, { passive: true });
+    backToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Call popup
+    const callInfoModal = document.getElementById('callInfoModal');
+    const setCallModal = (open) => {
+      callInfoModal.classList.toggle('hidden', !open);
+      callInfoModal.classList.toggle('flex', open);
+      callInfoModal.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    document.getElementById('openCallModalBtn').addEventListener('click', () => setCallModal(true));
+    document.getElementById('closeCallModalBtn').addEventListener('click', () => setCallModal(false));
+    callInfoModal.addEventListener('click', (e) => { if (e.target === callInfoModal) setCallModal(false); });
+
+    // Sales Enquiry popup
+    const enquiryModal = document.getElementById('salesEnquiryModal');
+    const enquiryForm = document.getElementById('salesEnquiryForm');
+    const enquiryThanks = document.getElementById('enquiryThankYou');
+    const enquiryErr = document.getElementById('enquiryError');
+    const enquiryPhone = document.getElementById('enquiryPhone');
+    const setEnquiry = (open) => {
+      if (open) { enquiryForm.reset(); enquiryErr.classList.add('hidden'); enquiryForm.classList.remove('hidden'); enquiryThanks.classList.add('hidden'); }
+      enquiryModal.classList.toggle('hidden', !open);
+      enquiryModal.setAttribute('aria-hidden', String(!open));
+    };
+    document.getElementById('openEnquiryBtn').addEventListener('click', () => setEnquiry(enquiryModal.classList.contains('hidden')));
+    document.getElementById('closeEnquiryBtn').addEventListener('click', () => setEnquiry(false));
+    document.getElementById('enquiryDoneBtn').addEventListener('click', () => setEnquiry(false));
+    enquiryPhone.addEventListener('input', () => { enquiryPhone.value = enquiryPhone.value.replace(/\D/g, '').slice(0, 10); });
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!document.getElementById('enquiryName').value.trim()) { enquiryErr.textContent = 'Please enter your name.'; enquiryErr.classList.remove('hidden'); return; }
+      if (enquiryPhone.value.replace(/\D/g, '').length !== 10) { enquiryErr.textContent = 'Please enter a valid 10-digit contact number.'; enquiryErr.classList.remove('hidden'); return; }
+      enquiryErr.classList.add('hidden');
+      enquiryForm.classList.add('hidden');
+      enquiryThanks.classList.remove('hidden');
+    });
+
+    // Book Demo Modal + Google Sheet fire-and-forget + whole-form airplane animation
+    const demoModal = document.getElementById('demoModal');
+    const demoCard = demoModal.querySelector('.demo-modal-card');
+    const demoFlyOverlay = document.getElementById('demoFlyOverlay');
+    const demoFlyPlane = document.getElementById('demoFlyPlane');
+    const demoForm = document.getElementById('demoForm');
+    const demoFullName = document.getElementById('demoFullName');
+    const demoPhone = document.getElementById('demoPhone');
+    const demoCity = document.getElementById('demoCity');
+    const demoFormError = document.getElementById('demoFormError');
+    const demoConfirm = document.getElementById('demoConfirmation');
+    const demoConfirmText = document.getElementById('demoConfirmationText');
+    let flyTimer = null;
+
+    function openDemoModal() {
+      if (flyTimer) { clearTimeout(flyTimer); flyTimer = null; }
+      demoCard.classList.remove('demo-card-fold');
+      demoFlyOverlay.classList.add('hidden');
+      demoFlyPlane.classList.remove('demo-plane-screen-fly');
+      demoForm.reset();
+      demoFormError.classList.add('hidden');
+      demoForm.classList.remove('hidden');
+      demoConfirm.classList.add('hidden');
+      demoConfirm.classList.remove('demo-confirm-enter');
+      demoModal.classList.remove('hidden');
+      demoModal.classList.add('flex');
+      demoModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => demoFullName.focus(), 40);
+    }
+    function closeDemoModal() {
+      if (flyTimer) { clearTimeout(flyTimer); flyTimer = null; }
+      demoModal.classList.add('hidden');
+      demoModal.classList.remove('flex');
+      demoModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('bookDemoHeroBtn').addEventListener('click', openDemoModal);
+    document.getElementById('closeDemoModalBtn').addEventListener('click', closeDemoModal);
+    document.getElementById('demoDoneBtn').addEventListener('click', closeDemoModal);
+    demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeDemoModal(); });
+    demoPhone.addEventListener('input', () => { demoPhone.value = demoPhone.value.replace(/\D/g, '').slice(0, 10); });
+
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = demoFullName.value.trim();
+      const phone = demoPhone.value.replace(/\D/g, '');
+      const city = demoCity.value;
+      if (!name) { demoFormError.textContent = 'Please enter your full name.'; demoFormError.classList.remove('hidden'); return; }
+      if (phone.length !== 10) { demoFormError.textContent = 'Please enter a valid 10-digit contact number.'; demoFormError.classList.remove('hidden'); return; }
+      if (!city) { demoFormError.textContent = 'Please select your city.'; demoFormError.classList.remove('hidden'); return; }
+      demoFormError.classList.add('hidden');
+
+      const istNow = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+      fetch(DEMO_SHEET_URL, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ timestamp: istNow, fullName: name, phone: phone, city: city, product: PRODUCT_DATA.name, source: window.location.href })
+      }).catch(() => {});
+
+      demoConfirmText.textContent = 'Thank you, ' + name + '! Our team in ' + city + ' will call +91 ' + phone + ' shortly to confirm your demo.';
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced) {
+        demoForm.classList.add('hidden');
+        demoConfirm.classList.remove('hidden');
+        return;
+      }
+      demoCard.classList.add('demo-card-fold');
+      demoFlyOverlay.classList.remove('hidden');
+      void demoFlyPlane.offsetWidth;
+      demoFlyPlane.classList.add('demo-plane-screen-fly');
+      flyTimer = setTimeout(() => {
+        demoFlyOverlay.classList.add('hidden');
+        demoFlyPlane.classList.remove('demo-plane-screen-fly');
+        demoForm.classList.add('hidden');
+        demoConfirm.classList.remove('hidden');
+        demoConfirm.classList.add('demo-confirm-enter');
+        demoCard.classList.remove('demo-card-fold');
+        flyTimer = null;
+      }, 1720);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!demoModal.classList.contains('hidden')) closeDemoModal();
+      if (!callInfoModal.classList.contains('hidden')) setCallModal(false);
+      setEnquiry(false);
+    });
+
+    renderGallery();
+    updateCart();
+    toggleTop();
+  </script>
+</body>
+
+</html>
